@@ -981,6 +981,17 @@ function fotoWiki(chave,tent){
     if(!r.ok)continue;const j=await r.json();if(j.type!=='disambiguation'&&j.thumbnail&&j.thumbnail.source)return {src:j.thumbnail.source,wiki:l};}catch(e){return null;}}return null;})();
   FOTO.set(chave,pr);return pr;
 }
+// fotos do iNaturalist: fotografias de observações (não ilustrações), para as plantas sem foto escolhida na Wikipédia
+const FOTO_INAT=new Set('alface rucula peixinho cenoura beterraba couve tomate berinjela pimenta quiabo feijao abobora batatadoce milho orapronobis castanha dedaleira candeia cara crindiuva guariroba a_bauhiniablakeana a_bauhiniapurpurea a_dictyolomavandellianum a_handroanthusheptaphyllusvarpaulensis a_lagerstroemiaindica a_bauhiniavariegata a_cassialeptophylla a_cordiasuperba a_handroanthuschrysotrichus a_koelreuteriabipinnata a_lagerstroemiaspeciosa a_licaniatomentosa a_micheliachampaca a_pachiraaquatica a_pterocarpusviolaceus a_sapindussaponaria a_tabebuiaroseoalba a_libidibiaferrea a_cordiatrichotoma a_handroanthusheptaphyllus a_handroanthusumbellatus a_holocalyxbalansae a_jacarandamimosifolia a_lafoensiaglyptocarpa a_peltophorumdubium a_poincianellapluviosavarpeltophoroides a_handroanthusvellosoi a_tipuanatipu a_aspidospermariedelii a_bauhinialongifolia a_caseariasylvestris a_erythroxylumdeciduum a_jacarandapuberula a_myrciarostrata a_nectandranitidula a_allophylusedulis a_andiraanthelmia a_andirafraxinifolia a_aspidospermacylindrocarpon a_aspidospermaparvifolium a_astroniumfraxinifolium a_bowdichiavirgilioides a_cybistaxantisyphilitica a_lueheacandicans a_lueheagrandiflora a_physocalymmascaberrimum a_platypodiumelegans a_pterodonemarginatus a_swartzialangsdorffii a_jacarandacuspidifolia a_vitexpolygama a_vochysiatucanorum a_albizianiopoides a_aspidospermapolyneuron a_aspidospermaramiflorum a_astroniumgraveolens a_balfourodendronriedelianum a_calycophyllumspruceanum a_carinianaestrellensis a_carinianalegalis a_citharexylummyrianthum a_copaiferalangsdorffii a_cordiaamericana a_cupaniavernalis a_dalbergianigra a_diatenopteryxsorbifolia a_esenbeckialeiocarpa a_fraxinusamericana a_guareaguidonia a_handroanthusalbus a_hymenaeacourbaril a_lonchocarpuscultratus a_lophantheralactescens a_lueheadivaricata a_machaeriumstipitatum a_machaeriumvillosum a_myrocarpusfrondosus a_myroxylonperuiferum a_nectandraoppositifolia a_ocoteaodorifera a_ormosiaarborea a_poecilantheparviflora a_samaneatubulosa a_tachigalidenudata a_terminaliakuhlmannii a_vochysiamagnifica majorgomes cariru jambu mangarito araruta coentropara physalis jurubeba amendoimgrao maxixe caruru'.split(' '));
+function fotoInat(chave,sci){
+  if(FOTO.has(chave))return FOTO.get(chave);
+  const nomes=[sci.replace(/\s+spp?\.$/,'')];const bi=sci.split(' ').slice(0,2).join(' ');if(!/spp?\.$/.test(sci)&&bi!==nomes[0])nomes.push(bi);
+  const pr=(async()=>{for(const n of nomes){try{const r=await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(n)}&is_active=true&per_page=5`);
+    if(!r.ok)continue;const j=await r.json();const lc=n.toLowerCase(),R=(j.results||[]).filter(x=>x.default_photo);const t=R.find(x=>(x.name||'').toLowerCase()===lc)||R.find(x=>(x.matched_term||'').toLowerCase()===lc)||null;
+    if(t)return {src:t.default_photo.medium_url,cred:'iNaturalist'+(t.default_photo.attribution?' · '+t.default_photo.attribution:'')};}catch(e){return null;}}return null;})();
+  FOTO.set(chave,pr);return pr;
+}
+const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id));
 function fotoBusca(sci){
   const nomes=[FOTO_NOME[sci]||sci.replace(/\s+spp?\.$/,'')];const g=sci.split(' ')[0];if(nomes[0]!==g)nomes.push(g);
   const tent=[];nomes.forEach(n=>['pt','en'].forEach(l=>tent.push([l,n])));
@@ -1006,10 +1017,10 @@ function fotoCard(btn,nome,sub,busca,arqs,extra){
   fotoEl.style.left=left+'px';fotoEl.style.top=top+'px';
   busca.then(f=>{if(fotoAt!==btn||!fotoEl)return;const box=fotoEl.querySelector('.if-img');
     const semFoto=()=>{box.textContent='Foto indisponível aqui. Veja em quintal.marianacoan.com';};
-    const poe=src=>{box.innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;if(!fotoEl.querySelector('.if-c'))fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: Wikipédia / Wikimedia Commons</span>`);return box.querySelector('img');};
+    const poe=(src,cred)=>{box.innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;const c=fotoEl.querySelector('.if-c');if(c)c.remove();fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred||'Wikipédia / Wikimedia Commons')}</span>`);return box.querySelector('img');};
     const L=(arqs||[]).slice();
-    const prox=()=>{if(fotoAt!==btn)return;const n=L.shift();if(!n){f?poe(f.src):semFoto();return;}const im=poe(fotoArqUrl(n));im.onerror=()=>{im.onerror=null;prox();};};
-    if(L.length)prox();else if(f)poe(f.src);else semFoto();});
+    const prox=()=>{if(fotoAt!==btn)return;const n=L.shift();if(!n){f?poe(f.src,f.cred):semFoto();return;}const im=poe(fotoArqUrl(n));im.onerror=()=>{im.onerror=null;prox();};};
+    if(L.length)prox();else if(f)poe(f.src,f.cred);else semFoto();});
 }
 function fotoMostra(btn){
   const x=INDIC.find(i=>i[0]===btn.dataset.ind);if(!x)return;
@@ -1018,12 +1029,12 @@ function fotoMostra(btn){
   fotoCard(btn,x[1],x[2],fotoBusca(x[2]),FOTO_ARQ[x[2]]);
 }
 function fotoMostraFruta(btn){
-  const s=BYID[btn.dataset.id];if(!s||!FRUTA_FOTO[s.id])return;
+  const s=BYID[btn.dataset.id];if(!s||!temFoto(s.id))return;
   const loc=FOTO_LOCAL['fruta:'+s.id];
   // planta apagada: o cartão da foto diz por que ela não é a mais indicada para o espaço
   const mot=btn.classList.contains('off')?luzMotivo(s):'';
   if(loc){fotoCard(btn,s.n,s.sci||'',new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(s.n)}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}
-  fotoCard(btn,s.n,s.sci||'',fotoFruta(s),FRUTA_ARQ[s.id],mot);
+  fotoCard(btn,s.n,s.sci||'',FRUTA_FOTO[s.id]?fotoFruta(s):fotoInat('inat:'+s.id,s.sci||s.n),FRUTA_ARQ[s.id],mot);
 }
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
 const IB=document.getElementById('indicBox');
@@ -1033,9 +1044,9 @@ IB.addEventListener('focusin',e=>{const c=e.target.closest('[data-ind]');if(c)fo
 IB.addEventListener('focusout',fotoEsconde);
 // frutíferas na lista de plantas
 const CATSEL=document.getElementById('cats');
-CATSEL.addEventListener('pointerover',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&FRUTA_FOTO[c.dataset.id])fotoMostraFruta(c);});
+CATSEL.addEventListener('pointerover',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 CATSEL.addEventListener('pointerout',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});
-CATSEL.addEventListener('focusin',e=>{const c=e.target.closest('.chip[data-id]');if(c&&FRUTA_FOTO[c.dataset.id])fotoMostraFruta(c);});
+CATSEL.addEventListener('focusin',e=>{const c=e.target.closest('.chip[data-id]');if(c&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 CATSEL.addEventListener('focusout',fotoEsconde);
 addEventListener('scroll',fotoEsconde,{passive:true});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-ind],#cats .chip[data-id],[data-inv]'))fotoEsconde();});
