@@ -997,7 +997,12 @@ function fotoInat(chave,sci){
     if(t)return {src:t.default_photo.medium_url,cred:'iNaturalist'+(t.default_photo.attribution?' · '+t.default_photo.attribution:'')};}catch(e){return null;}}return null;})();
   FOTO.set(chave,pr);return pr;
 }
-const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id));
+// fotos guardadas no próprio site (baixadas uma vez por tools/baixar_fotos.py): abrem na hora, sem consultar outros sites
+let FOTO_SITE={};
+fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}).then(j=>{FOTO_SITE=j||{};}).catch(()=>{});
+const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
+// mostra no cartão uma foto que já está no site (própria ou baixada)
+function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred)}</span>`);}
 function fotoBusca(sci){
   const nomes=[FOTO_NOME[sci]||sci.replace(/\s+spp?\.$/,'')];const g=sci.split(' ')[0];if(nomes[0]!==g)nomes.push(g);
   const tent=[];nomes.forEach(n=>['pt','en'].forEach(l=>tent.push([l,n])));
@@ -1030,7 +1035,8 @@ function fotoCard(btn,nome,sub,busca,arqs,extra){
 }
 function fotoMostra(btn){
   const x=INDIC.find(i=>i[0]===btn.dataset.ind);if(!x)return;
-  const loc=FOTO_LOCAL[x[2]];
+  const loc=FOTO_LOCAL[x[2]],st=FOTO_SITE['ind:'+x[2]];
+  if(!loc&&st){fotoPronta(btn,x[1],x[2],st.f,st.c);return;}
   if(loc){fotoCard(btn,x[1],x[2],new Promise(()=>{}));const box=fotoEl.querySelector('.if-img');box.innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}
   fotoCard(btn,x[1],x[2],fotoBusca(x[2]),FOTO_ARQ[x[2]]);
 }
@@ -1039,6 +1045,7 @@ function fotoMostraFruta(btn){
   const loc=FOTO_LOCAL['fruta:'+s.id];
   // planta apagada: o cartão da foto diz por que ela não é a mais indicada para o espaço
   const mot=btn.classList.contains('off')?luzMotivo(s):'';
+  const st=FOTO_SITE['fruta:'+s.id];if(!loc&&st){fotoPronta(btn,s.n,s.sci||'',st.f,st.c,mot);return;}
   if(loc){fotoCard(btn,s.n,s.sci||'',new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(s.n)}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}
   fotoCard(btn,s.n,s.sci||'',FRUTA_FOTO[s.id]?fotoFruta(s):fotoInat('inat:'+s.id,s.sci||s.n),FRUTA_ARQ[s.id],mot);
 }
@@ -1674,7 +1681,7 @@ $('tnPlanta').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('tnList').addEventListener('click',e=>{const b=e.target.closest('[data-tnrm]');if(!b)return;const id=b.dataset.tnrm;S.sel=S.sel.filter(i=>i!==id);delete S.tenho[id];update();});
 document.getElementById('invBox').addEventListener('click',e=>{const c=e.target.closest('[data-inv]');if(c){invSel=invSel===c.dataset.inv?null:c.dataset.inv;renderInv();return;}});
 {const IV=document.getElementById('invBox');
- const mostra=c=>{const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(!x)return;const loc=FOTO_LOCAL['inv:'+x[0]];if(loc){fotoCard(c,x[1],x[2],new Promise(()=>{}));fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}const sci=x[2].split(' ').slice(0,2).join(' ').replace(/[,(]/g,'');fotoCard(c,x[1],x[2],fotoWiki('inv:'+x[0],[['en',sci],['pt',sci]]));};
+ const mostra=c=>{const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(!x)return;const loc=FOTO_LOCAL['inv:'+x[0]],st=FOTO_SITE['inv:'+x[0]];if(!loc&&st){fotoPronta(c,x[1],x[2],st.f,st.c);return;}if(loc){fotoCard(c,x[1],x[2],new Promise(()=>{}));fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}const sci=x[2].split(' ').slice(0,2).join(' ').replace(/[,(]/g,'');fotoCard(c,x[1],x[2],fotoWiki('inv:'+x[0],[['en',sci],['pt',sci]]));};
  IV.addEventListener('pointerover',e=>{const c=e.target.closest('[data-inv]');if(!c)return;const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(x)invInfo(x);if(c!==fotoAt)mostra(c);});
  IV.addEventListener('focusin',e=>{const c=e.target.closest('[data-inv]');if(!c)return;const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(x)invInfo(x);});
  IV.addEventListener('pointerout',e=>{const c=e.target.closest('[data-inv]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});}
