@@ -209,6 +209,20 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6.75px}.sig i:nth-child(3){height:9.5px}.sig i:nth-child(4){height:12.25px}.sig i:nth-child(5){height:15px}
 .chip[aria-pressed="true"]{background:var(--leaf-soft);border-color:var(--leaf);font-weight:700}
 .ch-f,.ch-s,.ch-a{display:none}.so-cel{display:none}.ch-t{display:contents}
+/* lista de plantas com foto (computador; no celular fica maior) */
+#cats .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
+#cats .chip{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 4px;font-weight:400}
+#cats .chip:hover{background:color-mix(in srgb,var(--leaf-soft) 55%,transparent)}
+#cats .chip[aria-pressed="true"]{background:none;font-weight:400}
+#cats .chip.off .ch-f{opacity:.55}
+#cats .ch-f{display:block;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--leaf-soft);cursor:zoom-in}
+#cats .ch-t{display:block;min-width:0}
+#cats .ch-n{font-weight:700;font-size:14px}
+#cats .ch-s{display:block;color:var(--muted);font-style:italic;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cats .ch-a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);background:var(--surface);font:700 18px/1 system-ui,sans-serif}
+#cats .ch-a::before{content:"+"}
+#cats .chip[aria-pressed="true"] .ch-a{background:var(--leaf);color:var(--surface);font-size:15px}
+#cats .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
 .chip .x{color:var(--muted);font-weight:400;margin-left:2px}
 .chip.off{opacity:.62}
 .leg-off{pointer-events:none;flex:none;font-size:12px;padding:2px 8px;margin-right:2px}
@@ -586,18 +600,11 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   .hero-short{display:block}
   .hero-ill{flex-basis:auto;width:78%;margin:0 auto}
   body[data-mtab="espaco"] #sec-plantas,body[data-mtab="espaco"] #out{display:none}
-  #cats .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
-  #cats .chip{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 2px;font-weight:400;min-height:72px}
-  #cats .chip[aria-pressed="true"]{background:none;font-weight:400}
-  #cats .chip.off .ch-f{opacity:.55}
-  #cats .ch-f{display:block;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--leaf-soft)}
-  #cats .ch-t{display:block;min-width:0}
-  #cats .ch-n{font-weight:700;font-size:15px}
-  #cats .ch-s{display:block;color:var(--muted);font-style:italic;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #cats .ch-a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);background:var(--surface);font:700 22px/1 system-ui,sans-serif}
-  #cats .ch-a::before{content:"+"}
-  #cats .chip[aria-pressed="true"] .ch-a{background:var(--leaf);color:var(--surface);font-size:18px}
-  #cats .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
+  #cats .chip{grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;padding:8px 2px;min-height:72px}
+  #cats .chip:hover{background:none}
+  #cats .ch-f{width:56px;height:56px;border-radius:10px}
+  #cats .ch-n{font-size:15px}#cats .ch-s{font-size:13px}
+  #cats .ch-a{width:40px;height:40px;font-size:22px}#cats .chip[aria-pressed="true"] .ch-a{font-size:18px}
   body[data-mtab="plantas"] .topnav,body[data-mtab="plano"] .topnav{display:none}
   #out .summary{order:5}#out .banner{order:6}
   .so-pc{display:none}.so-cel{display:inline}
@@ -1075,7 +1082,7 @@ IB.addEventListener('focusout',fotoEsconde);
 const CATSEL=document.getElementById('cats');
 CATSEL.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 // no celular a lista mostra a foto: tocar na foto abre a foto maior; tocar no resto da linha escolhe a planta
-CATSEL.addEventListener('click',e=>{const f=e.target.closest('.ch-f');if(!f||!isMob())return;e.preventDefault();e.stopImmediatePropagation();const c=f.closest('.chip[data-id]');if(c)fotoMostraFruta(c);},true);
+CATSEL.addEventListener('click',e=>{const f=e.target.closest('.ch-f');if(!f)return;e.preventDefault();e.stopImmediatePropagation();const c=f.closest('.chip[data-id]');if(c)fotoMostraFruta(c);},true);
 CATSEL.addEventListener('pointerout',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});
 CATSEL.addEventListener('focusin',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 CATSEL.addEventListener('focusout',fotoEsconde);
