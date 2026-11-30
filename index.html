@@ -210,20 +210,20 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .chip[aria-pressed="true"]{background:var(--leaf-soft);border-color:var(--leaf);font-weight:700}
 .ch-f,.ch-s,.ch-a{display:none}.so-cel{display:none}.ch-t{display:contents}
 /* lista de plantas com foto (computador; no celular fica maior) */
-#cats .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
-#cats .chip{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 4px;font-weight:400}
-#cats .chip:hover{background:color-mix(in srgb,var(--leaf-soft) 55%,transparent)}
-#cats .chip[aria-pressed="true"]{background:none;font-weight:400}
-#cats .chip.off .ch-f{opacity:.55}
-#cats .ch-f{display:block;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--leaf-soft);cursor:zoom-in}
-#cats .ch-t{display:block;min-width:0}
-#cats .ch-n{font-weight:700;font-size:14px}
-#cats .ch-t>.sig{margin-right:7px}
-#cats .ch-s{display:block;color:var(--muted);font-style:italic;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#cats .ch-a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);background:var(--surface);font:700 18px/1 system-ui,sans-serif}
-#cats .ch-a::before{content:"+"}
-#cats .chip[aria-pressed="true"] .ch-a{background:var(--leaf);color:var(--surface);font-size:15px}
-#cats .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
+:is(#cats,#indicList) .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
+:is(#cats,#indicList) .chip{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 4px;font-weight:400}
+:is(#cats,#indicList) .chip:hover{background:color-mix(in srgb,var(--leaf-soft) 55%,transparent)}
+:is(#cats,#indicList) .chip[aria-pressed="true"]{background:none;font-weight:400}
+:is(#cats,#indicList) .chip.off .ch-f{opacity:.55}
+:is(#cats,#indicList) .ch-f{display:block;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--leaf-soft);cursor:zoom-in}
+:is(#cats,#indicList) .ch-t{display:block;min-width:0}
+:is(#cats,#indicList) .ch-n{font-weight:700;font-size:14px}
+:is(#cats,#indicList) .ch-t>.sig{margin-right:7px}
+:is(#cats,#indicList) .ch-s{display:block;color:var(--muted);font-style:italic;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#cats,#indicList) .ch-a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);background:var(--surface);font:700 18px/1 system-ui,sans-serif}
+:is(#cats,#indicList) .ch-a::before{content:"+"}
+:is(#cats,#indicList) .chip[aria-pressed="true"] .ch-a{background:var(--leaf);color:var(--surface);font-size:15px}
+:is(#cats,#indicList) .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
 .chip .x{color:var(--muted);font-weight:400;margin-left:2px}
 .chip.off{opacity:.62}
 .leg-off{pointer-events:none;flex:none;font-size:12px;padding:2px 8px;margin-right:2px}
@@ -601,11 +601,11 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   .hero-short{display:block}
   .hero-ill{flex-basis:auto;width:78%;margin:0 auto}
   body[data-mtab="espaco"] #sec-plantas,body[data-mtab="espaco"] #out{display:none}
-  #cats .chip{grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;padding:8px 2px;min-height:72px}
-  #cats .chip:hover{background:none}
-  #cats .ch-f{width:56px;height:56px;border-radius:10px}
-  #cats .ch-n{font-size:15px}#cats .ch-s{font-size:13px}
-  #cats .ch-a{width:40px;height:40px;font-size:22px}#cats .chip[aria-pressed="true"] .ch-a{font-size:18px}
+  :is(#cats,#indicList) .chip{grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;padding:8px 2px;min-height:72px}
+  :is(#cats,#indicList) .chip:hover{background:none}
+  :is(#cats,#indicList) .ch-f{width:56px;height:56px;border-radius:10px}
+  :is(#cats,#indicList) .ch-n{font-size:15px}:is(#cats,#indicList) .ch-s{font-size:13px}
+  :is(#cats,#indicList) .ch-a{width:40px;height:40px;font-size:22px}:is(#cats,#indicList) .chip[aria-pressed="true"] .ch-a{font-size:18px}
   body[data-mtab="plantas"] .topnav,body[data-mtab="plano"] .topnav{display:none}
   #out .summary{order:5}#out .banner{order:6}
   .so-pc{display:none}.so-cel{display:inline}
@@ -961,7 +961,7 @@ const INDIC_TXT={
 const INDIC_ADD={compactado:['guandu','crotalaria','feijaoporco','mandioca'],pobre:['guandu','crotalaria','feijaoporco','margaridao']};
 function renderIndic(){
   const on=new Set(S.indic||[]);
-  $('indicList').innerHTML=INDIC.map(([id,n,sci])=>`<button type="button" class="chip" data-ind="${id}" aria-pressed="${on.has(id)}">${esc(n)}</button>`).join('');
+  $('indicList').innerHTML=INDIC.map(([id,n,sci])=>`<button type="button" class="chip" data-ind="${id}" aria-pressed="${on.has(id)}"><img class="ch-f" loading="lazy" src="${fotoMiniInd(sci)}" alt="Foto de ${esc(n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t"><span class="ch-n">${esc(n)}</span><span class="ch-s">${esc(sci)}</span></span><span class="ch-a" aria-hidden="true"></span></button>`).join('');
   const sel=INDIC.filter(x=>on.has(x[0]));
   if(!sel.length){$('indicRes').innerHTML='';return;}
   const tags={};sel.forEach(x=>x[4].forEach(t=>{(tags[t]=tags[t]||[]).push(x);}));
@@ -1024,6 +1024,7 @@ if(!window.FOTO_PREV)fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}
 // miniatura da lista no celular: foto própria ou a guardada no site
 const FOTO_VAZIA='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#E8EBD0"/><path d="M28 42V24M28 30c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="none" stroke="#8A9452" stroke-width="2.4" stroke-linecap="round"/></svg>');
 const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||(window.FOTO_PREV&&FOTO_PREV['fruta:'+s.id]||{}).f||('fotos/especies/fruta-'+s.id.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')+'.jpg');
+const fotoMiniInd=sci=>{const L=FOTO_LOCAL[sci];if(L)return L[0];const k='ind:'+sci,P=window.FOTO_PREV&&FOTO_PREV[k];return P?P.f:'fotos/especies/'+k.toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')+'.jpg';};
 const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
 // mostra no cartão uma foto que já está no site (própria ou baixada)
 function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred)}</span>`);}
@@ -1075,10 +1076,11 @@ function fotoMostraFruta(btn){
 }
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
 const IB=document.getElementById('indicBox');
-IB.addEventListener('pointerover',e=>{const c=e.target.closest('[data-ind]');if(c&&c!==fotoAt)fotoMostra(c);});
+IB.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest('[data-ind]');if(c&&c!==fotoAt)fotoMostra(c);});
 IB.addEventListener('pointerout',e=>{const c=e.target.closest('[data-ind]');if(c&&!c.contains(e.relatedTarget))fotoEsconde();});
-IB.addEventListener('focusin',e=>{const c=e.target.closest('[data-ind]');if(c)fotoMostra(c);});
+IB.addEventListener('focusin',e=>{if(isMob())return;const c=e.target.closest('[data-ind]');if(c)fotoMostra(c);});
 IB.addEventListener('focusout',fotoEsconde);
+IB.addEventListener('click',e=>{const f=e.target.closest('.ch-f');if(!f)return;e.preventDefault();e.stopImmediatePropagation();const c=f.closest('[data-ind]');if(c)fotoMostra(c);},true);
 // frutíferas na lista de plantas
 const CATSEL=document.getElementById('cats');
 CATSEL.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&temFoto(c.dataset.id))fotoMostraFruta(c);});
