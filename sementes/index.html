@@ -44,7 +44,8 @@ h3{font-size:1.1rem}
 .eyebrow{font-family:var(--f-body);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow a{color:inherit}
 header{display:flex;flex-direction:column;gap:10px}
-.lede{margin:0;max-width:64ch;color:var(--muted)}
+.lede{margin:0;max-width:64ch;color:var(--muted)}.lede-c{display:none}
+@media (max-width:640px){.lede-l{display:none}.lede-c{display:inline}header .stats,header .estleg{display:none}header{padding-bottom:6px}}
 .stats{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--f-body);font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--verde-t)}
 .stats b{color:var(--verde-t);font-weight:700}
 .c-agua,.filtros .c-agua{--c:var(--cv-water)}
@@ -116,7 +117,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 .plan-l{grid-column:1/-1;margin:0}
 .plan-l a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--leaf);text-decoration:none;border:1px solid var(--leaf);border-radius:999px;padding:5px 12px;background:var(--surface)}
-.plan-l a:hover{background:var(--leaf-soft)}
+.plan-l a:hover{background:var(--leaf-soft)}.plan-l a.ja{background:var(--leaf-soft);border-style:dashed}
 .plano-b{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;border:1.5px solid rgba(52,128,44,.85);border-radius:10px;background:rgba(88,170,60,.17);font-size:.95rem}
 .plano-b a{font-weight:700}
 /* filtros */
@@ -269,7 +270,7 @@ details.ficha>summary{grid-template-columns:64px minmax(0,1fr) auto}
   <h1>Sementes do Quintal</h1>
   </div>
   </div>
-  <p class="lede">Como multiplicar cada planta do Quintal: onde conseguir a semente ou o galho, como preparar, quanto tempo leva para nascer e como plantar. As fichas cobrem todas as espécies do aplicativo, das hortaliças às grandes árvores nativas.</p>
+  <p class="lede"><span class="lede-l">Como multiplicar cada planta do Quintal: onde conseguir a semente ou o galho, como preparar, quanto tempo leva para nascer e como plantar. As fichas cobrem todas as espécies do aplicativo, das hortaliças às grandes árvores nativas.</span><span class="lede-c">Como multiplicar cada planta do Quintal, por semente, estaca ou divisão.</span></p>
   <p class="hero-free">Aplicativo de uso <strong>público</strong> e <strong>gratuito</strong>.<span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></p>
   <div class="stats" id="stats"></div>
   <ul class="estleg" aria-label="Legenda de estratos"><li><span class="sig" data-sig="E"></span>Emergente</li><li><span class="sig" data-sig="A"></span>Alto</li><li><span class="sig" data-sig="M"></span>Médio</li><li><span class="sig" data-sig="B"></span>Baixo</li><li><span class="sig" data-sig="R"></span>Rasteiro</li><li><button type="button" class="info" id="estinfo-btn" aria-expanded="false" aria-controls="estinfo" aria-label="O que são os estratos"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".6" class="pt"/></svg></button></li></ul>
@@ -400,6 +401,8 @@ let gsel='', fsel=new Set(), q='';
 const APP_URL='https://quintal.marianacoan.com/';
 // espécies que saíram do app (as fichas continuam aqui, mas sem link para planejar)
 const NO_APP=new Set(['tuna']);
+// plantas que já estão no projeto do Quintal (mesmo site, mesmo armazenamento do navegador)
+let MEU=new Set();try{const s=JSON.parse(localStorage.getItem('quintal-saf-v3')||'null');if(s&&!s.exemplo&&Array.isArray(s.sel))MEU=new Set(s.sel);}catch(e){}
 // vindo do app: ?ids=... mostra só as plantas do plano
 let PLANO=null;try{const u=new URLSearchParams(location.search).get('ids');if(u){const ids=u.split(',').map(x=>x.trim().replace(/_/g,'-')).filter(x=>DATA.some(d=>d.id===x));if(ids.length)PLANO=new Set(ids);}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -508,7 +511,7 @@ const ICON={
   const tags=d.v.map(v=>`<span class="tag via">${VIA[v]}</span>`).join('')+(d.t?`<span class="tag t-${d.t}" title="${TIPO[d.t][1]}">${TIPO[d.t][0]}</span>`:'')+(d.ag?`<span class="tag ag-${d.ag}" title="${AGUA[d.ag][1]}">${AGUA[d.ag][0]}</span>`:'')+(d.inv?'<span class="tag inv">invasora em SP</span>':'');
   const meses=d.m&&d.m.length?`<div><h3>Melhor época para plantar</h3><div class="meses" aria-label="Meses de plantio">${[...M].map((l,i)=>`<span class="${d.m.includes(i+1)?'on':''}" title="${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][i]}">${l}</span>`).join('')}</div></div>`:'';
   const gl=d.g==='—'?'':`<span class="germ"><b>${esc(d.g)}</b>dias para nascer</span>`;
-  return `<details class="ficha"${k&&k!==d.gr?'':` id="${d.id}"`}><summary><span class="foto" data-k="${d.id}">${catIco(d.gr)}</span><span class="nome"><b>${d.e?sig(d.e):''}${esc(d.n)}${d.o&&ICON[d.o]?`<span class="ico-w" role="img" aria-label="${ORIG_TXT[d.o]}" title="${ORIG_TXT[d.o]}">${ICON[d.o]}</span>`:''}${d.inv?`<span class="inv-tag" title="${esc(d.inv)}">invasora</span>`:''}${d.cer?`<span class="cer-tag" role="img" aria-label="Espécie do cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}</b><i>${esc(d.sci)}${d.o?' · '+ORIG[d.o]:''}</i></span>${gl}<span class="tags">${tags}</span></summary><div class="corpo"><figure class="fig" data-k="${d.id}"></figure><div><h3>Onde conseguir</h3><p>${esc(d.ob)}</p></div><div><h3>Como preparar</h3><p>${esc(d.pr)}</p></div><div><h3>Como plantar</h3><p>${esc(d.pl)}</p></div>${d.est?`<div class="agua"><h3>Estaquia passo a passo</h3><ol>${d.est.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="af">Fonte: ${esc(d.ef)}</p></div>`:''}${d.agua?`<div class="agua"><h3>Enraizar na água</h3><ol>${d.agua.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="af">Fonte: ${esc(d.af)}</p></div>`:''}${meses}${d.d?`<p class="dica">${esc(d.d)}</p>`:''}${NO_APP.has(d.id)?'':`<p class="plan-l"><a href="${APP_URL}?add=${encodeURIComponent(d.id.replace(/-/g,'_'))}">Planejar no Quintal <span aria-hidden="true">→</span></a></p>`}</div></details>`;
+  return `<details class="ficha"${k&&k!==d.gr?'':` id="${d.id}"`}><summary><span class="foto" data-k="${d.id}">${catIco(d.gr)}</span><span class="nome"><b>${d.e?sig(d.e):''}${esc(d.n)}${d.o&&ICON[d.o]?`<span class="ico-w" role="img" aria-label="${ORIG_TXT[d.o]}" title="${ORIG_TXT[d.o]}">${ICON[d.o]}</span>`:''}${d.inv?`<span class="inv-tag" title="${esc(d.inv)}">invasora</span>`:''}${d.cer?`<span class="cer-tag" role="img" aria-label="Espécie do cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}</b><i>${esc(d.sci)}${d.o?' · '+ORIG[d.o]:''}</i></span>${gl}<span class="tags">${tags}</span></summary><div class="corpo"><figure class="fig" data-k="${d.id}"></figure><div><h3>Onde conseguir</h3><p>${esc(d.ob)}</p></div><div><h3>Como preparar</h3><p>${esc(d.pr)}</p></div><div><h3>Como plantar</h3><p>${esc(d.pl)}</p></div>${d.est?`<div class="agua"><h3>Estaquia passo a passo</h3><ol>${d.est.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="af">Fonte: ${esc(d.ef)}</p></div>`:''}${d.agua?`<div class="agua"><h3>Enraizar na água</h3><ol>${d.agua.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="af">Fonte: ${esc(d.af)}</p></div>`:''}${meses}${d.d?`<p class="dica">${esc(d.d)}</p>`:''}${NO_APP.has(d.id)?'':MEU.has(d.id.replace(/-/g,'_'))?`<p class="plan-l"><a class="ja" href="${APP_URL}"><span aria-hidden="true">✓</span> Já está no seu plano · ver no Quintal</a></p>`:`<p class="plan-l"><a href="${APP_URL}?add=${encodeURIComponent(d.id.replace(/-/g,'_'))}">Planejar no Quintal <span aria-hidden="true">→</span></a></p>`}</div></details>`;
 }
 const ABERTOS=new Set();
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('grupo')&&!(q||fsel.size||gsel)){t.open?ABERTOS.add(t.dataset.g):ABERTOS.delete(t.dataset.g);}},true);
