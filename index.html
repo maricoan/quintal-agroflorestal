@@ -1019,11 +1019,11 @@ function fotoInat(chave,sci){
   FOTO.set(chave,pr);return pr;
 }
 // fotos guardadas no próprio site (baixadas uma vez por tools/baixar_fotos.py): abrem na hora, sem consultar outros sites
-let FOTO_SITE={};
-fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}).then(j=>{FOTO_SITE=j||{};}).catch(()=>{});
+let FOTO_SITE=window.FOTO_PREV||{};
+if(!window.FOTO_PREV)fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}).then(j=>{FOTO_SITE=j||{};}).catch(()=>{});
 // miniatura da lista no celular: foto própria ou a guardada no site
 const FOTO_VAZIA='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#E8EBD0"/><path d="M28 42V24M28 30c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="none" stroke="#8A9452" stroke-width="2.4" stroke-linecap="round"/></svg>');
-const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||('fotos/especies/fruta-'+s.id.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')+'.jpg');
+const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||(window.FOTO_PREV&&FOTO_PREV['fruta:'+s.id]||{}).f||('fotos/especies/fruta-'+s.id.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')+'.jpg');
 const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
 // mostra no cartão uma foto que já está no site (própria ou baixada)
 function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred)}</span>`);}
