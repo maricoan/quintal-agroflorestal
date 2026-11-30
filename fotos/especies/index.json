@@ -564,10 +564,25 @@
 "f": "fotos/especies/fruta-aroeira.jpg",
 "h": "19dfc1c58b"
 },
+"fruta:arranhagato": {
+"c": "iNaturalist · (c) Mauricio Mercadante, some rights reserved (CC BY-NC-SA)",
+"f": "fotos/especies/fruta-arranhagato.jpg",
+"h": "f814255bad"
+},
 "fruta:assapeixe": {
 "c": "Wikimedia Commons · Mariana Guerra Staudt & Nádia Roque · CC BY 4.0",
 "f": "fotos/especies/fruta-assapeixe.jpg",
 "h": "2e564b60f4"
+},
+"fruta:assapeixeroxo": {
+"c": "iNaturalist · (c) Santiago Mailhos, some rights reserved (CC BY-NC), uploaded by Santiago Mailhos",
+"f": "fotos/especies/fruta-assapeixeroxo.jpg",
+"h": "ef007ed0c8"
+},
+"fruta:azulzinha": {
+"c": "iNaturalist · (c) Ruth Ripley, all rights reserved, uploaded by Ruth Ripley",
+"f": "fotos/especies/fruta-azulzinha.jpg",
+"h": "998d68efa2"
 },
 "fruta:baleeira": {
 "c": "Wikimedia Commons · Marcia Stefani · CC BY 2.0",
@@ -578,6 +593,11 @@
 "c": "Wikimedia Commons · TimothyPilgrim · CC BY-SA 3.0",
 "f": "fotos/especies/fruta-banana.jpg",
 "h": "2507a81745"
+},
+"fruta:barbadebode": {
+"c": "iNaturalist · (c) Denilson Branco, some rights reserved (CC BY-NC), uploaded by Denilson Branco",
+"f": "fotos/especies/fruta-barbadebode.jpg",
+"h": "639a1b473d"
 },
 "fruta:barbasco": {
 "c": "Wikimedia Commons · Andrés González · CC BY-SA 3.0",
@@ -593,6 +613,11 @@
 "c": "Wikimedia Commons · Denis A. C. Conrado · Attribution",
 "f": "fotos/especies/fruta-baru.jpg",
 "h": "8d1554006f"
+},
+"fruta:batatadeperdiz": {
+"c": "iNaturalist · (c) Êla Kroker, some rights reserved (CC BY-NC), uploaded by Êla Kroker",
+"f": "fotos/especies/fruta-batatadeperdiz.jpg",
+"h": "892546dbd5"
 },
 "fruta:batatadoce": {
 "c": "iNaturalist · no rights reserved, uploaded by 葉子",
@@ -624,6 +649,11 @@
 "f": "fotos/especies/fruta-boldo.jpg",
 "h": "7fc218ce8d"
 },
+"fruta:branqueja": {
+"c": "iNaturalist · (c) Mario Barroso, some rights reserved (CC BY), uploaded by Mario Barroso",
+"f": "fotos/especies/fruta-branqueja.jpg",
+"h": "bb8775b1be"
+},
 "fruta:buriti": {
 "c": "Wikimedia Commons · Dick Culbert from Gibsons, B.C., Canada · CC BY 2.0",
 "f": "fotos/especies/fruta-buriti.jpg",
@@ -639,6 +669,16 @@
 "f": "fotos/especies/fruta-cafe.jpg",
 "h": "58184aa0f1"
 },
+"fruta:cafezinho": {
+"c": "iNaturalist · (c) Wata, all rights reserved, uploaded by Wata",
+"f": "fotos/especies/fruta-cafezinho.jpg",
+"h": "0a61476e20"
+},
+"fruta:cambui": {
+"c": "iNaturalist · (c) Angel Fernandez, some rights reserved (CC BY-NC), uploaded by Angel Fernandez",
+"f": "fotos/especies/fruta-cambui.jpg",
+"h": "d444009a3c"
+},
 "fruta:canaacucar": {
 "c": "Wikimedia Commons · Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain",
 "f": "fotos/especies/fruta-canaacucar.jpg",
@@ -653,6 +693,11 @@
 "c": "iNaturalist · (c) Breno Tardin, all rights reserved, uploaded by Breno Tardin",
 "f": "fotos/especies/fruta-candeia.jpg",
 "h": "5ad16485f6"
+},
+"fruta:canelabatalha": {
+"c": "iNaturalist · (c) Ângelo Corrêa, all rights reserved, uploaded by Ângelo Corrêa",
+"f": "fotos/especies/fruta-canelabatalha.jpg",
+"h": "fe1366fe1e"
 },
 "fruta:caneladevelho": {
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
@@ -779,10 +824,20 @@
 "f": "fotos/especies/fruta-dormideira.jpg",
 "h": "f5e6a8f13e"
 },
+"fruta:douradinha": {
+"c": "iNaturalist · (c) Santiago Mailhos, some rights reserved (CC BY-NC), uploaded by Santiago Mailhos",
+"f": "fotos/especies/fruta-douradinha.jpg",
+"h": "9e78530b27"
+},
 "fruta:dyckia": {
 "c": "Wikimedia Commons · CC BY-SA 3.0",
 "f": "fotos/especies/fruta-dyckia.jpg",
 "h": "64405bf262"
+},
+"fruta:elegante": {
+"c": "iNaturalist · (c) Jay Keller, all rights reserved, uploaded by Jay Keller",
+"f": "fotos/especies/fruta-elegante.jpg",
+"h": "4ff00c4ae2"
 },
 "fruta:embauba": {
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
@@ -864,6 +919,11 @@
 "f": "fotos/especies/fruta-goiaba.jpg",
 "h": "5816b27084"
 },
+"fruta:goiabeiramato": {
+"c": "iNaturalist · (c) Liu Idárraga Orozco, some rights reserved (CC BY-NC), uploaded by Liu Idárraga Orozco",
+"f": "fotos/especies/fruta-goiabeiramato.jpg",
+"h": "c36f400b38"
+},
 "fruta:gramamissioneira": {
 "c": "Wikimedia Commons · Forest & Kim Starr · CC BY 3.0",
 "f": "fotos/especies/fruta-gramamissioneira.jpg",
@@ -934,6 +994,11 @@
 "f": "fotos/especies/fruta-jambu.jpg",
 "h": "38e79f31d6"
 },
+"fruta:jarrinha": {
+"c": "iNaturalist · (c) Guendo Sumiyori, some rights reserved (CC BY-NC), uploaded by Guendo Sumiyori",
+"f": "fotos/especies/fruta-jarrinha.jpg",
+"h": "3726924ac0"
+},
 "fruta:jatobacerrado": {
 "c": "Wikimedia Commons · Denis Conrado · CC BY 3.0",
 "f": "fotos/especies/fruta-jatobacerrado.jpg",
@@ -948,6 +1013,16 @@
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
 "f": "fotos/especies/fruta-jucara.jpg",
 "h": "701647380a"
+},
+"fruta:juqueri": {
+"c": "iNaturalist · (c) Santiago Mailhos, some rights reserved (CC BY-NC), uploaded by Santiago Mailhos",
+"f": "fotos/especies/fruta-juqueri.jpg",
+"h": "95aeab6314"
+},
+"fruta:juqueriamarelo": {
+"c": "iNaturalist · (c) Igor Azevedo, some rights reserved (CC BY-NC), uploaded by Igor Azevedo",
+"f": "fotos/especies/fruta-juqueriamarelo.jpg",
+"h": "51ee11f100"
 },
 "fruta:jurubeba": {
 "c": "iNaturalist · (c) Rodrigo S, all rights reserved, uploaded by Rodrigo S",
@@ -1069,6 +1144,11 @@
 "f": "fotos/especies/fruta-melancia.jpg",
 "h": "435c3648c6"
 },
+"fruta:melaozinho": {
+"c": "iNaturalist · (c) Laurent Quéno, some rights reserved (CC BY-NC), uploaded by Laurent Quéno",
+"f": "fotos/especies/fruta-melaozinho.jpg",
+"h": "19632b0a1e"
+},
 "fruta:mexerica": {
 "c": "Wikimedia Commons · 4028mdk09 · CC BY-SA 3.0",
 "f": "fotos/especies/fruta-mexerica.jpg",
@@ -1079,10 +1159,20 @@
 "f": "fotos/especies/fruta-milho.jpg",
 "h": "d76963ad68"
 },
+"fruta:mimosaamarela": {
+"c": "iNaturalist · (c) Alex Popovkin, some rights reserved (CC BY-NC-ND), uploaded by Alex Popovkin",
+"f": "fotos/especies/fruta-mimosaamarela.jpg",
+"h": "3b4fa56465"
+},
 "fruta:mulungu": {
 "c": "Wikimedia Commons · Lokionly · CC BY-SA 3.0",
 "f": "fotos/especies/fruta-mulungu.jpg",
 "h": "9efa1b9370"
+},
+"fruta:murici": {
+"c": "iNaturalist · (c) Antônio, some rights reserved (CC BY-NC), uploaded by Antônio",
+"f": "fotos/especies/fruta-murici.jpg",
+"h": "4491577c8f"
 },
 "fruta:muricicampo": {
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
@@ -1118,6 +1208,11 @@
 "c": "Wikimedia Commons · Jack2020son · CC BY-SA 4.0",
 "f": "fotos/especies/fruta-paudalho.jpg",
 "h": "cd3ac49547"
+},
+"fruta:pauterra": {
+"c": "iNaturalist · (c) Mauricio Mercadante, some rights reserved (CC BY-NC-SA)",
+"f": "fotos/especies/fruta-pauterra.jpg",
+"h": "63e3773e61"
 },
 "fruta:peitodepombo": {
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
@@ -1234,6 +1329,16 @@
 "f": "fotos/especies/fruta-sapucaia.jpg",
 "h": "ac7caed7f0"
 },
+"fruta:senaempenada": {
+"c": "iNaturalist · (c) Morten Ross, some rights reserved (CC BY), uploaded by Morten Ross",
+"f": "fotos/especies/fruta-senaempenada.jpg",
+"h": "fcdb722380"
+},
+"fruta:sumare": {
+"c": "iNaturalist · (c) Fernando Farias, some rights reserved (CC BY-NC), uploaded by Fernando Farias",
+"f": "fotos/especies/fruta-sumare.jpg",
+"h": "26f1935027"
+},
 "fruta:taioba": {
 "c": "Wikimedia Commons · Obsidian Soul · CC BY-SA 4.0",
 "f": "fotos/especies/fruta-taioba.jpg",
@@ -1263,6 +1368,11 @@
 "c": "Wikimedia Commons · CC BY-SA 2.5",
 "f": "fotos/especies/fruta-vedelia.jpg",
 "h": "23d898edc7"
+},
+"fruta:velamebranco": {
+"c": "iNaturalist · (c) Tatiana Maia, all rights reserved, uploaded by Tatiana Maia",
+"f": "fotos/especies/fruta-velamebranco.jpg",
+"h": "a7b0616af2"
 },
 "ind:Acanthospermum hispidum": {
 "c": "Wikimedia Commons · J.M.Garg · CC BY 3.0",
@@ -1398,6 +1508,11 @@
 "c": "Wikimedia Commons · MSH Sourav · CC BY-SA 4.0",
 "f": "fotos/especies/inv-bananaorn.jpg",
 "h": "253ab32f6b"
+},
+"inv:braquiaria": {
+"c": "iNaturalist · (c) 傻子, some rights reserved (CC BY-NC), uploaded by 傻子",
+"f": "fotos/especies/inv-braquiaria.jpg",
+"h": "9ab61285ff"
 },
 "inv:brilhantina": {
 "c": "Wikimedia Commons · Forest & Kim Starr · CC BY 3.0",
