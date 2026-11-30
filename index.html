@@ -208,7 +208,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .sig i:not([class]){background:var(--line)}
 .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6.75px}.sig i:nth-child(3){height:9.5px}.sig i:nth-child(4){height:12.25px}.sig i:nth-child(5){height:15px}
 .chip[aria-pressed="true"]{background:var(--leaf-soft);border-color:var(--leaf);font-weight:700}
-.ch-f,.ch-s,.ch-a{display:none}.ch-t{display:contents}
+.ch-f,.ch-s,.ch-a{display:none}.so-cel{display:none}.ch-t{display:contents}
 .chip .x{color:var(--muted);font-weight:400;margin-left:2px}
 .chip.off{opacity:.62}
 .leg-off{pointer-events:none;flex:none;font-size:12px;padding:2px 8px;margin-right:2px}
@@ -600,7 +600,7 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   #cats .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
   body[data-mtab="plantas"] .topnav,body[data-mtab="plano"] .topnav{display:none}
   #out .summary{order:5}#out .banner{order:6}
-  .so-pc{display:none}
+  .so-pc{display:none}.so-cel{display:inline}
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))!important}
   body[data-mtab="plantas"] #sec-espaco,body[data-mtab="plantas"] #sec-solo,body[data-mtab="plano"] #sec-solo,body[data-mtab="plantas"] #out,body[data-mtab="plantas"] .hero{display:none}
   body[data-mtab="plano"] .grid>.col:first-child,body[data-mtab="plano"] .hero{display:none}
@@ -860,7 +860,7 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
         <div class="busca-w"><label class="sr" for="busca">Buscar planta</label><svg class="busca-ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.2 11.2 16 16"/></svg><input id="busca" type="text" placeholder="Buscar"></div>
         <div class="inv-busca" id="invBusca" aria-live="polite" hidden></div>
         <div class="tray" id="tray" aria-live="polite"></div>
-        <p class="chipinfo" id="chipinfo" aria-live="polite"><span class="ci-d">Passe o mouse ou toque numa planta para ver o estrato, a luz e a origem.</span></p>
+        <p class="chipinfo" id="chipinfo" aria-live="polite"><span class="ci-d"><span class="so-pc">Passe o mouse ou toque numa planta para ver o estrato, a luz e a origem.</span><span class="so-cel">Toque na foto para ver maior; no + para escolher.</span></span></p>
         <div class="cats-w"><button type="button" class="cats-arr up" data-catsrol="-1" aria-label="Rolar a lista para cima" hidden><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M3 10l7-7 7 7"/></svg></button>
         <div class="cats" id="cats"></div>
         <button type="button" class="cats-arr down" data-catsrol="1" aria-label="Rolar a lista para baixo" hidden><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M3 2l7 7 7-7"/></svg></button></div>
@@ -1832,7 +1832,7 @@ function showInfo(id){
 $('cats').addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
 $('cats').addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
 // ao tirar o mouse (ou o foco) de uma planta, o campo volta ao texto inicial
-function clearInfo(){const ci=$('chipinfo');ci.innerHTML='<span class="ci-d">Passe o mouse ou toque numa planta para ver o estrato, a luz e a origem.</span>';ci.title='';}
+function clearInfo(){const ci=$('chipinfo');ci.innerHTML='<span class="ci-d"><span class="so-pc">Passe o mouse ou toque numa planta para ver o estrato, a luz e a origem.</span><span class="so-cel">Toque na foto para ver maior; no + para escolher.</span></span>';ci.title='';}
 // a informação fica um instante depois de sair da planta, para dar tempo de clicar no link da barra
 let ciT=0;const ciLater=()=>{clearTimeout(ciT);ciT=setTimeout(()=>{if(!$('chipinfo').matches(':hover'))clearInfo();},1600);};
 $('cats').addEventListener('mouseover',()=>clearTimeout(ciT));
