@@ -260,10 +260,13 @@
    "_id": "obs-a5-20261121",
    "data": "2026-11-21",
    "area": "a5",
-   "tipo": "observacao",
-   "titulo": "Canteiro de aromáticas",
-   "texto": "A faixa ao longo do muro, com as mudas tutoradas, a palha de bananeira cobrindo o solo e a borda de manilhas.",
-   "especies": [],
+   "tipo": "plantio",
+   "titulo": "Novo plantio no canteiro de aromáticas",
+   "texto": "Junto das aromáticas foram plantadas 1 castanha-do-maranhão e 4 helicônias. A faixa segue com a palha de bananeira cobrindo o solo e a borda de manilhas.",
+   "especies": [
+    "castanha-do-maranhão",
+    "helicônia"
+   ],
    "fotos": [
     "06863fa351ba6e8008ec48b4be52cb2c"
    ],
@@ -275,8 +278,12 @@
    "area": "a4",
    "tipo": "plantio",
    "titulo": "Plantio da área 4",
-   "texto": "Dia de plantio na área 4, em frente ao mural \"Resiste\": a árvore do meio já está no chão, com terra nova em volta, e as estacas marcam as covas junto às bananeiras e ao muro do fundo.",
-   "especies": [],
+   "texto": "Plantamos na área 4, em frente ao mural \"Resiste\": ora-pro-nóbis junto ao muro direito, 1 castanha-do-maranhão e 1 amoreira. As vedélias do plano ainda vão ser plantadas; as helicônias foram para o canteiro de aromáticas.",
+   "especies": [
+    "ora-pro-nóbis",
+    "castanha-do-maranhão",
+    "amoreira"
+   ],
    "fotos": [
     "e21906fc144ac8a1a36a24dc16ad555d",
     "93413d0fd320503b78837755716f5c27"
@@ -309,7 +316,7 @@
    "estrato": "medio",
    "nome": "Amoreira",
    "qtd": 1,
-   "status": "muda",
+   "status": "plantada",
    "unidade": "mudas",
    "_id": "amoreira-a4"
   },
@@ -352,16 +359,16 @@
    "criado": 1795051500001,
    "nome": "Castanha-do-maranhão",
    "qtd": 1,
-   "status": "muda",
+   "status": "plantada",
    "unidade": "mudas",
    "_id": "castanha-do-maranhao-a4"
   },
   {
-   "area": "",
+   "area": "a5",
    "criado": 1792461200003,
    "nome": "Castanha-do-maranhão",
    "qtd": 1,
-   "status": "muda",
+   "status": "plantada",
    "_id": "castanha-do-maranhao"
   },
   {
@@ -379,16 +386,6 @@
    "qtd": 1,
    "status": "plantada",
    "_id": "dedaleira"
-  },
-  {
-   "area": "a4",
-   "criado": 1795051500002,
-   "estrato": "medio",
-   "nome": "Helicônia",
-   "qtd": 4,
-   "status": "muda",
-   "unidade": "mudas",
-   "_id": "heliconia-a4"
   },
   {
    "area": "a5",
@@ -438,7 +435,7 @@
    "criado": 1795051500003,
    "nome": "Ora-pro-nóbis",
    "qtd": 2,
-   "status": "muda",
+   "status": "plantada",
    "unidade": "mudas",
    "_id": "ora-pro-nobis-a4"
   },
@@ -475,6 +472,16 @@
    "status": "muda",
    "unidade": "mudas",
    "_id": "vedelia-a4"
+  },
+  {
+   "_id": "heliconia-a5",
+   "nome": "Helicônia",
+   "qtd": 4,
+   "area": "a5",
+   "status": "plantada",
+   "unidade": "mudas",
+   "estrato": "medio",
+   "criado": 1795782100005
   }
  ],
  "pinos": {
@@ -525,22 +532,6 @@
    "castanha-do-maranhao-a4~1": {
     "x": 2.3,
     "y": 2.3
-   },
-   "heliconia-a4~1": {
-    "x": 1.7,
-    "y": 0.55
-   },
-   "heliconia-a4~2": {
-    "x": 2.9,
-    "y": 0.55
-   },
-   "heliconia-a4~3": {
-    "x": 4.1,
-    "y": 0.55
-   },
-   "heliconia-a4~4": {
-    "x": 5.3,
-    "y": 0.55
    },
    "ora-pro-nobis-a4~1": {
     "x": 5.6,
