@@ -208,6 +208,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .sig i:not([class]){background:var(--line)}
 .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6.75px}.sig i:nth-child(3){height:9.5px}.sig i:nth-child(4){height:12.25px}.sig i:nth-child(5){height:15px}
 .chip[aria-pressed="true"]{background:var(--leaf-soft);border-color:var(--leaf);font-weight:700}
+.ch-f,.ch-s,.ch-a{display:none}.ch-t{display:contents}
 .chip .x{color:var(--muted);font-weight:400;margin-left:2px}
 .chip.off{opacity:.62}
 .leg-off{pointer-events:none;flex:none;font-size:12px;padding:2px 8px;margin-right:2px}
@@ -585,6 +586,18 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   .hero-short{display:block}
   .hero-ill{flex-basis:auto;width:78%;margin:0 auto}
   body[data-mtab="espaco"] #sec-plantas,body[data-mtab="espaco"] #out{display:none}
+  #cats .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
+  #cats .chip{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 2px;font-weight:400;min-height:72px}
+  #cats .chip[aria-pressed="true"]{background:none;font-weight:400}
+  #cats .chip.off .ch-f{opacity:.55}
+  #cats .ch-f{display:block;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--leaf-soft)}
+  #cats .ch-t{display:block;min-width:0}
+  #cats .ch-n{font-weight:700;font-size:15px}
+  #cats .ch-s{display:block;color:var(--muted);font-style:italic;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #cats .ch-a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);background:var(--surface);font:700 22px/1 system-ui,sans-serif}
+  #cats .ch-a::before{content:"+"}
+  #cats .chip[aria-pressed="true"] .ch-a{background:var(--leaf);color:var(--surface);font-size:18px}
+  #cats .chip[aria-pressed="true"] .ch-a::before{content:"✓"}
   body[data-mtab="plantas"] .topnav,body[data-mtab="plano"] .topnav{display:none}
   #out .summary{order:5}#out .banner{order:6}
   .so-pc{display:none}
@@ -1000,6 +1013,9 @@ function fotoInat(chave,sci){
 // fotos guardadas no próprio site (baixadas uma vez por tools/baixar_fotos.py): abrem na hora, sem consultar outros sites
 let FOTO_SITE={};
 fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}).then(j=>{FOTO_SITE=j||{};}).catch(()=>{});
+// miniatura da lista no celular: foto própria ou a guardada no site
+const FOTO_VAZIA='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#E8EBD0"/><path d="M28 42V24M28 30c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="none" stroke="#8A9452" stroke-width="2.4" stroke-linecap="round"/></svg>');
+const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||('fotos/especies/fruta-'+s.id.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')+'.jpg');
 const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
 // mostra no cartão uma foto que já está no site (própria ou baixada)
 function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred)}</span>`);}
@@ -1057,9 +1073,11 @@ IB.addEventListener('focusin',e=>{const c=e.target.closest('[data-ind]');if(c)fo
 IB.addEventListener('focusout',fotoEsconde);
 // frutíferas na lista de plantas
 const CATSEL=document.getElementById('cats');
-CATSEL.addEventListener('pointerover',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&temFoto(c.dataset.id))fotoMostraFruta(c);});
+CATSEL.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&c!==fotoAt&&temFoto(c.dataset.id))fotoMostraFruta(c);});
+// no celular a lista mostra a foto: tocar na foto abre a foto maior; tocar no resto da linha escolhe a planta
+CATSEL.addEventListener('click',e=>{const f=e.target.closest('.ch-f');if(!f||!isMob())return;e.preventDefault();e.stopImmediatePropagation();const c=f.closest('.chip[data-id]');if(c)fotoMostraFruta(c);},true);
 CATSEL.addEventListener('pointerout',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});
-CATSEL.addEventListener('focusin',e=>{const c=e.target.closest('.chip[data-id]');if(c&&temFoto(c.dataset.id))fotoMostraFruta(c);});
+CATSEL.addEventListener('focusin',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 CATSEL.addEventListener('focusout',fotoEsconde);
 addEventListener('scroll',fotoEsconde,{passive:true});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-ind],#cats .chip[data-id],[data-inv]'))fotoEsconde();});
@@ -1874,7 +1892,7 @@ function renderCats(){
     const chip=s=>{
       const on=S.sel.includes(s.id);
       const off=!s.sol.includes(S.sol);
-      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}>${sig(s.e)}${esc(nomeChip(s.n))}${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${s.o?` <span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span>`:''}${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
+      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${s.o?` <span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span>`:''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
     };
     const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n">${nOn?`${nOn} de ${items.length}`:items.length}</span></summary>`;
     if(k==='w'){
