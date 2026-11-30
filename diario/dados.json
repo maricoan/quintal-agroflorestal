@@ -1,5 +1,5 @@
 {
- "atualizado": "17/11/2026",
+ "atualizado": "30/11/2026",
  "entradas": [
   {
    "area": "a1",
@@ -240,6 +240,48 @@
    ],
    "fotos": [],
    "criado": 1795051400004
+  },
+  {
+   "_id": "obs-a7-20261121",
+   "data": "2026-11-21",
+   "area": "a7",
+   "tipo": "observacao",
+   "titulo": "Maravilha nascendo",
+   "texto": "Uma maravilha brotou das sementes, no meio da palha de bananeira e das pedras.",
+   "especies": [
+    "maravilha"
+   ],
+   "fotos": [
+    "461e8d15af07353ffe3f0fdadb4d2e04"
+   ],
+   "criado": 1795782000007
+  },
+  {
+   "_id": "obs-a5-20261121",
+   "data": "2026-11-21",
+   "area": "a5",
+   "tipo": "observacao",
+   "titulo": "Canteiro de aromáticas",
+   "texto": "A faixa ao longo do muro, com as mudas tutoradas, a palha de bananeira cobrindo o solo e a borda de manilhas.",
+   "especies": [],
+   "fotos": [
+    "06863fa351ba6e8008ec48b4be52cb2c"
+   ],
+   "criado": 1795782000005
+  },
+  {
+   "_id": "plantio-a4-20261121",
+   "data": "2026-11-21",
+   "area": "a4",
+   "tipo": "plantio",
+   "titulo": "Plantio da área 4",
+   "texto": "Dia de plantio na área 4, em frente ao mural \"Resiste\": a árvore do meio já está no chão, com terra nova em volta, e as estacas marcam as covas junto às bananeiras e ao muro do fundo.",
+   "especies": [],
+   "fotos": [
+    "e21906fc144ac8a1a36a24dc16ad555d",
+    "93413d0fd320503b78837755716f5c27"
+   ],
+   "criado": 1795782000004
   }
  ],
  "plantas": [
