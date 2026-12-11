@@ -686,6 +686,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 .crown-d{fill:none;stroke:var(--st-a);stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
 .crown-f{fill:var(--st-a);opacity:.16;stroke:var(--st-a);stroke-width:1.2;stroke-opacity:.5}
 .p-gone{opacity:.22}.prod{fill:var(--fr-o);stroke:var(--surface);stroke-width:1.5}
+.wz-i{margin:.2rem 0 .5rem;font-size:.86rem;color:var(--ink-2,#555)}
 </style>
 
 <div class="wrap">
@@ -948,7 +949,7 @@ const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','
 function r(a,b){const o=[];let m=a;for(;;){o.push(m);if(m===b)break;m=m%12+1;}return o;}
 const ALL=r(1,12);
 const EST={E:'Emergente',A:'Alto',M:'Médio',B:'Baixo',R:'Rasteiro'};
-const CAT_ICO={j:'<path d="M5 9.5 a3 3 0 0 1 .6-5.9 a4 4 0 0 1 7.6 1 a2.5 2.5 0 0 1 -.2 4.9 Z"/><path d="M6 12 l-.8 2 M9 12 l-.8 2.6 M12 12 l-.8 2"/>',b:'<path d="M3.5 12.5 C2 9.5 4 7 6.5 7.5 C7 4.5 11 4 12 6.5 C15 6 16.5 9.5 14.5 12.5 Z"/><path d="M9 12.5 V16 M6.5 16 h5"/>',w:'<path d="M9 2.5 C6.5 6.5 4.5 9 4.5 11.5 a4.5 4.5 0 0 0 9 0 C13.5 9 11.5 6.5 9 2.5 Z"/><path d="M7 12.5 q1 1.6 3 1.4"/>',p:'<circle cx="9" cy="9" r="1.8"/><circle cx="9" cy="4.6" r="2.6"/><circle cx="13.2" cy="7.6" r="2.6"/><circle cx="11.6" cy="12.8" r="2.6"/><circle cx="6.4" cy="12.8" r="2.6"/><circle cx="4.8" cy="7.6" r="2.6"/>',f:'<circle cx="9" cy="11" r="5"/><path d="M9 6 q2 -4 6 -3 q-1 4 -6 3"/>',a:'<path d="M9 16 V9 M9 11 q-5 0 -6 -5 q5 0 6 5 M9 9 q4 -1 5 -5 q-4 0 -5 5"/>',t:'<path d="M5 16 L13 3 M7.4 12.2 l-3 -.8 M9.2 9.3 l-3 -.8 M11 6.4 l-3 -.8 M8.3 13.8 l3 .8 M10.1 10.9 l3 .8 M11.9 8 l3 .8"/>',h:'<path d="M4 14 Q4 4 14 4 Q14 14 4 14 Z M4 14 L11 7"/>',g:'<circle cx="9" cy="7" r="5"/><path d="M9 12 V17 M6 17 h6"/>',x:'<path d="M9 4 v10 M4 9 h10"/>',parc:'<path d="M3 14 Q3 6 9 6 Q9 14 3 14Z M15 14 Q15 6 9 6 Q9 14 15 14Z"/>'};
+const CAT_ICO={y:'<path d="M9 16V3"/><path d="M9 5c-2.5 0-4 1.3-4.3 3.5 2.5 0 4-1.3 4.3-3.5zM9 8c2.5 0 4 1.3 4.3 3.5-2.5 0-4-1.3-4.3-3.5z"/><path d="M3 16h12"/>',k:'<path d="M2.5 15.5c0-3.5 1.8-6 4-6 .5-2.5 2-4 3.5-4s3 1.5 3.4 4c2.2.2 2.1 3 2.1 6Z"/><path d="M6.5 9.5v6M10 5.5v10M13.4 9.6v5.9"/>',j:'<path d="M5 9.5 a3 3 0 0 1 .6-5.9 a4 4 0 0 1 7.6 1 a2.5 2.5 0 0 1 -.2 4.9 Z"/><path d="M6 12 l-.8 2 M9 12 l-.8 2.6 M12 12 l-.8 2"/>',b:'<path d="M3.5 12.5 C2 9.5 4 7 6.5 7.5 C7 4.5 11 4 12 6.5 C15 6 16.5 9.5 14.5 12.5 Z"/><path d="M9 12.5 V16 M6.5 16 h5"/>',w:'<path d="M9 2.5 C6.5 6.5 4.5 9 4.5 11.5 a4.5 4.5 0 0 0 9 0 C13.5 9 11.5 6.5 9 2.5 Z"/><path d="M7 12.5 q1 1.6 3 1.4"/>',p:'<circle cx="9" cy="9" r="1.8"/><circle cx="9" cy="4.6" r="2.6"/><circle cx="13.2" cy="7.6" r="2.6"/><circle cx="11.6" cy="12.8" r="2.6"/><circle cx="6.4" cy="12.8" r="2.6"/><circle cx="4.8" cy="7.6" r="2.6"/>',f:'<circle cx="9" cy="11" r="5"/><path d="M9 6 q2 -4 6 -3 q-1 4 -6 3"/>',a:'<path d="M9 16 V9 M9 11 q-5 0 -6 -5 q5 0 6 5 M9 9 q4 -1 5 -5 q-4 0 -5 5"/>',t:'<path d="M5 16 L13 3 M7.4 12.2 l-3 -.8 M9.2 9.3 l-3 -.8 M11 6.4 l-3 -.8 M8.3 13.8 l3 .8 M10.1 10.9 l3 .8 M11.9 8 l3 .8"/>',h:'<path d="M4 14 Q4 4 14 4 Q14 14 4 14 Z M4 14 L11 7"/>',g:'<circle cx="9" cy="7" r="5"/><path d="M9 12 V17 M6 17 h6"/>',x:'<path d="M9 4 v10 M4 9 h10"/>',parc:'<path d="M3 14 Q3 6 9 6 Q9 14 3 14Z M15 14 Q15 6 9 6 Q9 14 15 14Z"/>'};
 const catIco=k=>`<svg class="cat-ico" viewBox="0 0 18 18" aria-hidden="true">${CAT_ICO[k]||''}</svg>`;
 // Plantas espontâneas (ruderais) que indicam condições do solo. Fontes: Embrapa Hortaliças, Circular Técnica 62 (2008) [16];
 // Oficinas Agroecológicas UFSC, a partir de Embrapa, Cultivo do café orgânico [17]
@@ -1054,7 +1055,7 @@ const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||(window.FOTO_PREV&&FOTO_PR
 const fotoMiniInd=sci=>{const L=FOTO_LOCAL[sci];if(L)return L[0];const k='ind:'+sci,P=window.FOTO_PREV&&FOTO_PREV[k];return P?P.f:'fotos/especies/'+k.toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')+'.jpg';};
 const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
 // mostra no cartão uma foto que já está no site (própria ou baixada)
-function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred)}</span>`);}
+function fotoPronta(btn,nome,sub,src,cred,mot){fotoCard(btn,nome,sub,new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(nome)}" title="Foto: ${esc(cred)}" src="${esc(src)}">`;}
 function fotoBusca(sci){
   const nomes=[FOTO_NOME[sci]||sci.replace(/\s+spp?\.$/,'')];const g=sci.split(' ')[0];if(nomes[0]!==g)nomes.push(g);
   const tent=[];nomes.forEach(n=>['pt','en'].forEach(l=>tent.push([l,n])));
@@ -1081,7 +1082,7 @@ function fotoCard(btn,nome,sub,busca,arqs,extra){
   fotoEl.style.left=left+'px';fotoEl.style.top=top+'px';
   busca.then(f=>{if(fotoAt!==btn||!fotoEl)return;const box=fotoEl.querySelector('.if-img');
     const semFoto=()=>{box.textContent='Foto indisponível aqui. Veja em quintal.marianacoan.com';};
-    const poe=(src,cred)=>{box.innerHTML=`<img alt="Foto de ${esc(nome)}" src="${esc(src)}">`;const c=fotoEl.querySelector('.if-c');if(c)c.remove();fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(cred||'Wikipédia / Wikimedia Commons')}</span>`);return box.querySelector('img');};
+    const poe=(src,cred)=>{box.innerHTML=`<img alt="Foto de ${esc(nome)}" title="Foto: ${esc(cred||'Wikipédia / Wikimedia Commons')}" src="${esc(src)}">`;return box.querySelector('img');};
     const L=(arqs||[]).slice();
     const prox=()=>{if(fotoAt!==btn)return;const n=L.shift();if(!n){f?poe(f.src,f.cred):semFoto();return;}const im=poe(fotoArqUrl(n));im.onerror=()=>{im.onerror=null;prox();};};
     if(L.length)prox();else if(f)poe(f.src,f.cred);else semFoto();});
@@ -1124,7 +1125,7 @@ document.getElementById('indicBox').addEventListener('click',e=>{
   const u=e.target.closest('[data-indset]');if(u){S.solo=u.dataset.indset;S.exemplo=false;update();return;}
   const a=e.target.closest('[data-indadd]');if(a){a.dataset.indadd.split(',').forEach(i=>{if(!S.sel.includes(i))S.sel.push(i);});S.exemplo=false;update();}
 });
-const CATS=[['f','Frutíferas'],['a','Adubo verde e biomassa'],['t','Aromáticas'],['h','Hortaliças'],['p','Flores para polinizadores'],['b','Arbustivas'],['w','Beira d’água e nascentes'],['j','Jardim de chuva'],['g','Grandes árvores'],['x','Minhas plantas']];
+const CATS=[['f','Frutíferas'],['a','Adubo verde e biomassa'],['t','Aromáticas'],['h','Hortaliças'],['p','Flores para polinizadores'],['b','Arbustivas'],['w','Beira d’água e nascentes'],['j','Jardim de chuva'],['y','Jardim sintrópico'],['k','Maciços'],['g','Grandes árvores'],['x','Minhas plantas']];
 const REFS={
  E47:{n:1,t:'Embrapa Hortaliças. Recomendações técnicas para o cultivo de hortaliças em agricultura familiar. Circular Técnica 47, 2007.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/781607/1/ct47.pdf'},
  EPA:{n:2,t:'Souza, M. B.; Martins, V. C. Hortas: recomendações para cultivo no estado do Pará. Embrapa Amazônia Oriental, 2024.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1168224/1/CartilhaHortas.pdf'},
@@ -1159,11 +1160,37 @@ const REFS={
  ABB:{n:32,t:'Pollination and breeding system of Canna paniculata (Cannaceae) in a montane Atlantic Rainforest: asymmetric dependence on a hermit hummingbird. Acta Botanica Brasilica, 2015.',u:'https://www.scielo.br/j/abb/a/SLy3Y3gzJqDWLj6wxMLbcyN/?lang=en'},
  PLA:{n:29,t:'Plantarum. Maracá (Canna glauca): uma ótima espécie para jardins biofiltrantes, 20 mar. 2024.',u:'https://plantarum.org.br/2024/03/20/maraca-canna-glauca-uma-otima-especie-para-jardins-biofiltrantes/'},
  NCS:{n:30,t:'NC State Extension. Canna glauca (water canna). North Carolina Extension Gardener Plant Toolbox.',u:'https://plants.ces.ncsu.edu/plants/canna-glauca'},
- C9:{n:14,t:'Ushimaru, T. Influência do sombreamento sobre a fisiologia, crescimento e qualidade das mudas de juçara. Dissertação, UFV, 2021.',u:'https://locus.ufv.br//handle/123456789/29143'}
+ C9:{n:14,t:'Ushimaru, T. Influência do sombreamento sobre a fisiologia, crescimento e qualidade das mudas de juçara. Dissertação, UFV, 2021.',u:'https://locus.ufv.br//handle/123456789/29143'},
+ NCX:{n:33,t:'NC State Extension. North Carolina Extension Gardener Plant Toolbox: fichas de Thaumatophyllum bipinnatifidum, T. xanadu, Ctenanthe lubbersiana e Stromanthe thalia.',u:'https://plants.ces.ncsu.edu/plants/thaumatophyllum-bipinnatifidum/'},
+ RHS:{n:34,t:'Royal Horticultural Society. RHS Plant Finder: Goeppertia zebrina, Ctenanthe oppenheimiana e Philodendron xanadu.',u:'https://www.rhs.org.uk/plants/96279/ctenanthe-oppenheimiana/details'},
+ POWO:{n:35,t:'Royal Botanic Gardens, Kew. Plants of the World Online: distribuição nativa de Stromanthe thalia, Goeppertia louisae e Goeppertia makoyana.',u:'https://powo.science.kew.org/taxon/1211666-2'},
+ SVMA:{n:36,t:'Prefeitura de São Paulo, SVMA. Viveiros municipais: fichas técnicas de herbáceas (caetê-roxo, evólvulo-azul) e Catálogo das espécies ornamentais arbustivas (bromélia-imperial, gengibre-azul e clúsia em maciços).',u:'https://prefeitura.sp.gov.br/web/meio_ambiente/w/servicos/viveiros/3949'},
+ UFX:{n:37,t:'Gilman, E. F.; Klein, R. W.; Hansen, G. Aechmea spp.: bromeliads. UF/IFAS Extension, FP014; e Gilman, E. F. Philodendron ‘Xanadu’, FPS-474.',u:'https://ask.ifas.ufl.edu/publication/FP014'},
+ ESQ:{n:38,t:'ESALQ/USP. D-Plant: trapoeraba-azul (Dichorisandra thyrsiflora).',u:'https://www.esalq.usp.br/d-plant/node/2445'},
+ MNE:{n:39,t:'Puccio, P. Monaco Nature Encyclopedia: Stromanthe thalia e Neoregelia cruenta.',u:'https://www.monaconatureencyclopedia.com/neoregelia-cruenta/?lang=en'},
+ SF25:{n:40,t:'Facilitação por Aechmea blanchetiana (Bromeliaceae) no estabelecimento e desenvolvimento de plantas em ecossistema de restinga. Scientia Forestalis 53: e4037, 2025.',u:'https://www.ipef.br/publicacoes/scientia/v53_2025/2318-1222-scifor-53-e4037.pdf'},
+ SV11:{n:41,t:'Scrok, G. J.; Varassin, I. G. Biologia reprodutiva e polinização em Aechmea distichantha. Acta Botanica Brasilica 25(3): 571–576, 2011.',u:'https://doaj.org/article/ff8474d7c3224cd08ee5807f074581d1'},
+ FM23:{n:42,t:'Freitas, G. V.; Moura, R. B. Embebição de sementes de Alcantarea imperialis sob duas condições de luminosidade. Vértices 25(1), 2023; e Inhotim, ficha da bromélia-imperial.',u:'https://editoraessentia.iff.edu.br/index.php/vertices/article/download/17186/18094/53438'},
+ RS21:{n:43,t:'Rebello, J. F. S.; Sakamoto, D. G. Agricultura sintrópica segundo Ernst Götsch. São Paulo: Reviver, 2021 (estratos e sombra de cada andar).'},
+ LOC:{n:44,t:'Locatelli, M. M. A Mata Atlântica cabe em um jardim? O papel do paisagismo ecológico para a conservação da biodiversidade. Tese, ESALQ-USP, 2024.',u:'https://www.teses.usp.br/teses/disponiveis/11/11150/tde-05022024-113554/publico/Marcela_Minatel_Locatelli_versao_revisada.pdf'}
 };
 // el = entre linhas (m); ep = entre plantas (m); src = referência; sol = luz tolerada (P pleno, M meia-sombra, S sombra)
 // pl = meses de plantio (Sudeste); d = dias até 1ª colheita; v = vaso mínimo (L, 0 = não indicado); pt = porte adulto (m); h = altura típica (m)
 const DATA=[
+ {id:'guaimbe',n:'Guaimbê',sci:'Thaumatophyllum bipinnatifidum',a:null,c:'k',o:'N',e:'M',el:2,ep:2,src:'NCX',sol:'PMS',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'touceira de 1,2 a 3 m de altura e 1,8 a 3 m de largura; prefere muita luz mas aguenta pouca; nativa do Sudeste e Sul do Brasil, Paraguai e Argentina; tóxica se mastigada',h:3,tox:1},
+ {id:'xanadu',n:'Xanadu',sci:'Thaumatophyllum xanadu',a:null,c:'k',o:'N',e:'B',el:2,ep:2,src:'NCX',sol:'PMS',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'touceira densa de 1 a 1,5 m de altura e 1,5 a 2,5 m de largura; vai do sol pleno à sombra de árvores; Sul do Brasil e Paraguai; tóxica se mastigada',h:1.5,tox:1},
+ {id:'bamburanta',n:'Bamburanta',sci:'Ctenanthe lubbersiana',a:null,c:'k',o:'N',e:'B',el:.9,ep:.9,src:'NCX',sol:'M',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'forma moitas de até 1,8 m de altura e 0,9 m de largura; multiplica por divisão; nativa das florestas do Brasil',h:1.8},
+ {id:'marantazebra',n:'Maranta-zebra',sci:'Goeppertia zebrina',a:null,c:'k',o:'E',e:'B',el:.6,ep:.5,src:'RHS',sol:'M',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'touceira de 0,5 a 1 m; meia-sombra; nativa da Bahia a Santa Catarina',h:1},
+ {id:'gengibreazul',n:'Gengibre-azul (trapoeraba-azul)',sci:'Dichorisandra thyrsiflora',a:null,c:'k',o:'N',e:'B',el:.6,ep:.5,src:'ESQ',sol:'M',pl:r(9,3),d:0,v:0,col:'flores azuis em cachos eretos',nt:'0,9 a 1,2 m, vários caules eretos; multiplica por estaca, divisão ou semente; longe do sol direto, em solo rico e úmido; usado em maciços pela Prefeitura de SP',h:1.2},
+ {id:'estromante',n:'Estromante',sci:'Stromanthe thalia',a:null,c:'k',o:'E',e:'B',el:.6,ep:.5,src:'MNE',sol:'M',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'rizomatosa, 0,5 a 1,5 m; Mata Atlântica da Bahia ao Paraná, muitas vezes na borda de clareiras; precisa de sombra à tarde',h:1.5},
+ {id:'marantatricolor',n:'Maranta-tricolor',sci:'Ctenanthe oppenheimiana',a:null,c:'k',o:'E',e:'B',el:.75,ep:.75,src:'RHS',sol:'M',pl:r(9,3),d:0,v:0,col:'folhagem perene',nt:'touceira de 0,5 a 1 m de altura e de largura; meia-sombra; nativa da Bahia',h:1},
+ {id:'caeteroxo',n:'Caetê-roxo',sci:'Goeppertia louisae',a:null,c:'k',o:'E',e:'B',el:.6,ep:.5,src:'SVMA',sol:'M',pl:r(9,3),d:0,v:0,col:'flores no verão',nt:'40 a 60 cm; meia-sombra; multiplica por divisão; nativa do Rio de Janeiro',h:.6},
+ {id:'bromimperial',n:'Bromélia-imperial',sci:'Alcantarea imperialis',a:null,c:'k',o:'E',e:'B',el:1.5,ep:1.5,src:'FM23',sol:'P',pl:r(9,3),d:0,v:0,col:'flores para insetos e beija-flores; polinizada por morcegos',nt:'roseta de até 1,5 m de diâmetro; cresce devagar; vive em paredões de pedra com muita luz, entre MG e RJ; compre de viveiro, nunca tirada da natureza',h:1.2},
+ {id:'bromprateada',n:'Bromélia-prateada',sci:'Aechmea fasciata',a:null,c:'k',o:'N',e:'B',el:.5,ep:.5,src:'UFX',sol:'M',pl:r(9,3),d:0,v:0,col:'flor rosa durável',nt:'0,3 a 0,9 m; boa para forração ou maciço com mudas a 45–60 cm; meia-sombra',h:.9},
+ {id:'bromportoseguro',n:'Bromélia-porto-seguro',sci:'Aechmea blanchetiana',a:null,c:'k',o:'E',e:'B',el:.6,ep:.5,src:'SF25',sol:'P',pl:r(9,3),d:0,v:0,col:'folhas amarelo-alaranjadas ao sol',nt:'restinga da Bahia ao Espírito Santo; ajuda outras plantas: sementes de arbustos e árvores de restinga germinam e crescem melhor perto dela, e o solo embaixo fica mais rico'},
+ {id:'bromvaso',n:'Bromélia-vaso (gravatá)',sci:'Aechmea distichantha',a:null,c:'k',o:'N',e:'B',el:.45,ep:.45,src:'SV11',sol:'PM',pl:r(9,3),d:0,v:0,col:'flores de junho a setembro',nt:'0,6 a 0,9 m; Sudeste e Sul do Brasil, também países vizinhos; floresce e frutifica mais ao sol',h:.9},
+ {id:'neoregelia',n:'Bromélia-de-restinga',sci:'Neoregelia cruenta',a:null,c:'k',o:'E',e:'R',el:.9,ep:.9,src:'MNE',sol:'PM',pl:r(9,3),d:0,v:0,col:'centro da roseta vermelho na floração',nt:'25 a 40 cm de altura e 0,8 a 1 m de largura; restinga da Bahia a São Paulo, ao sol e na sombra; solta brotos e forma colônias',h:.4},
+ {id:'evolvulo',n:'Evólvulo-azul',sci:'Evolvulus glomeratus',a:null,c:'k',o:'N',e:'R',el:.25,ep:.2,src:'SVMA',sol:'P',pl:r(9,3),d:0,v:0,col:'flores azuis o ano todo',nt:'forração de 20 a 30 cm; pleno sol; multiplica por estaca ou divisão; Brasil e Paraguai',h:.3},
  {id:'alface',n:'Alface',sci:'Lactuca sativa',a:'Al',c:'h',e:'R',el:.2,ep:.2,src:'EPA',sol:'PM',pl:ALL,col:'50–70 dias',d:60,v:5,h:.25},
  {id:'rucula',n:'Rúcula',sci:'Eruca vesicaria',a:'Rú',c:'h',e:'R',el:.25,ep:.05,src:'D3',sol:'PM',pl:r(3,10),col:'40–60 dias',d:45,v:4,h:.3},
  {id:'peixinho',n:'Peixinho',sci:'Stachys byzantina',a:'Px',c:'h',e:'R',el:.3,ep:.3,src:'PR',sol:'PM',pl:r(3,10),col:'folhas em 2–3 meses; colha as maiores',d:75,v:5,h:.3},
@@ -1609,7 +1636,17 @@ const ORIG={N:'maraca chanana gervao oficialsala perpetua vedelia arnicacampo ru
  E:'dipladenia amendoim cambuci jabuticaba grumixama cabeludinha'};
 // plantas que aparecem também em um segundo grupo
 const GRUPO_EXTRA={j:['inga','embauba','salgueiro','guapuruvu','urucum','jucara','mulungu','patadevaca','angico','sapucaia','a_cedrelafissilis','a_cabraleacanjerana','peitodepombo','pindaiba','vedelia','canademacaco','heliconia','marantacinza','falsairis','alamanda','elegante','begoniabrejo'],b:['fedegosobranco','lobeira','aracacampo','guabiroba','gabiroba','muricicampo','peracerrado','pitangacerrado','frutadopombo','algodaocampo','assapeixe','assapeixeroxo','caneladevelho','orelhadeonca','pixirica','fedegosopendula','senaempenada','milhodegrilo','lantanacamara','lantana','esponjinha','jacobinia','salviaazul','juqueri','juqueriamarelo','arranhagato','margaridao','guandu','alecrimcampo','baleeira','alecrimpimenta','boldo','pariparoba','orapronobis'],p:['margaridao'],w:['inga','embauba','jucara','urucum','patadevaca','a_cedrelafissilis','a_cabraleacanjerana','a_handroanthusimpetiginosus','a_handroanthusochraceus','a_zeyheriatuberculosa','a_nectandramegapotamica','falsairis','vedelia','alamanda','heliconia','taioba','sangra','a_calophyllumbrasiliense','a_tibouchinagranulosa','banana','inhame','gengibre']};
+// Jardim sintrópico e maciços: cada conjunto junta nativas que pedem a mesma luz e ocupam andares diferentes (Rebello e Sakamoto, 2021; Locatelli, 2024)
+const JSINT=[
+ ['ys','Sol pleno','do emergente ao rasteiro, todas de sol','a_handroanthusheptaphyllus guapuruvu paineira a_citharexylummyrianthum a_cedrelafissilis aroeira patadevaca a_handroanthuschrysotrichus a_tibouchinagranulosa crindiuva araca esponjinha ciposaojoao maracuja lantana gervao oficialsala quaresmeirinha vedelia'],
+ ['ym','Meia-sombra','sol só parte do dia','a_ocoteaodorifera uvaia cambuci a_allophylusedulis pitanga a_caseariasylvestris salviaazul salviavermelha falsairis canademacaco ruelia cannapaniculata amendoim'],
+ ['yb','Sombra','embaixo das árvores','jucara jacobinia guaimbe heliconia begonia marantacinza samambaia begoniaprateada azulzinha']];
+const MACI=[
+ ['ks','Sol','sol o dia todo; as altas atrás, as baixas na frente','guaimbe cannapaniculata clusia bromimperial xanadu bromportoseguro bromvaso falsairis rabodeburro neoregelia evolvulo vedelia'],
+ ['km','Meia-sombra','sol só parte do dia','guaimbe xanadu bamburanta gengibreazul estromante heliconia canademacaco marantazebra marantatricolor marantacinza caeteroxo bromprateada bromvaso neoregelia falsairis'],
+ ['kb','Sombra','embaixo de árvores','guaimbe xanadu heliconia marantacinza begonia samambaia begoniaprateada azulzinha']];
 // Beira d'água e nascentes (Pinheiro, 2017): zonas da faixa de proteção na margem e plantas para recompor mata ciliar
+GRUPO_EXTRA.y=[...new Set(JSINT.flatMap(c=>c[3].split(' ')))];GRUPO_EXTRA.k=[...new Set(MACI.flatMap(c=>c[3].split(' ')))];
 const BEIRA=[
  ['z1','Beira da água','solo encharcado ou que alaga (zonas 1 e 2)','inga embauba jucara urucum guapuruvu salgueiro mulungu'],
  ['z3','Faixa de cima','recebe a enxurrada; solo sem excesso de água (zona 3)','patadevaca a_cedrelafissilis a_cabraleacanjerana angico sapucaia'],
@@ -1937,6 +1974,12 @@ function renderCats(){
       BEIRA.forEach(([z,t,sub,ids])=>{const L=ids.split(' ');const its=items.filter(s=>L.includes(s.id));if(!its.length)return;
         b+=`<div class="wz"><p class="wz-t"><b>${t}</b> · ${sub}</p><div class="chips">${its.map(chip).join('')}</div></div>`;});
       wHtml=head+b+`</details>`;return;}
+    if(k==='y'||k==='k'){
+      const L0=k==='y'?JSINT:MACI,R=k==='y'?REFS.RS21:REFS.SVMA;
+      let b=`<p class="wz-i">${k==='y'?'Cada conjunto junta nativas que pedem a mesma luz e ficam em andares diferentes, do rasteiro ao emergente, como na agrofloresta sintrópica':'Nativas que fecham o canteiro sozinhas. Cada conjunto junta plantas da mesma luz em alturas diferentes, para cobrir o chão em degraus'}${R?`<sup class="ref">${R.n}</sup>`:''}.</p>`;
+      L0.forEach(([z,t,sub,ids])=>{const L=ids.split(' ');const its=items.filter(s=>L.includes(s.id)).sort((a,b)=>(SIG_N[b.e]-SIG_N[a.e])||(hOf(b)-hOf(a)));if(!its.length)return;
+        b+=`<div class="wz"><p class="wz-t"><b>${t}</b> · ${sub}</p><div class="chips">${its.map(chip).join('')}</div></div>`;});
+      h+=head+b+`</details>`;return;}
     h+=head+`<div class="chips">`+items.map(chip).join('')+`</div></details>`;
   });
   // Beira d'água vem logo depois de Grandes árvores
