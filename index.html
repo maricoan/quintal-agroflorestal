@@ -659,6 +659,33 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   .refs a{display:inline-block;padding:10px 6px;margin:-10px 0}
   .secnav a{padding:0 14px}
 }
+
+/* calendário mini (cartão da planta) */
+.calmini{margin-top:6px}.calmini .cm-r{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.calmini .cm-r i{display:block;height:10px;border-radius:2px;background:var(--line)}.calmini .cm-r i.on{background:var(--leaf)}.calmini .cm-r i.cur{box-shadow:0 0 0 1.5px var(--ink)}
+.calmini .cm-l{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-size:9px;color:var(--muted);text-align:center;margin-top:1px;font-family:var(--f-mono)}
+.calmini .cm-t{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}.calmini .cm-t .cm-k{color:var(--ink);font-weight:700}
+/* calendário do plano: total por mês e linha do tempo das colheitas */
+table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);border-bottom:0;padding-top:8px}table.cal tfoot td.mx{color:var(--leaf);font-weight:700}
+.tl{margin-top:18px}.tl h3{margin:0 0 4px}.tl .tl-r{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.tl .tl-b{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-radius:3px}
+.tl .tl-b span{position:absolute;left:0;top:3px;height:10px;border-radius:5px;background:var(--leaf-soft);box-shadow:inset 0 0 0 1px var(--leaf)}
+.tl .tl-b b{position:absolute;top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--fr-o);box-shadow:0 0 0 2px var(--surface)}
+.tl .tl-r>span small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}.tl .tl-b{margin-right:8px}
+.tl .tl-ax{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:10px;font-size:11px;color:var(--muted);font-family:var(--f-mono)}.tl .tl-ax div{display:flex;justify-content:space-between}
+/* verificação do plano */
+.verif{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.verif li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13.5px;line-height:1.35}
+.verif li b{display:block;font-size:14px}.verif li span{color:var(--muted)}
+.verif .vi{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1}
+.verif .ok .vi{background:var(--leaf);color:var(--surface)}.verif .warn .vi{background:var(--warn);color:var(--surface)}.verif .obs .vi{background:var(--sun);color:var(--surface)}
+.verif li.warn{border-color:var(--warn)}
+/* ano 1 / 3 / 10 */
+.ano-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 8px}.ano-row .seg button{min-width:72px}
+.ano-n{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}.ano-n b{color:var(--ink)}
+.crown-d{fill:none;stroke:var(--st-a);stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
+.crown-f{fill:var(--st-a);opacity:.16;stroke:var(--st-a);stroke-width:1.2;stroke-opacity:.5}
+.p-gone{opacity:.22}.prod{fill:var(--fr-o);stroke:var(--surface);stroke-width:1.5}
 </style>
 
 <div class="wrap">
@@ -1041,7 +1068,8 @@ let fotoEl=null,fotoAt=null;
 function fotoCard(btn,nome,sub,busca,arqs,extra){
   if(!fotoEl){fotoEl=document.createElement('div');fotoEl.className='ifoto';fotoEl.setAttribute('role','tooltip');document.body.appendChild(fotoEl);}
   fotoAt=btn;
-  fotoEl.innerHTML=`<div class="if-img">carregando foto…</div><b>${esc(nome)}</b>${sub?`<i>${esc(sub)}</i>`:''}${extra?`<span class="if-mot">${esc(extra)}</span>`:''}`;
+  const spC=btn&&btn.dataset&&btn.dataset.id&&BYID[btn.dataset.id];
+  fotoEl.innerHTML=`<div class="if-img">carregando foto…</div><b>${esc(nome)}</b>${sub?`<i>${esc(sub)}</i>`:''}${extra?`<span class="if-mot">${esc(extra)}</span>`:''}${spC?calMini(spC):''}`;
   fotoEl.hidden=false;
   const b=btn.getBoundingClientRect(),w=216,h=fotoEl.offsetHeight||210;
   let left=Math.min(Math.max(8,b.left+b.width/2-w/2),innerWidth-w-8);
@@ -2875,6 +2903,12 @@ function drawPlan(p){
   // cada símbolo fica menor que a metade da distância até a planta mais próxima: nenhum se sobrepõe
   const cellG=.5,grid=new Map();p.pts.forEach(q=>{const k=Math.floor(q.x/cellG)+','+Math.floor(q.y/cellG);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);});
   const nn=q=>{let m=9;const gx=Math.floor(q.x/cellG),gy=Math.floor(q.y/cellG);for(let dx=-3;dx<=3;dx++)for(let dy=-3;dy<=3;dy++){const a=grid.get((gx+dx)+','+(gy+dy));if(a)for(const o of a)if(o!==q)m=Math.min(m,Math.hypot(o.x-q.x,o.y-q.y));}return m;};
+  const ano=S.ano||1,foraA=new Set(p.sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;}).map(s=>s.id));
+  // copas: tracejadas (tamanho adulto) nos anos 1 e 3, cheias no ano 10
+  g+=`<defs><clipPath id="pclip"><rect x="0" y="0" width="${L*K}" height="${W*K}"/></clipPath></defs><g clip-path="url(#pclip)">`;
+  p.pts.forEach(q=>{if(q.kind!=='tree'||foraA.has(q.s.id))return;const R=copaD(q.s)/2*K;
+    g+=`<circle class="${ano>=10?'crown-f':'crown-d'}" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${R.toFixed(1)}"/>`;});
+  g+=`</g>`;
   p.pts.forEach(q=>{
     let rr;
     if(q.kind==='tree')rr=.34*K;
@@ -2882,10 +2916,13 @@ function drawPlan(p){
     else rr=Math.min(q.cell*.45,.5)*K;
     rr=Math.max(1,Math.min(rr,nn(q)*K*.46,Math.min(q.x,L-q.x,q.y,W-q.y)*K*.95));
     if(q.kind!=='bed'&&rr>6)g+=`<circle class="shd" cx="${(q.x*K+rr*.18).toFixed(1)}" cy="${(q.y*K+rr*.22).toFixed(1)}" r="${(rr*.98).toFixed(1)}"/>`;
-    g+=`<circle class="p-${q.s.e}" data-sp="${q.s.id}" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${rr.toFixed(1)}"><title>${esc(q.s.n)}</title></circle>`;
+    const gone=foraA.has(q.s.id);if(gone)g+=`<g class="p-gone">`;
+    g+=`<circle class="p-${q.s.e}" data-sp="${q.s.id}" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${rr.toFixed(1)}"><title>${esc(q.s.n)}${gone?' (ciclo já terminou)':''}</title></circle>`;
     // sigla sempre dentro da esfera: nas plantas pequenas a letra encolhe junto com o círculo (use o zoom para ler)
     {const f0=9.5*FZ,fs=Math.min(f0,Math.max(2.4,rr*1.25));
      g+=`<text class="lab ${darkLab(q.s.e)}" data-sp="${q.s.id}"${fs<f0?` style="font-size:${fs.toFixed(1)}px"`:''} x="${(q.x*K).toFixed(1)}" y="${(q.y*K).toFixed(1)}">${esc(q.s.a)}</text>`;}
+    if(gone)g+=`</g>`;
+    else if((q.kind==='tree'||q.kind==='med')&&q.s.d>0&&q.s.d<=ano*365&&rr>5){const pr=Math.max(3,rr*.3);g+=`<circle class="prod" cx="${(q.x*K+rr*.72).toFixed(1)}" cy="${(q.y*K-rr*.72).toFixed(1)}" r="${pr.toFixed(1)}"><title>${esc(q.s.n)}: já produz</title></circle>`;}
   });
   if(circ)g+=`</g>`;
   g+=dims(p,K);
@@ -4229,12 +4266,65 @@ function spacing(sel){
   ${refs?`<details class="refs-d"><summary>Fontes dos espaçamentos (${(refs.match(/<li/g)||[]).length})</summary><ol class="refs">${refs}</ol></details>`:''}`;
 }
 
+
+// calendário de 12 meses no cartão da planta: meses de plantio (fonte de cada espécie) e tempo até a 1ª colheita
+function tempoTxt(d){if(!d)return '';if(d<60)return d+' dias';if(d<365)return Math.round(d/30)+' meses';const a=d/365;return (Math.round(a*2)/2).toString().replace('.',',')+(a<1.75?' ano':' anos');}
+function calMini(s){
+  if(!s||!s.pl)return '';const cm=new Date().getMonth()+1;
+  return `<div class="calmini" aria-label="Meses de plantio: ${s.pl.map(m=>MESES[m-1]).join(', ')}"><div class="cm-r">${MESES.map((m,i)=>`<i class="${s.pl.includes(i+1)?'on':''}${i+1===cm?' cur':''}"></i>`).join('')}</div><div class="cm-l">${'JFMAMJJASOND'.split('').map(x=>`<span>${x}</span>`).join('')}</div><span class="cm-t"><span class="cm-k">Plantio</span> nos meses em verde${s.d>0?` · <span class="cm-k">1ª colheita</span> em ${esc(s.col)}`:''}</span></div>`;
+}
+// ciclo das temporárias (texto de ciclo das tabelas de solo úmido e seco): duração máxima em meses
+function cicloMeses(s){const c=compOf(s.id);if(!c||!/^Temporária/.test(c[0]))return null;const m=c[0].match(/\(([\d–\-,\s]+)\s*(meses|anos?)\)/);if(!m)return null;const n=Math.max(...m[1].split(/[–\-]/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x)));return /ano/.test(m[2])?n*12:n;}
+// diâmetro aproximado da copa adulta (o mesmo usado na vista 3D)
+function copaD(s){const cr=crownOf(s);return Math.min(cr.d||CROWN_D[cr.f]*hOf(s),CROWN_MAX[cr.f]||4.5);}
+function linhaColheitas(sel){
+  const L=sel.filter(s=>s.d>0).sort((a,b)=>a.d-b.d||a.n.localeCompare(b.n));if(!L.length)return '';
+  const MAX=4*365,pos=d=>Math.min(100,d/MAX*100);
+  return `<div class="tl"><h3>Primeiras colheitas, contando do plantio</h3><div class="tl-ax"><span></span><div><span>plantio</span><span>1 ano</span><span>2 anos</span><span>3 anos</span><span>4+</span></div></div>`+
+    L.map(s=>{const p=pos(s.d);return `<div class="tl-r"><span>${esc(s.n)}<small>${esc(s.col)}</small></span><div class="tl-b" title="${esc(s.n)}: 1ª colheita em ${esc(s.col)}"><span style="width:${p.toFixed(1)}%"></span><b style="left:${p.toFixed(1)}%"></b></div></div>`;}).join('')+
+    `<p class="hint">Tempo até a primeira colheita de cada planta, segundo a fonte de cada espécie. Plantas só de sombra, flores ou adubo não aparecem aqui.</p></div>`;
+}
+// verificação do plano: cada item conferido com os dados do app
+function verif(p){
+  const sel=p.sel;if(!sel.length||S.modo==='chuva')return '';
+  const names=a=>a.map(s=>s.n).join(', ');const it=[];const cm=new Date().getMonth()+1;
+  const sombra=S.sol==='P'?sel.filter(s=>!s.sol.includes('P')):[];const fracos=sel.filter(s=>!s.sol.includes(S.sol)&&!sombra.includes(s));
+  it.push(fracos.length?['warn','Luz',`${names(fracos)}: ${fracos.length>1?'pedem':'pede'} mais sol do que o espaço recebe.`]:sombra.length?['obs','Luz',`${names(sombra)}: ${sombra.length>1?'preferem':'prefere'} meia-sombra; plante à sombra das maiores.`]:['ok','Luz','Todas combinam com o sol do espaço.']);
+  if(S.modo==='chao'){const nc=(p.naoCoube||[]).concat(p.dropped||[]);const grandes=sel.filter(s=>(s.pt||0)>=8&&!(p.dropped||[]).includes(s));
+    it.push(nc.length?['warn','Espaço',`${names(nc)}: não ${nc.length>1?'cabem':'cabe'} no terreno.`]:grandes.length&&areaM2()<60?['obs','Espaço',`${names(grandes)}: ${grandes.length>1?'ficam grandes':'fica grande'} para ${fmt(areaM2())} m²; pede poda anual.`]:['ok','Espaço','Tudo cabe, com as distâncias das fontes.']);}
+  const ag=sel.filter(s=>s.pl.includes(cm));
+  it.push(ag.length===sel.length?['ok','Época de plantio',`Todas podem ser plantadas em ${MESES_L[cm-1]}.`]:['obs','Época de plantio',`${ag.length} de ${sel.length} podem ser plantadas em ${MESES_L[cm-1]}. Veja o calendário.`]);
+  {const w=[];if(S.solo==='umido')w.push(...sel.filter(s=>(SECO[s.id]&&!UMIDO[s.id])||s.id==='dyckia'));if(S.solo==='seco')w.push(...sel.filter(s=>(UMIDO[s.id]&&!SECO[s.id])||(BEIRA_Z1.has(s.id)&&!UMIDO[s.id])));if(S.agua==='dificil')w.push(...sel.filter(s=>['alface','rucula','couve','salsinha','hortela'].includes(s.id)));
+    const u=[...new Set(w)];it.push(u.length?['warn','Solo e água',`${names(u)}: ${u.length>1?'pedem':'pede'} outra condição de solo ou rega.`]:['ok','Solo e água','Combinam com o solo e a rega informados.']);}
+  {const inv=sel.filter(s=>INVASORA[s.id]);it.push(inv.length?['warn','Invasoras',`${names(inv)}: ${inv.length>1?'são invasoras':'é invasora'} em São Paulo.`]:['ok','Invasoras','Nenhuma invasora da lista da Prefeitura.']);}
+  if(S.modo==='chao'&&p.lines&&p.lines.length)it.push(sel.some(s=>s.adubo)?['ok','Adubação verde','Tem adubadeira para podar e cobrir o solo.']:['obs','Adubação verde','Falta uma adubadeira, como guandu ou crotalária.']);
+  {const tx=sel.filter(s=>s.tox||s.id==='mastruz');if(tx.length)it.push(['obs','Cuidado',`${names(tx)}: tóxica em parte ou em dose alta; longe de crianças e animais.`]);}
+  const ico={ok:'✓',warn:'!',obs:'i'};
+  return `<ul class="verif" aria-label="Verificação do plano">${it.map(([k,l,x])=>`<li class="${k}"><span class="vi" aria-hidden="true">${ico[k]}</span><div><b>${l}</b><span>${esc(x)}</span></div></li>`).join('')}</ul>`;
+}
+// ano 1, 3 e 10 na vista de cima: o que ainda está no sistema e o que já produz
+function anoNota(p,ano){
+  const sel=p.sel,names=a=>a.map(s=>s.n).join(', ');
+  const fora=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;});
+  const lenhosas=sel.filter(s=>isTree(s)||isMed(s));
+  const prod=lenhosas.filter(s=>s.d>0&&s.d<=ano*365&&!fora.includes(s)),ainda=lenhosas.filter(s=>s.d>ano*365);
+  const t=[];
+  if(ano<10)t.push(sel.some(isTree)?'Árvores ainda jovens: o círculo tracejado mostra o tamanho aproximado da copa adulta.':'');
+  else if(sel.some(isTree))t.push('Copas adultas, no tamanho aproximado usado na vista 3D. Onde elas cobrem os canteiros, leve a horta de sol para onde ainda bate luz.');
+  if(prod.length)t.push(`<b>Já produzem:</b> ${esc(names(prod))}.`);
+  if(ainda.length)t.push(`<b>Ainda sem colheita:</b> ${esc(names(ainda))}.`);
+  if(fora.length)t.push(`<b>Ciclo já terminou</b> (aparecem apagadas; replante se quiser): ${esc(names(fora))}.`);
+  return `<p class="ano-n">${t.filter(Boolean).join(' ')} O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>`;
+}
+
 function calendar(sel){
   const cm=new Date().getMonth()+1;
   const rows=sel.slice().sort((a,b)=>a.n.localeCompare(b.n));
   let h=`<div class="tbl"><table class="cal"><thead><tr><th>Planta</th>${MESES.map((m,i)=>`<th class="${i+1===cm?'curm':''}">${m}</th>`).join('')}<th style="text-align:right">1ª colheita</th></tr></thead><tbody>`;
   rows.forEach(s=>{h+=`<tr><td>${esc(s.n)}</td>${MESES.map((m,i)=>`<td class="mo${i+1===cm?' curm':''}"><i class="${s.pl.includes(i+1)?'on':''}"></i></td>`).join('')}<td class="h">${esc(s.col)}</td></tr>`;});
-  h+=`</tbody></table></div><p class="hint">Faixas verdes: meses bons para plantar no Sudeste. A coluna destacada é o mês atual. As árvores pegam melhor no início das chuvas, de outubro a março.</p>`;
+  const nm=MESES.map((m,i)=>rows.filter(s=>s.pl.includes(i+1)).length),mx=Math.max(...nm);
+  h+=`</tbody><tfoot><tr><td>Plantas por mês</td>${nm.map((n,i)=>`<td class="${n===mx&&n>0?'mx':''}${i+1===cm?' curm':''}">${n}</td>`).join('')}<td></td></tr></tfoot></table></div><p class="hint">Faixas verdes: meses bons para plantar no Sudeste. A coluna destacada é o mês atual. A última linha conta quantas plantas do seu plano podem ir para a terra em cada mês; em destaque, o mês em que cabe o maior número. As árvores pegam melhor no início das chuvas, de outubro a março.</p>`;
+  h+=linhaColheitas(sel);
   return h;
 }
 
@@ -4407,7 +4497,7 @@ function update(fromInput){
     h+=`<section class="panel card" aria-labelledby="t-des"><div class="head"><h2 id="t-des">3. Projeto de plantio</h2>
       <div class="seg" id="vista"${p.sel.length?'':' hidden'}><button type="button" data-v="planta" aria-pressed="${!v3&&!vr}">Vista de cima</button><button type="button" data-v="raio" aria-pressed="${vr}">Espaço de cada planta</button><button type="button" data-v="3d" aria-pressed="${v3}">Vista 3D</button></div></div>
       ${p.sel.length?`<div class="stats"><div class="stat"><b>${p.beds.length}</b><span>${p.beds.length===1?'canteiro':'canteiros'}</span></div><div class="stat"><b>${p.lines.length}</b><span>${p.lines.length===1?'linha de árvores':'linhas de árvores'}</span></div></div>`:''}
-      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button></div><div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Terreno:</b> escolha a forma e as medidas, e diga quanto sol ele recebe.</li><li><b>Solo:</b> marque o mato que já nasce ali (opcional).</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias entre cada planta.</li></ol><p hidden>`)}
+      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button></div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Terreno:</b> escolha a forma e as medidas, e diga quanto sol ele recebe.</li><li><b>Solo:</b> marque o mato que já nasce ali (opcional).</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias entre cada planta.</li></ol><p hidden>`)}
       ${capAlert(p)}
       ${legend(p,p.sel.length?comprasPanel(p):'')}${p.sel.length?shareBar():''}
       ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Anéis de árvores com palha grossa; canteiros de 1,2 m com ruas de 40 cm.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Canteiros de 1,2 m com corredores de 40 cm. Linhas de árvores (faixa escura) com palha grossa. Se puder, deixe as linhas no sentido norte–sul para os dois lados receberem sol.')+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha de árvores mistura os estratos (alto e médio se repetem em todas as linhas) e os pares com cooperação documentada ficam juntos. As emergentes vão primeiro para as linhas do lado sul, embaixo no desenho: com as linhas no sentido leste–oeste, a sombra delas cai menos sobre os canteiros.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details></section>`;
@@ -4427,8 +4517,9 @@ function update(fromInput){
     pi.no.filter(s=>NOPOT[s.id]).forEach(s=>{h+=`<ul class="notes"><li class="note warn"><span class="tag">Atenção</span><div class="body"><span>${esc(NOPOT[s.id])}</span><div class="acts"><button type="button" data-rmsel="${s.id}">Tirar ${esc(s.n)} da lista</button></div></div></li></ul>`;});
     h+=`</section>`;}
   }
-  if(adv.length||agora.length){
-    h+=`<section class="panel" aria-labelledby="t-av"><h2 id="t-av">Ajustes e sugestões</h2>`;
+  const vf=verif(p);
+  if(adv.length||agora.length||vf){
+    h+=`<section class="panel" aria-labelledby="t-av"><h2 id="t-av">${vf?'Verificação do plano':'Ajustes e sugestões'}</h2>${vf}`;
     if(agora.length)h+=`<div class="field"><h3>Bom para plantar em ${MESES_L[cm-1]}</h3><div class="now">${agora.map(s=>`<span>${esc(s.n)}</span>`).join('')}</div></div>`;
     if(adv.length)h+=`<ul class="notes">`+adv.map(a=>`<li class="note ${a.k}"><span class="tag">${a.k==='warn'?'Atenção':a.k==='tip'?'Sugestão':'Observe'}</span><div class="body"><span>${esc(a.t)}</span>${a.add&&a.add.length?`<div class="acts">${a.add.map(i=>`<button type="button" data-addsp="${i}">+ ${esc(BYID[i].n)}</button>`).join('')}</div>`:''}</div></li>`).join('')+`</ul>`;
     if(S.modo==='chao'&&aguaGeo())h+=nascBox();
@@ -4446,9 +4537,9 @@ function update(fromInput){
   const tab=S.rtab==='parceiras'?'parceiras':'plano';
   const tabs=`<div class="rtabs" role="tablist"><button type="button" role="tab" data-rtab="plano" aria-selected="${tab==='plano'}">Plano</button><button type="button" role="tab" data-rtab="parceiras" aria-selected="${tab==='parceiras'}">Parceiras</button></div>`;
   // barra de atalhos para as seções do plano
-  const secs=[['t-jc','Desenho'],['t-des','Desenho'],['t-vas','Vasos'],['t-mine','Seu vaso'],['t-coop','Consórcios'],['t-av','Ajustes'],['t-comp','Companhias'],['t-cal','Calendário'],['t-man','Cuidados']].filter(([id])=>h.includes(`id="${id}"`));
+  const secs=[['t-jc','Desenho'],['t-des','Desenho'],['t-vas','Vasos'],['t-mine','Seu vaso'],['t-coop','Consórcios'],['t-av','Verificação'],['t-comp','Companhias'],['t-cal','Calendário'],['t-man','Cuidados']].filter(([id])=>h.includes(`id="${id}"`));
   // Consórcios e Ajustes na mesma aba
-  if(secs.some(x=>x[0]==='t-coop')&&secs.some(x=>x[0]==='t-av')){secs.splice(secs.findIndex(x=>x[0]==='t-av'),1);secs.find(x=>x[0]==='t-coop')[1]='Consórcios<span class="so-pc"> e ajustes</span>';}
+  if(secs.some(x=>x[0]==='t-coop')&&secs.some(x=>x[0]==='t-av')){secs.splice(secs.findIndex(x=>x[0]==='t-av'),1);secs.find(x=>x[0]==='t-coop')[1]='Consórcios<span class="so-pc"> e verificação</span>';}
   const nav=`<nav class="secnav" aria-label="Seções do plano">${secs.map(([id,l])=>`<a href="#" data-go="${id}">${l}</a>`).join('')}</nav>`;
   $('out').innerHTML=nav+h;
   spy();
@@ -4478,6 +4569,7 @@ $('out').addEventListener('click',e=>{
   const ac=e.target.closest('[data-addcons]');if(ac){ac.dataset.addcons.split(',').forEach(i=>{if(BYID[i]&&!S.sel.includes(i))S.sel.push(i);});S.consSel=(S.consSel||[]).filter(k=>k!==ac.dataset.addcons).concat([ac.dataset.addcons]);S.exemplo=false;update();return;}
   const rs=e.target.closest('[data-rmsel]');if(rs){S.sel=S.sel.filter(i=>i!==rs.dataset.rmsel);S.exemplo=false;update();return;}
   const v=e.target.closest('#vista button');if(v){S.vista=v.dataset.v;update();return;}
+  const an=e.target.closest('#anoSeg button');if(an){S.ano=+an.dataset.ano;update();return;}
   const jv=e.target.closest('#jcvista button');if(jv){S.jcv=jv.dataset.v;update();return;}
   const pv=e.target.closest('#potvista button');if(pv){S.potview=pv.dataset.v;update();return;}
   const b=e.target.closest('[data-addsp]');if(!b)return;const id=b.dataset.addsp;if(!S.sel.includes(id))S.sel.push(id);S.exemplo=false;update();
