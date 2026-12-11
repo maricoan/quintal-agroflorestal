@@ -584,6 +584,11 @@
 "f": "fotos/especies/fruta-baleeira.jpg",
 "h": "a732c10950"
 },
+"fruta:bamburanta": {
+"c": "Wikimedia Commons · Daderot · CC0",
+"f": "fotos/especies/fruta-bamburanta.jpg",
+"h": "5b67c1c768"
+},
 "fruta:banana": {
 "c": "Wikimedia Commons · TimothyPilgrim · CC BY-SA 3.0",
 "f": "fotos/especies/fruta-banana.jpg",
@@ -649,6 +654,26 @@
 "f": "fotos/especies/fruta-branqueja.jpg",
 "h": "bb8775b1be"
 },
+"fruta:bromimperial": {
+"c": "Wikimedia Commons · Bocabroms · CC BY-SA 3.0",
+"f": "fotos/especies/fruta-bromimperial.jpg",
+"h": "6db475e56a"
+},
+"fruta:bromportoseguro": {
+"c": "Wikimedia Commons · Bocabroms · CC BY-SA 3.0",
+"f": "fotos/especies/fruta-bromportoseguro.jpg",
+"h": "0e8c513b46"
+},
+"fruta:bromprateada": {
+"c": "Wikimedia Commons · Paul & Aline Burland · CC BY-SA 2.0",
+"f": "fotos/especies/fruta-bromprateada.jpg",
+"h": "413f15e5ca"
+},
+"fruta:bromvaso": {
+"c": "Wikimedia Commons · Mmcknight4 · CC BY-SA 3.0",
+"f": "fotos/especies/fruta-bromvaso.jpg",
+"h": "fe712a0d13"
+},
 "fruta:buriti": {
 "c": "Wikimedia Commons · Dick Culbert from Gibsons, B.C., Canada · CC BY 2.0",
 "f": "fotos/especies/fruta-buriti.jpg",
@@ -658,6 +683,11 @@
 "c": "Wikimedia Commons · Daniela Branco · CC BY-SA 4.0",
 "f": "fotos/especies/fruta-cabeludinha.jpg",
 "h": "fbf38bc451"
+},
+"fruta:caeteroxo": {
+"c": "Wikimedia Commons · Photo by David J. Stang · CC BY-SA 4.0",
+"f": "fotos/especies/fruta-caeteroxo.jpg",
+"h": "b2c28bf5ea"
 },
 "fruta:cafe": {
 "c": "Wikimedia Commons · Jonathan Wilkins · CC BY-SA 3.0",
@@ -854,6 +884,16 @@
 "f": "fotos/especies/fruta-esponjinha.jpg",
 "h": "5fed990c9f"
 },
+"fruta:estromante": {
+"c": "Wikimedia Commons · Aleph500Dadamz · CC BY-SA 4.0",
+"f": "fotos/especies/fruta-estromante.jpg",
+"h": "302172a5bd"
+},
+"fruta:evolvulo": {
+"c": "Wikimedia Commons · Tasseophile · CC0",
+"f": "fotos/especies/fruta-evolvulo.jpg",
+"h": "89a052f593"
+},
 "fruta:faveira": {
 "c": "Wikimedia Commons · Denis A. C. Conrado · Attribution",
 "f": "fotos/especies/fruta-faveira.jpg",
@@ -904,6 +944,11 @@
 "f": "fotos/especies/fruta-gabirobaarvore.jpg",
 "h": "cb9721de07"
 },
+"fruta:gengibreazul": {
+"c": "Wikimedia Commons · Lokal_Profil · CC BY-SA 3.0",
+"f": "fotos/especies/fruta-gengibreazul.jpg",
+"h": "c7278f80cb"
+},
 "fruta:gervao": {
 "c": "Wikimedia Commons · Forest & Kim Starr · CC BY 3.0",
 "f": "fotos/especies/fruta-gervao.jpg",
@@ -938,6 +983,11 @@
 "c": "Wikimedia Commons · EvaldoResende · CC BY-SA 4.0",
 "f": "fotos/especies/fruta-guabiroba.jpg",
 "h": "fa4bb87139"
+},
+"fruta:guaimbe": {
+"c": "Wikimedia Commons · VSA.bing · Public domain",
+"f": "fotos/especies/fruta-guaimbe.jpg",
+"h": "af27165722"
 },
 "fruta:guandu": {
 "c": "Wikimedia Commons · User:C.L. Ramjohn · CC BY-SA 3.0",
@@ -1114,6 +1164,16 @@
 "f": "fotos/especies/fruta-maracuja.jpg",
 "h": "19fd7d317b"
 },
+"fruta:marantatricolor": {
+"c": "Wikimedia Commons · Photo by David J. Stang · CC BY-SA 4.0",
+"f": "fotos/especies/fruta-marantatricolor.jpg",
+"h": "9764464d66"
+},
+"fruta:marantazebra": {
+"c": "Wikimedia Commons · Chhe (talk) · Public domain",
+"f": "fotos/especies/fruta-marantazebra.jpg",
+"h": "d2c5860efe"
+},
 "fruta:maravilha": {
 "c": "Wikimedia Commons · Khalid Mahmood at English Wikipedia · Public domain",
 "f": "fotos/especies/fruta-maravilha.jpg",
@@ -1173,6 +1233,11 @@
 "c": "Wikimedia Commons · João Medeiros · CC BY 2.0",
 "f": "fotos/especies/fruta-muricicampo.jpg",
 "h": "d09a063fa2"
+},
+"fruta:neoregelia": {
+"c": "Wikimedia Commons · Daderot · CC0",
+"f": "fotos/especies/fruta-neoregelia.jpg",
+"h": "6bb485e851"
 },
 "fruta:oficialsala": {
 "c": "Wikimedia Commons · Jeevan Jose, Kerala, India · CC BY-SA 4.0",
@@ -1368,6 +1433,11 @@
 "c": "iNaturalist · (c) Tatiana Maia, all rights reserved, uploaded by Tatiana Maia",
 "f": "fotos/especies/fruta-velamebranco.jpg",
 "h": "a7b0616af2"
+},
+"fruta:xanadu": {
+"c": "Wikimedia Commons · Piwaiwaka · CC BY-SA 4.0",
+"f": "fotos/especies/fruta-xanadu.jpg",
+"h": "e273f2e36d"
 },
 "ind:Acanthospermum hispidum": {
 "c": "Wikimedia Commons · J.M.Garg · CC BY 3.0",
