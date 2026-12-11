@@ -688,6 +688,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 .p-gone{opacity:.22}.prod{fill:var(--fr-o);stroke:var(--surface);stroke-width:1.5}
 .wz-i{margin:.2rem 0 .5rem;font-size:.86rem;color:var(--ink-2,#555)}
 .br-g{fill:#4A7A3E}.br-e{stroke:#1D2A18;stroke-opacity:.4;stroke-width:.5}.br-mid{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:.5}.br-w{fill:#7B2B3E}.br-s{fill:#9FB0A3}.br-sb{stroke:#E8EDE6;stroke-width:.7}.br-y{fill:#D8A73C}.br-o{fill:#DD7430}.br-pk{fill:#E8709F}.br-r{fill:#C8262F}.br-sa{fill:#EE8E6E}
+.mr-y{fill:#D7D65A}.mr-s{fill:#C3CBB8}.mr-c{fill:#F1DCC8}.mr-w{fill:#6E2433}.mr-rd{fill:#B4283F}.ph-d{fill:#2C5A2B}.ph-l{fill:#3A6F33}.ph-p{stroke:#557A35;stroke-width:1.1;fill:none}.ph-m{stroke:#A9C27E;stroke-width:.5;opacity:.8}.ph-t{fill:#7A6A4E}.ph-sc{stroke:#5B4D36;stroke-width:.6;fill:none}.ph-n{fill:#EDE7D3}
 .mr-d{fill:#2E5B33}.mr-l{fill:#93B86B}.mr-p{fill:#6A2D5A}.mr-m{stroke:#1F3F24;stroke-width:.5;fill:none}.mr-v{stroke:#C9DCA6;stroke-width:.35;fill:none;opacity:.8}.mr-pt{stroke:#4E6E3A;stroke-width:.9;fill:none}.mr-fw{fill:#F4F1E4;stroke:#B9C79A;stroke-width:.4}
 </style>
 
@@ -3082,13 +3083,34 @@ function bromSVG(cx,base,w,h,opt,key){
     return `<path class="${opt.c||'br-g'}" opacity=".95" d="M${X(x0-dw)},${X(base)} Q${X(cx+t*w*.25)},${X(base-h*.4)} ${X(tx)},${X(ty)} Q${X(cx+t*w*.25+dw)},${X(base-h*.3)} ${X(x0+dw)},${X(base)}Z"/>`;}).join('');
   return o;
 }
+// guaimbê e xanadu: folhas recortadas em lobos, em pecíolos longos que saem de um tronco curto
+function philoSVG(cx,base,w,h,opt,key){
+  w=Math.max(w,h*(opt.wmin||.8));const X=n=>n.toFixed(1),r=hseed('ph'+(key||'')),n=opt.n||9,th=h*(opt.trunk||0),nl=opt.lobes||6;let back='',front='';
+  if(th>0){const tw=Math.max(1.6,w*.05);back+=`<path class="ph-t" d="M${X(cx-tw)},${X(base)} L${X(cx-tw*.8)},${X(base-th)} L${X(cx+tw*.8)},${X(base-th)} L${X(cx+tw)},${X(base)}Z"/>`;
+    for(let k=1;k<4;k++)back+=`<path class="ph-sc" d="M${X(cx-tw*.7)},${X(base-th*k/4)} q${X(tw*.7)},${X(-tw*.5)} ${X(tw*1.4)},0"/>`;}
+  const top=base-th;
+  for(let i=0;i<n;i++){
+    const t=i/(n-1)-.5,up=1-Math.abs(t)*1.5,pl=(h-th)*(.3+.3*Math.max(0,up))*(.9+r()*.2);
+    const px=cx+t*w*(opt.spread||.5),py=top-pl*(.55+.45*Math.max(0,up));
+    const la=-Math.PI/2+t*3+(r()-.5)*.2,L=Math.min((h-th)*.48,w*.3)*(.85+r()*.2);
+    const ux=Math.cos(la),uy=Math.sin(la)*.85,tx=px+ux*L,ty=py+uy*L,cls=i%2?'ph-d':'ph-l';
+    let o=`<path class="ph-p" d="M${X(cx+t*w*.06)},${X(top)} Q${X(cx+t*w*.2)},${X(py-pl*.25)} ${X(px)},${X(py)}"/>`;
+    o+=`<path class="${cls}" d="M${X(px)},${X(py)} Q${X(px+ux*L*.5-uy*L*.06)},${X(py+uy*L*.5+ux*L*.06)} ${X(tx)},${X(ty)} Q${X(px+ux*L*.5+uy*L*.06)},${X(py+uy*L*.5-ux*L*.06)} ${X(px)},${X(py)}Z"/>`;
+    for(let k=0;k<nl;k++){const q=(k+.6)/(nl+.4),mx=px+ux*L*q,my=py+uy*L*q,ll=L*(opt.lobe||.34)*Math.sin(Math.PI*(.15+q*.8)),lw=Math.max(.9,ll*(opt.lw||.22));
+      [-1,1].forEach(sd=>{const aa=la+sd*(1.05-q*.35),lx=mx+Math.cos(aa)*ll*.5,ly=my+Math.sin(aa)*ll*.5*.85;
+        o+=`<ellipse class="${cls}" cx="${X(lx)}" cy="${X(ly)}" rx="${X(ll*.5)}" ry="${X(lw)}" transform="rotate(${(aa*180/Math.PI).toFixed(0)} ${X(lx)} ${X(ly)})"/>`;
+        if(opt.bi&&ll>3){const bx=mx+Math.cos(aa)*ll*.85,by=my+Math.sin(aa)*ll*.85*.85;o+=`<circle class="ph-n" cx="${X(bx)}" cy="${X(by)}" r="${X(lw*.45)}"/>`;}});}
+    o+=`<path class="ph-m" d="M${X(px)},${X(py)} L${X(tx)},${X(ty)}"/>`;
+    if(Math.abs(t)>.28)back+=o;else front+=o;}
+  return back+front;
+}
 // marantáceas (caetê, calateias): touceira de folhas largas em pecíolos, faixas de dois verdes por cima e roxo por baixo
 function marantaSVG(cx,base,w,h,opt,key){
   const X=n=>n.toFixed(1),r=hseed('mr'+(key||'')),n=opt.n||9;let back='',front='';
   for(let i=0;i<n;i++){
     const t=i/(n-1)-.5,a=-Math.PI/2+t*2.3+(r()-.5)*.25,pl=h*(.42+.22*(1-Math.abs(t)*1.6)+r()*.08);
     const px=cx+Math.cos(a)*w*.32*Math.abs(t)*2+t*w*.08,py=base-pl;
-    const la=a+(t<0?-.35:.35)*(.6+r()*.5),L=Math.min(h*.5,w*.36)*(.85+r()*.25),W=L*.42;
+    const la=a+(t<0?-.35:.35)*(.6+r()*.5),L=Math.min(h*.5,w*.36)*(.85+r()*.25)*(opt.len||1),W=L*(opt.nar||.42);
     const tx=px+Math.cos(la)*L,ty=py+Math.sin(la)*L*.9,nx=-Math.sin(la),ny=Math.cos(la);
     const c1x=px+Math.cos(la)*L*.45,c1y=py+Math.sin(la)*L*.45*.9;
     const leaf=(cls,k)=>`<path class="${cls}" d="M${X(px)},${X(py)} Q${X(c1x+nx*W*k)},${X(c1y+ny*W*k)} ${X(tx)},${X(ty)} Q${X(c1x-nx*W*k)},${X(c1y-ny*W*k)} ${X(px)},${X(py)}Z"/>`;
@@ -3243,7 +3265,7 @@ function herbSVG(f,s,cx,base,w,h,opt,key){
   return o;
 }
 // forma e largura real (m) das plantas de adubo verde e biomassa
-const FORM={bromimperial:['brom',1.4,{c:'br-g',tip:'br-w',wide:1.7}],bromprateada:['brom',.5,{c:'br-s',band:1,spike:['br-pk','cone']}],bromportoseguro:['brom',.6,{c:'br-y',tip:'br-o',wide:1.3}],bromvaso:['brom',.45,{c:'br-g',narrow:1,spike:['br-sa','spike']}],neoregelia:['brom',.8,{c:'br-g',tip:'br-r',ctr:'br-r',wide:1.4,low:1}],caeteroxo:['maranta',.6,{under:'mr-p',fl:'mr-fw'}],cannapaniculata:['leafy',.9,{fr:['fl-r',4,'top']}],cannapedunculata:['leafy',.85,{fr:['fl-y',4,'top']}],maraca:['leafy',.8,{fr:['fl-y',4,'top']}],elegante:['rosette',.3],begoniabrejo:['leafy',.5],lutiela:['leafy',.45],fedegosobranco:['mound',1,{fr:['fl-y',6,'top']}],gramasantoagostinho:['grass',.3],gramamissioneira:['grass',.3],canademacaco:['stalkleaves',.6,{cone:1}],marantacinza:['leafy',.55],peixinho:['rosette',.3],tuna:['cactus',.8],gabiroba:['herb',.8,{fr:['fl-y',6,'top']}],chanana:['mint',.4,{fr:['fl-y',6,'top']}],gervao:['lavender',.6,{spike:'fr-p'}],oficialsala:['herb',.5,{fr:['fl-r',8,'top']}],perpetua:['herb',.4,{fr:['fr-p',8,'top']}],vedelia:['mint',.5,{fr:['fl-y',6,'top']}],arnicacampo:['herb',.4,{fr:['fr-p',3,'top']}],ruelia:['fruitshrub',.3,{fruit:['fl-r','chili',6]}],falsairis:['spiky',.5,{fr:['fr-p',3,'top']}],salviavermelha:['lavender',.4,{spike:'fl-r'}],salviaazul:['lavender',.6,{spike:'fr-p'}],esponjinha:['herb',1.5,{fr:['fl-r',8,'top']}],jacobinia:['herb',.8,{big:1,fr:['fl-pk',8,'top']}],alamanda:['herb',1.5,{big:1,fr:['fl-y',6,'top']}],ciposaojoao:['trellis',1.4,{fr:['fr-o',8,'top']}],dipladenia:['trellis',1,{fr:['fl-r',5,'top']}],guandu:['herb',1.1,{fr:['fl-y',6,'top']}],margaridao:['herb',1.5,{big:1,daisy:1,fr:['fl-y',6,'top']}],assapeixe:['herb',1.6,{big:1,fr:['fl-w',8,'top']}],maravilha:['herb',.8,{fr:['fl-pk',6,'top']}],feijaoporco:['fruitshrub',.7,{big:1,fruit:['pl-3','long',4]}],feijaocorda:['groundvine',.8,{fruit:'pl-3'}],begonia:['rosette',.4,{fl:'fl-pk'}],begoniaprateada:['rosette',.35,{fl:'fl-pk'}],mandioca:['cassava',1.1],crotalaria:['herb',.35,{fr:['fl-y',5,'top']}],canaacucar:['cane',.6],canaindia:['leafy',.7],heliconia:['leafy',.9],amendoim:['mint',.5,{fr:['fl-y',6,'top']}],samambaia:['frond',.7],dyckia:['spiky',.45,{stalk:1}],
+const FORM={guaimbe:['philo',2.2,{n:11,trunk:.12,wmin:.85,lw:.17,lobes:8,lobe:.36,spread:.55}],xanadu:['philo',1.6,{n:13,trunk:0,lobes:5,lobe:.3,lw:.26,spread:.45}],marantazebra:['maranta',.6,{dk:'mr-l',lt:'mr-d',under:'mr-p'}],marantatricolor:['maranta',.75,{dk:'mr-d',lt:'mr-s',under:'mr-w',nar:.34,len:1.1}],bamburanta:['maranta',.9,{dk:'mr-d',lt:'mr-y',nar:.34,len:1.15,n:11}],estromante:['maranta',.6,{dk:'mr-d',lt:'mr-c',under:'mr-rd',nar:.33,len:1.1}],marantacinza:['maranta',.55,{dk:'mr-d',lt:'mr-s',under:'mr-p',nar:.36}],bromimperial:['brom',1.4,{c:'br-g',tip:'br-w',wide:1.7}],bromprateada:['brom',.5,{c:'br-s',band:1,spike:['br-pk','cone']}],bromportoseguro:['brom',.6,{c:'br-y',tip:'br-o',wide:1.3}],bromvaso:['brom',.45,{c:'br-g',narrow:1,spike:['br-sa','spike']}],neoregelia:['brom',.8,{c:'br-g',tip:'br-r',ctr:'br-r',wide:1.4,low:1}],caeteroxo:['maranta',.6,{under:'mr-p',fl:'mr-fw'}],cannapaniculata:['leafy',.9,{fr:['fl-r',4,'top']}],cannapedunculata:['leafy',.85,{fr:['fl-y',4,'top']}],maraca:['leafy',.8,{fr:['fl-y',4,'top']}],elegante:['rosette',.3],begoniabrejo:['leafy',.5],lutiela:['leafy',.45],fedegosobranco:['mound',1,{fr:['fl-y',6,'top']}],gramasantoagostinho:['grass',.3],gramamissioneira:['grass',.3],canademacaco:['stalkleaves',.6,{cone:1}],peixinho:['rosette',.3],tuna:['cactus',.8],gabiroba:['herb',.8,{fr:['fl-y',6,'top']}],chanana:['mint',.4,{fr:['fl-y',6,'top']}],gervao:['lavender',.6,{spike:'fr-p'}],oficialsala:['herb',.5,{fr:['fl-r',8,'top']}],perpetua:['herb',.4,{fr:['fr-p',8,'top']}],vedelia:['mint',.5,{fr:['fl-y',6,'top']}],arnicacampo:['herb',.4,{fr:['fr-p',3,'top']}],ruelia:['fruitshrub',.3,{fruit:['fl-r','chili',6]}],falsairis:['spiky',.5,{fr:['fr-p',3,'top']}],salviavermelha:['lavender',.4,{spike:'fl-r'}],salviaazul:['lavender',.6,{spike:'fr-p'}],esponjinha:['herb',1.5,{fr:['fl-r',8,'top']}],jacobinia:['herb',.8,{big:1,fr:['fl-pk',8,'top']}],alamanda:['herb',1.5,{big:1,fr:['fl-y',6,'top']}],ciposaojoao:['trellis',1.4,{fr:['fr-o',8,'top']}],dipladenia:['trellis',1,{fr:['fl-r',5,'top']}],guandu:['herb',1.1,{fr:['fl-y',6,'top']}],margaridao:['herb',1.5,{big:1,daisy:1,fr:['fl-y',6,'top']}],assapeixe:['herb',1.6,{big:1,fr:['fl-w',8,'top']}],maravilha:['herb',.8,{fr:['fl-pk',6,'top']}],feijaoporco:['fruitshrub',.7,{big:1,fruit:['pl-3','long',4]}],feijaocorda:['groundvine',.8,{fruit:'pl-3'}],begonia:['rosette',.4,{fl:'fl-pk'}],begoniaprateada:['rosette',.35,{fl:'fl-pk'}],mandioca:['cassava',1.1],crotalaria:['herb',.35,{fr:['fl-y',5,'top']}],canaacucar:['cane',.6],canaindia:['leafy',.7],heliconia:['leafy',.9],amendoim:['mint',.5,{fr:['fl-y',6,'top']}],samambaia:['frond',.7],dyckia:['spiky',.45,{stalk:1}],
  // hortaliças
  alface:['lettuce',.28],rucula:['tuft',.18],cenoura:['feather',.12,{fr:['fr-o',1,'ground']}],beterraba:['tuft',.2,{fr:['fl-r',1,'ground']}],couve:['kale',.55],tomate:['tomato',.55],berinjela:['fruitshrub',.6,{big:1,fruit:['fr-p','long',3]}],pimenta:['fruitshrub',.5,{fruit:['fl-r','chili',8]}],quiabo:['stalkleaves',.5,{fr:['fl-y',2,'top']}],feijao:['tripod',.6],abobora:['groundvine',2,{big:1,flower:1,fruit:'fr-o'}],batatadoce:['groundvine',.7],milho:['cane',.35,{tassel:1}],taioba:['elephant',.8],inhame:['elephant',.7],gengibre:['stalkleaves',.45],cara:['trellis',.45,{nofl:1}],orapronobis:['trellis',1.1],
  // aromáticas
@@ -3495,6 +3517,7 @@ function draw3D(p,raio){
           if(f==='cane')b+=`<path class="pk-${plTone(s)}" stroke-width="1.2" d="M${X(tx)},${X(ty+4)} q${X(R*.5)},-6 ${X(R*.9)},5 M${X(tx)},${X(ty+4)} q${X(-R*.5)},-6 ${X(-R*.9)},5"/>`;
           else if(!opt.noflower)b+=`<circle class="fl-y" cx="${X(tx)}" cy="${X(ty)}" r="1.6"/>`;}
         if(opt.tassel)b+=`<path class="k-B" stroke-width="1.6" d="M${X(bx)},${X(by-U(h)*1.02)} l-3,-6 M${X(bx)},${X(by-U(h)*1.02)} l3,-6 M${X(bx)},${X(by-U(h)*1.02)} v-7"/>`;
+      }else if(f==='philo'){b+=philoSVG(bx,by,R*2,U(h),opt,q.x.toFixed(2)+','+q.y.toFixed(2));
       }else if(f==='brom'){b+=bromSVG(bx,by,R*2,U(h),opt,q.x.toFixed(2)+','+q.y.toFixed(2));
       }else if(f==='maranta'){b+=marantaSVG(bx,by,R*2,U(h),opt,q.x.toFixed(2)+','+q.y.toFixed(2));
       }else if(f==='leafy'){
@@ -4210,6 +4233,7 @@ function potPlantSVG(s,cx,base,w,ph,room){
       [.25,.42,.58,.74,.9].forEach((t,i)=>{const side=i%2?1:-1,rx=Math.max(4,R*.55*(1.1-t*.4)),ry=Math.max(2.5,rx*.42),lx=cx+side*rx*.9,ly=base-ph*t;
         b+=`<ellipse class="${P}" cx="${X(lx)}" cy="${X(ly)}" rx="${X(rx)}" ry="${X(ry)}" transform="rotate(${-side*25} ${X(lx)} ${X(ly)})"/>`;});
       if(opt.cone){const sz=Math.max(2.6,R*.22);b+=costusCone(cx,base-ph-sz*1.6,sz);fz=null;}else fz=[cx,base-ph*.75,R*.5,ph*.15];break;}
+    case 'philo':{b+=philoSVG(cx,base,R*2,ph,opt,s.id);break;}
     case 'brom':{b+=bromSVG(cx,base,R*2,ph,opt,s.id);break;}
     case 'maranta':{b+=marantaSVG(cx,base,R*2,ph,opt,s.id);break;}
     case 'leafy':{
