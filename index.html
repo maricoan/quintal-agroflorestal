@@ -687,6 +687,8 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 .crown-f{fill:var(--st-a);opacity:.16;stroke:var(--st-a);stroke-width:1.2;stroke-opacity:.5}
 .p-gone{opacity:.22}.prod{fill:var(--fr-o);stroke:var(--surface);stroke-width:1.5}
 .wz-i{margin:.2rem 0 .5rem;font-size:.86rem;color:var(--ink-2,#555)}
+.br-g{fill:#4A7A3E}.br-e{stroke:#1D2A18;stroke-opacity:.4;stroke-width:.5}.br-mid{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:.5}.br-w{fill:#7B2B3E}.br-s{fill:#9FB0A3}.br-sb{stroke:#E8EDE6;stroke-width:.7}.br-y{fill:#D8A73C}.br-o{fill:#DD7430}.br-pk{fill:#E8709F}.br-r{fill:#C8262F}.br-sa{fill:#EE8E6E}
+.mr-d{fill:#2E5B33}.mr-l{fill:#93B86B}.mr-p{fill:#6A2D5A}.mr-m{stroke:#1F3F24;stroke-width:.5;fill:none}.mr-v{stroke:#C9DCA6;stroke-width:.35;fill:none;opacity:.8}.mr-pt{stroke:#4E6E3A;stroke-width:.9;fill:none}.mr-fw{fill:#F4F1E4;stroke:#B9C79A;stroke-width:.4}
 </style>
 
 <div class="wrap">
@@ -3054,6 +3056,53 @@ function crownOf(s){
     for(const [re,k,c] of GENFL)if(re.test(s.sci)){o[k]=c;break;}}
   return o;
 }
+// bromélias: roseta de folhas em fita que sobem do centro e se abrem; cor e flor de cada espécie em FORM
+function bromSVG(cx,base,w,h,opt,key){
+  const X=n=>n.toFixed(1),r=hseed('br'+(key||'')),n=opt.narrow?13:11,wb=Math.min(w*.09,h*.13)*(opt.narrow?.55:1)*(opt.wide||1);
+  const leaves=[];
+  for(let i=0;i<n;i++){const t=(i/(n-1))*2-1+(r()-.5)*.12;leaves.push(t);}
+  leaves.sort((a,b)=>Math.abs(b)-Math.abs(a));
+  const leaf=t=>{const at=Math.abs(t),x0=cx+t*w*.05,tx=cx+t*w*.5,ty=base-h*(1-at*.5)*(opt.low?.7:1),
+      kx=cx+t*w*.3,ky=base-h*(1.08-at*.22)*(opt.low?.75:1),dw=wb*(1.05-at*.25);
+    let o=`<path class="${opt.c||'br-g'} br-e"${(Math.round(t*9)%2)?' style="filter:brightness(.86)"':''} d="M${X(x0-dw)},${X(base)} Q${X(kx-dw*.7)},${X(ky)} ${X(tx)},${X(ty)} Q${X(kx+dw*.7)},${X(ky+dw*.5)} ${X(x0+dw)},${X(base)}Z"/><path class="br-mid" d="M${X(x0)},${X(base)} Q${X(kx)},${X(ky+dw*.25)} ${X(tx)},${X(ty)}"/>`;
+    if(opt.tip){const q=.78,ax=(1-q)*(1-q)*x0+2*(1-q)*q*kx+q*q*tx,ay=(1-q)*(1-q)*base+2*(1-q)*q*ky+q*q*ty;
+      o+=`<path class="${opt.tip}" d="M${X(ax-dw*.35)},${X(ay)} L${X(tx)},${X(ty)} L${X(ax+dw*.35)},${X(ay+dw*.2)}Z"/>`;}
+    if(opt.band)for(let k=1;k<6;k++){const q=k/6.5,ax=(1-q)*(1-q)*x0+2*(1-q)*q*kx+q*q*tx,ay=(1-q)*(1-q)*base+2*(1-q)*q*ky+q*q*ty,bw=dw*(1-q)*.9;
+      o+=`<line class="br-sb" x1="${X(ax-bw)}" y1="${X(ay+bw*.3)}" x2="${X(ax+bw)}" y2="${X(ay-bw*.3)}"/>`;}
+    return o;};
+  let o=leaves.map(leaf).join('');
+  if(opt.ctr)o+=`<ellipse class="${opt.ctr}" cx="${X(cx)}" cy="${X(base-h*.62)}" rx="${X(w*.1)}" ry="${X(h*.1)}"/>`;
+  const sp=opt.spike;
+  if(sp&&sp[1]==='cone'){const cy=base-h*1.05;o+=`<line class="mr-pt" x1="${X(cx)}" y1="${X(base-h*.5)}" x2="${X(cx)}" y2="${X(cy)}"/>`;
+    for(let k=0;k<7;k++){const yy=cy-k*h*.045,ww=w*.07*(1-k*.1);o+=`<path class="${sp[0]}" d="M${X(cx-ww)},${X(yy)} L${X(cx)},${X(yy-h*.09)} L${X(cx+ww)},${X(yy)}Z"/>`;}}
+  else if(sp&&sp[1]==='spike'){const top=base-h*1.25;o+=`<line class="mr-pt" x1="${X(cx)}" y1="${X(base-h*.5)}" x2="${X(cx)}" y2="${X(top)}"/>`;
+    for(let k=0;k<8;k++){const yy=top+k*h*.07;o+=`<ellipse class="${sp[0]}" cx="${X(cx+(k%2?1:-1)*w*.025)}" cy="${X(yy)}" rx="${X(Math.max(1,w*.03))}" ry="${X(Math.max(1.4,h*.035))}"/>`;}}
+  // folhas da frente, curtas e abertas para quem olha
+  const sh=leaves.slice(0,4).map(t=>t*.55);o+=sh.map(t=>{const x0=cx+t*w*.08,tx=cx+t*w*.42,ty=base-h*.18,dw=wb*.9;
+    return `<path class="${opt.c||'br-g'}" opacity=".95" d="M${X(x0-dw)},${X(base)} Q${X(cx+t*w*.25)},${X(base-h*.4)} ${X(tx)},${X(ty)} Q${X(cx+t*w*.25+dw)},${X(base-h*.3)} ${X(x0+dw)},${X(base)}Z"/>`;}).join('');
+  return o;
+}
+// marantáceas (caetê, calateias): touceira de folhas largas em pecíolos, faixas de dois verdes por cima e roxo por baixo
+function marantaSVG(cx,base,w,h,opt,key){
+  const X=n=>n.toFixed(1),r=hseed('mr'+(key||'')),n=opt.n||9;let back='',front='';
+  for(let i=0;i<n;i++){
+    const t=i/(n-1)-.5,a=-Math.PI/2+t*2.3+(r()-.5)*.25,pl=h*(.42+.22*(1-Math.abs(t)*1.6)+r()*.08);
+    const px=cx+Math.cos(a)*w*.32*Math.abs(t)*2+t*w*.08,py=base-pl;
+    const la=a+(t<0?-.35:.35)*(.6+r()*.5),L=Math.min(h*.5,w*.36)*(.85+r()*.25),W=L*.42;
+    const tx=px+Math.cos(la)*L,ty=py+Math.sin(la)*L*.9,nx=-Math.sin(la),ny=Math.cos(la);
+    const c1x=px+Math.cos(la)*L*.45,c1y=py+Math.sin(la)*L*.45*.9;
+    const leaf=(cls,k)=>`<path class="${cls}" d="M${X(px)},${X(py)} Q${X(c1x+nx*W*k)},${X(c1y+ny*W*k)} ${X(tx)},${X(ty)} Q${X(c1x-nx*W*k)},${X(c1y-ny*W*k)} ${X(px)},${X(py)}Z"/>`;
+    const under=opt.under&&(i%3===1);
+    let o=`<path class="mr-pt" d="M${X(cx+t*w*.1)},${X(base)} Q${X(cx+t*w*.18)},${X(base-pl*.5)} ${X(px)},${X(py)}"/>`;
+    if(under)o+=leaf(opt.under,1);
+    else{o+=leaf(opt.dk||'mr-d',1)+leaf(opt.lt||'mr-l',.55)+leaf(opt.dk||'mr-d',.18);
+      for(let k=1;k<5;k++){const q=k/5,mx=px+(tx-px)*q,my=py+(ty-py)*q,ww=W*.5*Math.sin(q*Math.PI);
+        o+=`<path class="mr-v" d="M${X(mx)},${X(my)} l${X(nx*ww+Math.cos(la)*ww*.5)},${X(ny*ww+Math.sin(la)*ww*.5)} M${X(mx)},${X(my)} l${X(-nx*ww+Math.cos(la)*ww*.5)},${X(-ny*ww+Math.sin(la)*ww*.5)}"/>`;}}
+    o+=`<line class="mr-m" x1="${X(px)}" y1="${X(py)}" x2="${X(tx)}" y2="${X(ty)}"/>`;
+    if(Math.abs(t)>.3)back+=o;else front+=o;}
+  if(opt.fl){const fy=base-h*.22;front+=`<ellipse class="${opt.fl}" cx="${X(cx)}" cy="${X(fy)}" rx="${X(Math.max(1.4,w*.04))}" ry="${X(Math.max(2,h*.07))}"/>`;}
+  return back+front;
+}
 // ---------- aromáticas: desenho em vista lateral, usado no 3D e nos vasos ----------
 const HERBF=new Set(['elephant','frond','basil','herb','mint','needle','parsley','lavender','cactus','fruitshrub','tomato','rosette','amaranth','groundvine','kale']);
 function hseed(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};}
@@ -3194,7 +3243,7 @@ function herbSVG(f,s,cx,base,w,h,opt,key){
   return o;
 }
 // forma e largura real (m) das plantas de adubo verde e biomassa
-const FORM={cannapaniculata:['leafy',.9,{fr:['fl-r',4,'top']}],cannapedunculata:['leafy',.85,{fr:['fl-y',4,'top']}],maraca:['leafy',.8,{fr:['fl-y',4,'top']}],elegante:['rosette',.3],begoniabrejo:['leafy',.5],lutiela:['leafy',.45],fedegosobranco:['mound',1,{fr:['fl-y',6,'top']}],gramasantoagostinho:['grass',.3],gramamissioneira:['grass',.3],canademacaco:['stalkleaves',.6,{cone:1}],marantacinza:['leafy',.55],peixinho:['rosette',.3],tuna:['cactus',.8],gabiroba:['herb',.8,{fr:['fl-y',6,'top']}],chanana:['mint',.4,{fr:['fl-y',6,'top']}],gervao:['lavender',.6,{spike:'fr-p'}],oficialsala:['herb',.5,{fr:['fl-r',8,'top']}],perpetua:['herb',.4,{fr:['fr-p',8,'top']}],vedelia:['mint',.5,{fr:['fl-y',6,'top']}],arnicacampo:['herb',.4,{fr:['fr-p',3,'top']}],ruelia:['fruitshrub',.3,{fruit:['fl-r','chili',6]}],falsairis:['spiky',.5,{fr:['fr-p',3,'top']}],salviavermelha:['lavender',.4,{spike:'fl-r'}],salviaazul:['lavender',.6,{spike:'fr-p'}],esponjinha:['herb',1.5,{fr:['fl-r',8,'top']}],jacobinia:['herb',.8,{big:1,fr:['fl-pk',8,'top']}],alamanda:['herb',1.5,{big:1,fr:['fl-y',6,'top']}],ciposaojoao:['trellis',1.4,{fr:['fr-o',8,'top']}],dipladenia:['trellis',1,{fr:['fl-r',5,'top']}],guandu:['herb',1.1,{fr:['fl-y',6,'top']}],margaridao:['herb',1.5,{big:1,daisy:1,fr:['fl-y',6,'top']}],assapeixe:['herb',1.6,{big:1,fr:['fl-w',8,'top']}],maravilha:['herb',.8,{fr:['fl-pk',6,'top']}],feijaoporco:['fruitshrub',.7,{big:1,fruit:['pl-3','long',4]}],feijaocorda:['groundvine',.8,{fruit:'pl-3'}],begonia:['rosette',.4,{fl:'fl-pk'}],begoniaprateada:['rosette',.35,{fl:'fl-pk'}],mandioca:['cassava',1.1],crotalaria:['herb',.35,{fr:['fl-y',5,'top']}],canaacucar:['cane',.6],canaindia:['leafy',.7],heliconia:['leafy',.9],amendoim:['mint',.5,{fr:['fl-y',6,'top']}],samambaia:['frond',.7],dyckia:['spiky',.45,{stalk:1}],
+const FORM={bromimperial:['brom',1.4,{c:'br-g',tip:'br-w',wide:1.7}],bromprateada:['brom',.5,{c:'br-s',band:1,spike:['br-pk','cone']}],bromportoseguro:['brom',.6,{c:'br-y',tip:'br-o',wide:1.3}],bromvaso:['brom',.45,{c:'br-g',narrow:1,spike:['br-sa','spike']}],neoregelia:['brom',.8,{c:'br-g',tip:'br-r',ctr:'br-r',wide:1.4,low:1}],caeteroxo:['maranta',.6,{under:'mr-p',fl:'mr-fw'}],cannapaniculata:['leafy',.9,{fr:['fl-r',4,'top']}],cannapedunculata:['leafy',.85,{fr:['fl-y',4,'top']}],maraca:['leafy',.8,{fr:['fl-y',4,'top']}],elegante:['rosette',.3],begoniabrejo:['leafy',.5],lutiela:['leafy',.45],fedegosobranco:['mound',1,{fr:['fl-y',6,'top']}],gramasantoagostinho:['grass',.3],gramamissioneira:['grass',.3],canademacaco:['stalkleaves',.6,{cone:1}],marantacinza:['leafy',.55],peixinho:['rosette',.3],tuna:['cactus',.8],gabiroba:['herb',.8,{fr:['fl-y',6,'top']}],chanana:['mint',.4,{fr:['fl-y',6,'top']}],gervao:['lavender',.6,{spike:'fr-p'}],oficialsala:['herb',.5,{fr:['fl-r',8,'top']}],perpetua:['herb',.4,{fr:['fr-p',8,'top']}],vedelia:['mint',.5,{fr:['fl-y',6,'top']}],arnicacampo:['herb',.4,{fr:['fr-p',3,'top']}],ruelia:['fruitshrub',.3,{fruit:['fl-r','chili',6]}],falsairis:['spiky',.5,{fr:['fr-p',3,'top']}],salviavermelha:['lavender',.4,{spike:'fl-r'}],salviaazul:['lavender',.6,{spike:'fr-p'}],esponjinha:['herb',1.5,{fr:['fl-r',8,'top']}],jacobinia:['herb',.8,{big:1,fr:['fl-pk',8,'top']}],alamanda:['herb',1.5,{big:1,fr:['fl-y',6,'top']}],ciposaojoao:['trellis',1.4,{fr:['fr-o',8,'top']}],dipladenia:['trellis',1,{fr:['fl-r',5,'top']}],guandu:['herb',1.1,{fr:['fl-y',6,'top']}],margaridao:['herb',1.5,{big:1,daisy:1,fr:['fl-y',6,'top']}],assapeixe:['herb',1.6,{big:1,fr:['fl-w',8,'top']}],maravilha:['herb',.8,{fr:['fl-pk',6,'top']}],feijaoporco:['fruitshrub',.7,{big:1,fruit:['pl-3','long',4]}],feijaocorda:['groundvine',.8,{fruit:'pl-3'}],begonia:['rosette',.4,{fl:'fl-pk'}],begoniaprateada:['rosette',.35,{fl:'fl-pk'}],mandioca:['cassava',1.1],crotalaria:['herb',.35,{fr:['fl-y',5,'top']}],canaacucar:['cane',.6],canaindia:['leafy',.7],heliconia:['leafy',.9],amendoim:['mint',.5,{fr:['fl-y',6,'top']}],samambaia:['frond',.7],dyckia:['spiky',.45,{stalk:1}],
  // hortaliças
  alface:['lettuce',.28],rucula:['tuft',.18],cenoura:['feather',.12,{fr:['fr-o',1,'ground']}],beterraba:['tuft',.2,{fr:['fl-r',1,'ground']}],couve:['kale',.55],tomate:['tomato',.55],berinjela:['fruitshrub',.6,{big:1,fruit:['fr-p','long',3]}],pimenta:['fruitshrub',.5,{fruit:['fl-r','chili',8]}],quiabo:['stalkleaves',.5,{fr:['fl-y',2,'top']}],feijao:['tripod',.6],abobora:['groundvine',2,{big:1,flower:1,fruit:'fr-o'}],batatadoce:['groundvine',.7],milho:['cane',.35,{tassel:1}],taioba:['elephant',.8],inhame:['elephant',.7],gengibre:['stalkleaves',.45],cara:['trellis',.45,{nofl:1}],orapronobis:['trellis',1.1],
  // aromáticas
@@ -3446,6 +3495,8 @@ function draw3D(p,raio){
           if(f==='cane')b+=`<path class="pk-${plTone(s)}" stroke-width="1.2" d="M${X(tx)},${X(ty+4)} q${X(R*.5)},-6 ${X(R*.9)},5 M${X(tx)},${X(ty+4)} q${X(-R*.5)},-6 ${X(-R*.9)},5"/>`;
           else if(!opt.noflower)b+=`<circle class="fl-y" cx="${X(tx)}" cy="${X(ty)}" r="1.6"/>`;}
         if(opt.tassel)b+=`<path class="k-B" stroke-width="1.6" d="M${X(bx)},${X(by-U(h)*1.02)} l-3,-6 M${X(bx)},${X(by-U(h)*1.02)} l3,-6 M${X(bx)},${X(by-U(h)*1.02)} v-7"/>`;
+      }else if(f==='brom'){b+=bromSVG(bx,by,R*2,U(h),opt,q.x.toFixed(2)+','+q.y.toFixed(2));
+      }else if(f==='maranta'){b+=marantaSVG(bx,by,R*2,U(h),opt,q.x.toFixed(2)+','+q.y.toFixed(2));
       }else if(f==='leafy'){
         const n=5;
         for(let i=0;i<n;i++){const dx=(i/(n-1)-.5)*2*R*.6,hh=h*(.75+.25*((i*29)%5)/4),tx=bx+dx,ty=by-U(hh),ang=(i/(n-1)-.5)*50;
@@ -4159,6 +4210,8 @@ function potPlantSVG(s,cx,base,w,ph,room){
       [.25,.42,.58,.74,.9].forEach((t,i)=>{const side=i%2?1:-1,rx=Math.max(4,R*.55*(1.1-t*.4)),ry=Math.max(2.5,rx*.42),lx=cx+side*rx*.9,ly=base-ph*t;
         b+=`<ellipse class="${P}" cx="${X(lx)}" cy="${X(ly)}" rx="${X(rx)}" ry="${X(ry)}" transform="rotate(${-side*25} ${X(lx)} ${X(ly)})"/>`;});
       if(opt.cone){const sz=Math.max(2.6,R*.22);b+=costusCone(cx,base-ph-sz*1.6,sz);fz=null;}else fz=[cx,base-ph*.75,R*.5,ph*.15];break;}
+    case 'brom':{b+=bromSVG(cx,base,R*2,ph,opt,s.id);break;}
+    case 'maranta':{b+=marantaSVG(cx,base,R*2,ph,opt,s.id);break;}
     case 'leafy':{
       for(let i=0;i<5;i++){const dx=(i/4-.5)*2*R*.6,tx=cx+dx,ty=base-ph*(.7+.3*((i*29)%5)/4),ang=(i/4-.5)*50;
         b+=`<line class="${Kc}" stroke-width="1.6" x1="${X(cx+dx*.3)}" y1="${X(base)}" x2="${X(tx)}" y2="${X(ty+ph*.12)}"/><ellipse class="${P}" cx="${X(tx)}" cy="${X(ty)}" rx="${X(Math.max(3,R*.3))}" ry="${X(Math.max(5,ph*.17))}" transform="rotate(${ang.toFixed(0)} ${X(tx)} ${X(ty)})"/>`;}
