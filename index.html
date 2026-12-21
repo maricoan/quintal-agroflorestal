@@ -1,3 +1,4 @@
+<html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quintal Agroflorestal</title>
@@ -329,12 +330,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .tem-tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--leaf);border:1px solid var(--leaf);border-radius:4px;padding:0 4px;line-height:1.5}
 .compra th:not(:first-child){text-align:right}.compra td.n{text-align:right;font-variant-numeric:tabular-nums}.compra .ok{color:var(--leaf);font-weight:700}.compra .falta{color:var(--warn);font-weight:700}
 .ifoto .if-mot{display:block;margin-top:4px;color:var(--warn);font-size:12px;font-weight:700;line-height:1.3}.ibox p{margin:0 0 6px}.ibox p:last-child{margin:0}#soloInfo,#jcDef{font-size:14px;color:var(--muted)}#jcDef{margin-top:8px}#modo .jc-par{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}#modo .zinfo{align-self:center;flex:none;border:1.5px solid var(--leaf);padding:0;background:none;color:var(--leaf);border-radius:50%;width:18px;height:18px;font:italic 700 12px/1 Georgia,serif}#modo .zinfo[aria-expanded="true"],#modo .zinfo:hover{background:var(--leaf);color:var(--surface)}
-.ibox{background:var(--ci-bg,rgba(0,0,0,.04));border-radius:8px;padding:8px 12px;margin-top:4px}button.zinfo{padding:0;background:none;min-height:0!important;min-width:0!important;flex:none;aspect-ratio:1}button.zinfo{position:relative}button.zinfo::after{content:'';position:absolute;inset:-13px}button.zinfo[aria-expanded="true"]{background:var(--leaf);color:var(--surface)}
+.ibox{background:var(--ci-bg,rgba(0,0,0,.04));border-radius:8px;padding:8px 12px;margin-top:4px}button.zinfo{padding:0;background:none;min-height:0!important;min-width:0!important;flex:none;aspect-ratio:1}button.zinfo{position:relative}button.zinfo::after{content:'';position:absolute;inset:-13px}span.zinfo[role=button]{position:relative}span.zinfo[role=button]::after{content:'';position:absolute;inset:-13px}.tray-l button,.tn-eb{position:relative}.tray-l button::after{content:'';position:absolute;inset:-5px -2px}.tn-eb::after{content:'';position:absolute;inset:-6px 0}button.zinfo[aria-expanded="true"]{background:var(--leaf);color:var(--surface)}
 .hint-d{margin-top:10px}.hint-d>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;color:var(--leaf);font-weight:700}.hint-d>summary::-webkit-details-marker{display:none}.hint-d>summary .zinfo{margin-left:0}.hint-d[open]>summary .zinfo{background:var(--leaf);color:var(--surface)}.hint-d>.hint{margin-top:6px}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .share button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--leaf);border-radius:999px;padding:6px 14px;background:var(--surface);color:var(--leaf);cursor:pointer}
 .share button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.share .wa{border-color:#1F8A4C;color:#1F8A4C}
+.share .wa{border-color:#1A7A43;color:#1A7A43}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .share .wa{border-color:#5CC98A;color:#5CC98A}}:root[data-theme="dark"] .share .wa{border-color:#5CC98A;color:#5CC98A}.share-msg{font-size:12.5px;color:var(--muted)}
 .indic summary .cat-sub{font-weight:400}.indic[open]{padding-bottom:10px}.indic .hint{margin:0 0 8px}
 .ind-d{margin-top:8px;font-size:12.5px}.ind-d summary{cursor:pointer;color:var(--leaf);font-weight:700}.ind-d .ind-n{margin:4px 0 0}.nasc-d{margin:2px 0 8px}.wz-d{margin-top:8px}.wz-d .wz-n{margin-top:4px}.nasc .nasc-d summary{padding:2px 0;font-size:12.5px}
@@ -532,7 +533,7 @@ svg text{font-family:var(--f-mono);fill:var(--ink)}
 .lg .sp{font-family:var(--f-body);font-size:11px;color:var(--muted)}
 .compra-box{margin-top:12px}.compra-box .hint{margin:4px 0 8px}
 sup.ref{font-size:.68em;line-height:0;vertical-align:super;margin-left:1px;font-variant-numeric:normal}
-.lg .fn{color:var(--muted);opacity:.85}
+.lg .fn{color:var(--muted)}
 .lg .cmp{font-family:var(--f-body);font-size:11px;color:var(--muted)}.lg .cmp .falta{color:var(--warn)}.lg .cmp .ok{color:var(--leaf)}.lg .cmp .sem-l{font-size:11px;margin-left:0}
 .sp-sum{display:flex;flex-direction:column;gap:4px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
 .sp-sum p{margin:0}
@@ -738,7 +739,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
     <button type="button" class="guia-x" data-guia="fechar" aria-label="Fechar">×</button>
   </nav>
 
-  <div class="grid">
+  <div class="grid" role="main">
     <div class="col">
       <section class="panel" id="sec-espaco" aria-labelledby="t-terreno">
         <div class="head"><h2 id="t-terreno">1. Seu espaço</h2><button type="button" id="limpar" class="btn-clear">Limpar seleção</button></div>
@@ -1909,6 +1910,7 @@ function showInfo(id){
 $('cats').addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
 $('cats').addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
 // ao tirar o mouse (ou o foco) de uma planta, o campo volta ao texto inicial
+function mtAlert(nw){const a=!!document.querySelector('#out .cap-alert');nw.textContent=a?'!':'';const b=nw.closest('button');if(b)b.setAttribute('aria-label',a?'Plano, há avisos para revisar':'Plano');}
 function clearInfo(){const ci=$('chipinfo');ci.innerHTML='<span class="ci-d"><span class="so-pc">Passe o mouse ou toque numa planta para ver o estrato, a luz e a origem.</span><span class="so-cel">Toque na foto para ver maior; no + para escolher.</span></span>';ci.title='';}
 // a informação fica um instante depois de sair da planta, para dar tempo de clicar no link da barra
 let ciT=0;const ciLater=()=>{clearTimeout(ciT);ciT=setTimeout(()=>{if(!$('chipinfo').matches(':hover'))clearInfo();},1600);};
@@ -2895,7 +2897,7 @@ function fitText(){fitPotText();if(!isMob())return;document.querySelectorAll('#o
 function mtabSync(){const t=S.mtab||'espaco';document.body.dataset.mtab=t;
   document.querySelectorAll('#mtabs [data-mt]').forEach(b=>{if(b.dataset.mt===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const np=$('mt-np');if(np)np.textContent=S.sel.length?S.sel.length:'';
-  const nw=$('mt-nw');if(nw)nw.textContent=document.querySelector('#out .cap-alert')?'!':'';}
+  const nw=$('mt-nw');if(nw)mtAlert(nw);}
 function stripList(p){const nm={bed:'Canteiro',path:'Rua',line:'Linha de árvores',free:'Beira livre',borda:'Borda úmida'};const rot=planRot();
   if(p.rings)return `<div class="strips"><span class="strips-t">Anéis, do lago para fora</span><ol>${p.rings.map(st=>`<li class="st-${st.t}"><span>${nm[st.t]}</span><b>${cm_(st.h)}</b></li>`).join('')}</ol></div>`;
   return `<div class="strips"><span class="strips-t">Faixas ${rot?'da esquerda para a direita':'de cima para baixo'}</span><ol>${p.strips.map(st=>`<li class="st-${st.t}"><span>${nm[st.t]}</span><b>${cm_(st.h)}</b></li>`).join('')}</ol>${rot?'<p class="hint">No celular, o desenho aparece deitado para caber melhor na tela. A rosa dos ventos continua indicando o norte.</p>':''}</div>`;}
@@ -2994,7 +2996,7 @@ function drawPlan(p){
 
 // cotas: distância ideal entre plantas (um exemplo por planta)
 function dims(p,K){
-  if(p.rings){const nw=$('mt-nw');if(nw)nw.textContent=document.querySelector('#out .cap-alert')?'!':'';return '';}
+  if(p.rings){const nw=$('mt-nw');if(nw)mtAlert(nw);return '';}
   const X=n=>n.toFixed(1);let o='';
   const H=(x1,x2,y,t)=>{if((x2-x1)*K<16*FZ)return '';const a=x1*K,b=x2*K,yy=y*K;
     return `<path class="dim" d="M${X(a)},${X(yy)}H${X(b)}M${X(a)},${X(yy-3)}v6M${X(b)},${X(yy-3)}v6"/><text class="dimt" x="${X((a+b)/2)}" y="${X(yy-4)}" text-anchor="middle">${t}</text>`;};
