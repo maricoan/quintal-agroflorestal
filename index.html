@@ -4524,7 +4524,17 @@ function manejo(p){
   if(lo.length)d.push(`Fase das árvores maiores: ${names(lo)}.`);
   if(p.trees.length){d.push('Poda na agricultura sintrópica: a poda faz parte do manejo. Ela abre luz para os andares de baixo, renova o crescimento e o material picado volta ao solo como cobertura e adubo (Rebello e Sakamoto, 2021).');d.push('Poda no manual de árvores urbanas do MMA: só poda de formação, quando necessária, e nunca poda drástica, como cortar o topo ou tirar grande parte da copa, porque isso encurta a vida da árvore e favorece pragas (MMA, 2026). Em calçadas e áreas públicas, vale esta regra.');}
   if(d.length)ph.push(['3 anos ou mais',d]);
-  return `<ol class="phases">`+ph.map(([t,l])=>`<li class="phase"><h4>${t}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')+`</ol>`;
+  return `<ol class="phases">`+ph.map(([t,l])=>`<li class="phase"><h4>${t}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')+`</ol>`+(S.modo==='chao'&&p.trees.length?guiaMuda():'');
+}
+// passo a passo do plantio de mudas de árvore (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: Figura 7, seções 3.5, 5 e 6, Quadro 14)
+function guiaMuda(){
+  const passos=[['Confira o lugar e a muda','Ponto certo e espécie certa.'],['Molhe o torrão','Regue ainda no saquinho ou no vaso.'],['Tire o recipiente','Sem quebrar o torrão. Se as raízes estiverem em espiral, desenrole as que der.'],['Coloque no centro do berço','Colo no nível do solo ou um pouco acima, nunca enterrado.'],['Preencha e firme de leve','Sem bolsas de ar e sem socar a terra.'],['Faça a bacia e regue bastante','Logo depois de plantar, mesmo se estiver chovendo.'],['Tutor e proteção','Amarre a muda no tutor em “8” deitado, com fita larga e macia.'],['Cobertura morta','Palha ou folhas em volta, afastadas do tronco.']];
+  return `<details class="hint-d guia-muda"><summary>Como plantar a muda de árvore e cuidar dela por dois anos</summary>
+<ol class="gm-passos">${passos.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol>
+<h4 class="gm-h">Ao escolher a muda no viveiro</h4><ul class="gm-l"><li>Para quintal: pelo menos 80 cm de altura e 1 cm de diâmetro no colo. O ideal é 1,50 m de altura e 1,5 cm no colo.</li><li>Recuse muda com raiz enrolada no fundo, torrão desmanchando, caule ferido, praga, invasora no vaso ou nome duvidoso.</li></ul>
+<h4 class="gm-h">Até a árvore se firmar (24 meses)</h4><ul class="gm-l"><li>Regue conforme a umidade da terra, com mais atenção no primeiro mês e na seca.</li><li>Mantenha o coroamento: uma roda limpa em volta da muda, sem enxada nem roçadeira perto do tronco.</li><li>Reponha a cobertura morta, sempre afastada do tronco.</li><li>Tire o tutor quando a muda ficar em pé sozinha.</li></ul>
+<h4 class="gm-h">Se a muda…</h4><ul class="gm-l"><li><b>murchar ou perder folhas:</b> veja a umidade, a drenagem e se o torrão está inteiro.</li><li><b>tiver ferida no colo ou no tronco:</b> proteja a muda e mude o jeito de roçar ou de amarrar.</li><li><b>tiver manchas nas folhas:</b> acompanhe antes de agir.</li><li><b>tiver muitos insetos:</b> descubra qual é e prefira o manejo integrado.</li></ul>
+<p class="gm-fonte">Fonte: Manual Técnico de Plantio de Árvores Urbanas (MMA, 2026).</p></details>`;
 }
 
 // ---------- render ----------
@@ -4780,5 +4790,61 @@ $('out').addEventListener('click',e=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;S.mtab=b.dataset.mt;save();mtabSync();window.scrollTo(0,0);update();});
 try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
 update();
+})();
+</script>
+<style id="glossario">
+.guia-muda{margin-top:14px}
+.gm-passos{margin:10px 0 0;padding-left:22px}.gm-passos li{margin:4px 0}.gm-passos b{display:block}
+.gm-h{font-size:15px;margin:14px 0 4px}.gm-l{margin:0;padding-left:20px}.gm-l li{margin:3px 0}
+.gm-fonte{font-size:13px;color:var(--muted);margin:10px 0 0}
+button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--leaf) 2px;text-underline-offset:3px;display:inline;min-height:0;min-width:0}
+#glpop{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 24px));background:var(--surface);color:var(--ink,inherit);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:10px 12px;font-size:14px;line-height:1.45}
+#glpop b{display:block;margin-bottom:2px}
+#glpop[hidden]{display:none}
+</style>
+<script>
+// glossário: palavras técnicas com explicação ao tocar (glossário do Manual Técnico de Plantio de Árvores Urbanas, MMA 2026, p. 127–131, e Quadro 1; "estrato" e "endêmica" com o texto do app)
+(()=>{
+const G={berco:['Berço de plantio','Abertura preparada no solo para receber a muda, com tamanho e preparo adequados. Também chamada de cova.'],
+colo:['Colo','Região de transição entre a raiz e o caule, perto do nível natural do solo.'],
+coroa:['Coroamento','Limpeza da área em volta da muda, para reduzir a competição com plantas espontâneas e facilitar a rega e a inspeção.'],
+nat:['Espécie nativa','Espécie que ocorre dentro de sua área de distribuição natural, incluindo a área que alcança por seus próprios meios de dispersão.'],
+end:['Endêmica','Planta que só ocorre naturalmente no Brasil.'],
+porte:['Porte','Tamanho da árvore adulta: pequeno até 8 m de altura e 6 m de copa; médio de 8 a 12 m e copa de 6 a 10 m; grande acima de 12 m e copa acima de 10 m.'],
+estr:['Estrato','Altura que a copa ocupa na planta adulta. Do mais alto ao mais baixo: emergente, alto, médio, baixo e rasteiro. Plantas de estratos diferentes dividem o mesmo canteiro sem disputar luz.']};
+const RX=/(^|[^\p{L}])(berços?|colo|coroamento|nativas?|endêmicas?|porte|estratos?)(?![\p{L}])/iu;
+const key=w=>{w=w.toLowerCase();return w.startsWith('berç')?'berco':w==='colo'?'colo':w==='coroamento'?'coroa':w.startsWith('nativ')?'nat':w.startsWith('endêm')?'end':w==='porte'?'porte':'estr';};
+const SEL='.phases,.guia-muda,.verif';
+function marca(box){
+  if(box.dataset.gl)return;box.dataset.gl='1';
+  const usados=new Set(),w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('button,a,summary,svg,script,style,label')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nos=[];while(w.nextNode())nos.push(w.currentNode);
+  for(let n of nos){
+    let m;while(n&&(m=RX.exec(n.data))){
+      const k=key(m[2]),ini=m.index+m[1].length;
+      if(usados.has(k)){const resto=n.splitText(ini+m[2].length);n=resto;continue;}
+      usados.add(k);
+      const alvo=n.splitText(ini),resto=alvo.splitText(m[2].length);
+      const b=document.createElement('button');b.type='button';b.className='gl-t';b.dataset.g=k;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','glpop');b.textContent=alvo.data;
+      alvo.replaceWith(b);n=resto;
+    }
+  }
+}
+const pop=document.createElement('div');pop.id='glpop';pop.setAttribute('role','status');pop.hidden=true;document.body.appendChild(pop);
+let atual=null;
+function fecha(){if(atual)atual.setAttribute('aria-expanded','false');atual=null;pop.hidden=true;}
+function abre(b){
+  if(atual===b){fecha();return;}fecha();const g=G[b.dataset.g];if(!g)return;
+  pop.innerHTML='';const t=document.createElement('b');t.textContent=g[0];pop.append(t,document.createTextNode(g[1]));pop.hidden=false;
+  const r=b.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=Math.min(Math.max(12,r.left),innerWidth-pw-12),y=r.bottom+6;if(y+ph>innerHeight-12)y=Math.max(12,r.top-ph-6);
+  pop.style.left=x+'px';pop.style.top=y+'px';atual=b;b.setAttribute('aria-expanded','true');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button.gl-t');if(b){e.preventDefault();e.stopPropagation();abre(b);return;}if(!e.target.closest('#glpop'))fecha();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&atual){const b=atual;fecha();b.focus();}});
+addEventListener('scroll',fecha,{passive:true});addEventListener('resize',fecha);
+const varre=()=>document.querySelectorAll(SEL).forEach(marca);
+new MutationObserver(()=>{varre();if(atual&&!atual.isConnected)fecha();}).observe(document.body,{childList:true,subtree:true});
+varre();
 })();
 </script>
