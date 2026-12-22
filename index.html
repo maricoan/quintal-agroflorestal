@@ -1114,7 +1114,7 @@ function fotoCard(btn,nome,sub,busca,arqs,extra){
   if(!fotoEl){fotoEl=document.createElement('div');fotoEl.className='ifoto';fotoEl.setAttribute('role','tooltip');document.body.appendChild(fotoEl);}
   fotoAt=btn;
   const spC=btn&&btn.dataset&&btn.dataset.id&&BYID[btn.dataset.id];
-  fotoEl.innerHTML=`<div class="if-img">carregando foto…</div><b>${esc(nome)}</b>${sub?`<i>${esc(sub)}</i>`:''}${extra?`<span class="if-mot">${esc(extra)}</span>`:''}${spC?calMini(spC):''}`;
+  fotoEl.innerHTML=`<div class="if-img">carregando foto…</div><b>${esc(nome)}</b>${sub?`<i>${esc(sub)}</i>`:''}${extra?`<span class="if-mot">${esc(extra)}</span>`:''}${spC?calMini(spC)+`<button type="button" class="if-fi" data-ficha="${spC.id}">Ver ficha</button>`:''}`;
   fotoEl.hidden=false;
   const b=btn.getBoundingClientRect(),w=216,h=fotoEl.offsetHeight||210;
   let left=Math.min(Math.max(8,b.left+b.width/2-w/2),innerWidth-w-8);
@@ -1148,6 +1148,48 @@ function fotoMostraFruta(btn){
   fotoCard(btn,s.n,s.sci||'',FRUTA_FOTO[s.id]?fotoFruta(s):fotoInat('inat:'+s.id,s.sci||s.n),FRUTA_ARQ[s.id],mot);
 }
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
+// ficha da planta em três abas: reconhecer, plantar, cuidar (porte pelo Quadro 1 e berço e cuidados pelas seções 5 e 6 do Manual Técnico de Plantio de Árvores Urbanas, MMA 2026)
+const ORIG_DEF={N:'Nativa: ocorre naturalmente no Brasil.',Z:'Naturalizada: veio de fora e se reproduz sozinha aqui.',E:'Endêmica do Brasil: só ocorre naturalmente no Brasil. O manual do MMA pede para dar valor a espécies endêmicas, raras ou ameaçadas.',X:'Exótica cultivada: veio de fora e depende de cultivo.'};
+const porteMMA=pt=>pt>12?['Grande porte','acima de 12 m de altura e 10 m de copa']:pt>=8?['Médio porte','de 8 a 12 m de altura e de 6 a 10 m de copa']:['Pequeno porte','até 8 m de altura e 6 m de copa'];
+function porteSVG(pt){const H=84,esc_=Math.min(pt,25),th=Math.max(18,H*esc_/25),ph=Math.max(6,th*1.7/esc_),cw=Math.min(54,th*.55);
+  return `<svg class="fi-ps" width="150" height="96" viewBox="0 0 150 96" role="img" aria-label="Árvore de ${fmt(pt)} metros ao lado de uma pessoa de 1,70 metro"><line x1="0" y1="92" x2="150" y2="92" stroke="var(--line)"/><rect x="${62-2}" y="${92-th*.55}" width="5" height="${th*.55}" fill="var(--trunk)"/><ellipse cx="62" cy="${92-th+th*.3}" rx="${cw/2}" ry="${th*.32}" fill="var(--st-a)"/><g transform="translate(112 ${92-ph}) scale(${ph/14})" stroke="var(--ink)" stroke-width="${1.6*14/ph}" stroke-linecap="round" fill="none"><circle cx="0" cy="1.6" r="1.6" fill="var(--ink)" stroke="none"/><path d="M0 3.6v5.4M0 9l-2 5M0 9l2 5M-3 6l3-2.4 3 2.4"/></g><text x="${62+cw/2+4}" y="${Math.max(12,92-th+8)}" font-size="11" fill="var(--muted)">${fmt(pt)} m</text><text x="104" y="${Math.max(10,92-ph-4)}" font-size="10" fill="var(--muted)">1,70 m</text></svg>`;}
+function fichaHTML(s){
+  const luz=s.sol.split('').map(x=>solTxt[x]).join(' ou ');const R=REFS[s.src];
+  const dl=a=>`<dl class="fi-dl">${a.filter(Boolean).map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
+  const arv=!!s.arv,pt=s.pt||0,P=arv&&pt?porteMMA(pt):null;
+  const rec=`${s.o?`<p class="fi-o"><span class="ico-w">${ICON[s.o]}</span> ${esc(ORIG_DEF[s.o])}</p>`:''}${INVASORA[s.id]?`<p class="fi-w"><b>Invasora em São Paulo.</b> ${esc(INVASORA[s.id])}</p>`:''}
+${P?`<div class="fi-porte">${porteSVG(pt)}<div><b>${P[0]}</b><br><span class="fi-m">${fmt(pt)} m de altura adulta. No manual do MMA, ${P[0].toLowerCase()} vai ${P[1]}.</span></div></div>`:''}
+${dl([['Estrato',`${EST[s.e]}: ${SIG_N[s.e]}º de 5 estratos, contando de baixo<span class="fi-m fi-x">Estrato é a altura que a copa ocupa na planta adulta. Do mais alto ao mais baixo: emergente, alto, médio, baixo e rasteiro. Plantas de estratos diferentes dividem o mesmo canteiro sem disputar luz.</span>`],
+  ['Luz',esc(luz.charAt(0).toUpperCase()+luz.slice(1))],
+  !arv&&s.h?['Altura',`até ${fmt(s.h)} m`]:null,
+  CERRADO.has(s.id)?['Bioma','Espécie do cerrado paulista']:null,
+  s.d>0&&s.col?['Primeira colheita',esc(s.col)]:null,
+  s.nt?['Observação',esc(s.nt)]:null,
+  s.tox?['Cuidado','Tóxica em parte ou em dose alta; longe de crianças e animais.']:null])}`;
+  const meses=s.pl&&s.pl.length===12?'O ano todo':(s.pl||[]).map(m=>MESES[m-1]).join(', ');
+  const pla=`${dl([['Quando',esc(meses)+(arv?'. Árvores pegam melhor no começo das chuvas.':'')],
+  s.el?['Espaçamento',`${fmt(s.el)} m entre linhas e ${fmt(s.ep)} m entre plantas${R&&R.t?`<span class="fi-m fi-x">Fonte: ${esc(R.t)}</span>`:''}`]:null,
+  ['Vaso',s.v>0?`pelo menos ${fmt(s.v)} L`:'não indicada para vaso'],
+  arv?['Berço',`Em forma de bacia, 2 a 3 vezes a largura do torrão, com as paredes arranhadas.${pt>=8?' Plantada no chão, uma árvore deste porte pede berço de pelo menos 60 cm de profundidade.':''}`]:null,
+  arv?['Colo','No nível do solo ou um pouco acima, nunca enterrado.']:null])}${calMini(s)}${semLink(s.id,'Como produzir mudas desta planta')?`<p>${semLink(s.id,'Como produzir mudas desta planta')}</p>`:''}`;
+  const cui=arv?`<ol class="fi-ol"><li>Regue pela umidade da terra, com mais atenção no primeiro mês e na seca.</li><li>Mantenha o coroamento: uma roda limpa em volta da muda, sem enxada perto do tronco.</li><li>Cobertura morta em volta, afastada do tronco.</li><li>Tire o tutor quando a muda ficar em pé sozinha.</li><li>A árvore leva cerca de 24 meses para se firmar.</li></ol><p class="fi-m">Poda: no quintal sintrópico, a poda faz parte do manejo e o material volta ao solo (Rebello e Sakamoto, 2021). Em calçadas e áreas públicas, só poda de formação, nunca poda drástica (MMA, 2026).</p>`
+   :`<ul class="fi-ol"><li>Cubra o solo em volta com palha ou folhas secas.</li>${luzMotivo(s)?`<li>${esc(luzMotivo(s))}</li>`:''}<li>O calendário de cuidados do seu plano fica na aba Cuidados.</li></ul>`;
+  return `<div class="zd-h"><div class="fi-hd"><img class="fi-f" src="${fotoMini(s)}" alt="" onerror="this.remove()"><div><h2 id="fi-n">${esc(s.n)}</h2>${s.sci?`<i class="fi-m">${esc(s.sci)}</i>`:''}</div></div><button type="button" class="zd-x" data-fclose aria-label="Fechar">×</button></div>
+<div class="fi-tabs" role="tablist" aria-label="Partes da ficha">${['Reconhecer','Plantar','Cuidar'].map((t,i)=>`<button type="button" role="tab" id="fit${i}" aria-controls="fip${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${t}</button>`).join('')}</div>
+${[rec,pla,cui].map((h,i)=>`<div class="fi-p" role="tabpanel" id="fip${i}" aria-labelledby="fit${i}"${i?' hidden':''}>${h}</div>`).join('')}`;
+}
+let fichaD=null;
+function abreFicha(id){const s=BYID[id];if(!s)return;fotoEsconde();
+  if(!fichaD){fichaD=document.createElement('dialog');fichaD.className='zdlg fi-dlg';fichaD.setAttribute('aria-labelledby','fi-n');document.body.appendChild(fichaD);
+    fichaD.addEventListener('click',e=>{if(e.target===fichaD||e.target.closest('[data-fclose]')){fichaD.close();return;}
+      const t=e.target.closest('[role=tab]');if(t)fichaTab(t);});
+    fichaD.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t||!/Arrow(Left|Right)/.test(e.key))return;const L=[...fichaD.querySelectorAll('[role=tab]')],i=(L.indexOf(t)+(e.key==='ArrowRight'?1:L.length-1))%L.length;fichaTab(L[i]);L[i].focus();});}
+  fichaD.innerHTML=fichaHTML(s);try{fichaD.showModal();}catch(_){fichaD.setAttribute('open','');}
+}
+function fichaTab(t){fichaD.querySelectorAll('[role=tab]').forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;e.preventDefault();e.stopPropagation();abreFicha(b.dataset.ficha);},true);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.if-fi[data-ficha]');if(!b)return;e.preventDefault();abreFicha(b.dataset.ficha);},true);
+
 const IB=document.getElementById('indicBox');
 IB.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest('[data-ind]');if(c&&c!==fotoAt)fotoMostra(c);});
 IB.addEventListener('pointerout',e=>{const c=e.target.closest('[data-ind]');if(c&&!c.contains(e.relatedTarget))fotoEsconde();});
@@ -1945,7 +1987,7 @@ function showInfo(id){
   const det=`${sciT?sciT+' · ':''}Estrato ${EST[s.e].toLowerCase()} · ${cap(luz)} · ${s.o?cap(ORIG_TXT[s.o].toLowerCase()):'Origem não informada'}`;
   const mot=luzMotivo(s);
   const inv=INVASORA[s.id];
-  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}</span>`;
+  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b><button type="button" class="ci-fi" data-ficha="${s.id}">Ficha</button></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}</span>`;
   $('chipinfo').title=(inv?inv+' ':'')+det.replace(/<[^>]+>/g,'')+(mot?'. '+mot:'');
 }
 $('cats').addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
@@ -4801,6 +4843,20 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 #glpop{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 24px));background:var(--surface);color:var(--ink,inherit);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:10px 12px;font-size:14px;line-height:1.45}
 #glpop b{display:block;margin-bottom:2px}
 #glpop[hidden]{display:none}
+.fi-dlg{max-width:600px;max-height:calc(100dvh - 32px);overflow:auto}
+.fi-hd{display:flex;gap:12px;align-items:center}.fi-f{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--leaf-soft)}
+.fi-m{font-size:13px;color:var(--muted)}.fi-x{display:block;margin-top:2px}
+.fi-tabs{display:flex;gap:2px;margin:12px 0 10px;border-bottom:1px solid var(--line)}
+.fi-tabs button{min-height:44px;padding:0 14px;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.fi-tabs button[aria-selected=true]{color:var(--ink);border-color:var(--leaf)}
+.fi-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0}.fi-dl dt{font-weight:700}.fi-dl dd{margin:0}
+.fi-o{display:flex;gap:8px;align-items:flex-start}.fi-w{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 10px}
+.fi-porte{display:flex;gap:12px;align-items:flex-end;margin:8px 0}.fi-ps{flex:none}
+.fi-ol{margin:4px 0 8px;padding-left:20px}.fi-ol li{margin:4px 0}
+.ci-fi{margin-left:8px;border:1px solid currentColor;background:transparent;border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:1px 9px;cursor:pointer;color:inherit}
+.if-fi{display:none;margin-top:8px;width:100%;min-height:40px;border:0;border-radius:10px;background:var(--leaf);color:var(--surface);font:inherit;font-weight:700}
+@media(max-width:640px){.if-fi{display:block;pointer-events:auto}}
+@media(max-width:480px){.fi-porte{flex-direction:column;align-items:flex-start}}
 </style>
 <script>
 // glossário: palavras técnicas com explicação ao tocar (glossário do Manual Técnico de Plantio de Árvores Urbanas, MMA 2026, p. 127–131, e Quadro 1; "estrato" e "endêmica" com o texto do app)
