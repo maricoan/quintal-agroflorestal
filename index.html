@@ -561,7 +561,7 @@ svg text{font-family:var(--f-mono);fill:var(--ink)}
 .cap-ex .lbl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}.cap-ex-t{color:var(--ink)}.cap-ex .hint{color:var(--ink)}
 .cap-ex .acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.cap-ex>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .cap-ex button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--ink) 35%,var(--line));color:var(--ink);background:var(--bg);border-radius:999px;padding:3px 10px;cursor:pointer}
-.cap-ex button.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.cap-ex button.on{background:var(--leaf-soft);border-color:var(--leaf);color:var(--ink)}
 .pot-rim-l{fill:none;stroke:var(--pot-dark);stroke-width:3;stroke-linejoin:round} .pot-rim{fill:var(--pot-dark)} .potlab{fill:#FFF;font-size:calc(10px * var(--fz,1));text-anchor:middle}
 .trunk{stroke:var(--trunk);stroke-width:2.5;stroke-linecap:round;fill:none}
 .stem-b{stroke:var(--st-m);stroke-width:5;stroke-linecap:round;fill:none}
@@ -4261,7 +4261,7 @@ function capacityBox(m,sel){const c=potCapacity(m);const pl=(n,a,b)=>`${n} ${n==
     const pp=par(s);return `<button type="button" data-addsp="${s.id}" aria-pressed="false"${pp?` class="par" title="Combina com ${esc(pp.n)}"`:` title="Acrescentar ${esc(s.n)}"`}>+ ${esc(s.n)}${pp?' <span class="par-i" aria-label="parceira">★</span>':''}</button>`;}).join('');
   // bolinhas por estrato
   const ET={M:'médio',B:'baixo',R:'rasteiro'};const dots=(e,n)=>n>0?`<span class="cap-dots" title="${n} ${n===1?'planta':'plantas'} de estrato ${ET[e]}">${Array.from({length:Math.min(n,10)},()=>`<i class="tdot d-${e}"></i>`).join('')}${n>10?'<b>+</b>':''}</span>`:'';
-  const row=(lab,parts,alt)=>`<li class="cap-row"><span class="cap-l">${lab}</span><span class="cap-v">${parts.filter(([,n])=>n>0).map(([e,n])=>dots(e,n)).join('<span class="cap-plus">+</span>')}</span><small>${parts.filter(([,n])=>n>0).map(([e,n,t1,t2])=>pl(n,t1,t2)).join(' + ')}${alt?` · ou ${alt}`:''}</small></li>`;
+  const row=(lab,parts,alt)=>`<li class="cap-row"><span class="cap-l">${lab}</span><small>${parts.filter(([,n])=>n>0).map(([e,n,t1,t2])=>`<i class="tdot d-${e}" aria-hidden="true"></i>${pl(n,t1,t2)}`).join(' + ')}${alt?` · ou <i class="tdot d-B" aria-hidden="true"></i>${alt}`:''}</small></li>`;
   const opt=[];
   if(c.two){const t=c.two;opt.push(row('Duas frutíferas, uma em cada ponta',[['M',2,'frutífera','frutíferas'],['B',t.nh,'hortaliça','hortaliças'],['R',t.nrh,'rasteira','rasteiras']],t.na?pl(t.na,'aromática','aromáticas')+' no lugar das hortaliças':''));}
   if(c.treeOk&&c.tree){const t=c.tree;opt.push(row('Uma frutífera pequena no centro',[['M',1,'frutífera','frutíferas'],['B',t.nh,'hortaliça','hortaliças'],['R',t.nrh,'rasteira','rasteiras']],t.na?pl(t.na,'aromática','aromáticas')+' no lugar das hortaliças':''));}
@@ -4284,7 +4284,7 @@ function capacityBox(m,sel){const c=potCapacity(m);const pl=(n,a,b)=>`${n} ${n==
   const exT=fit.length&&falta.length?'Para completar os estratos:':'Exemplos:';
   return `<div class="capbox"><h3>O que cabe ${m.round?'neste vaso':'nesta floreira'} (≈ ${fmt(m.V,0)} L) <button type="button" class="zinfo" data-capi aria-expanded="false" aria-label="Como montar o vaso" title="Como montar o vaso">i</button></h3>
     <p class="hint ibox cap-ibox" hidden>Seguindo a agricultura sintrópica: combine estratos diferentes no mesmo recipiente, com a planta mais alta no centro (ou no lado oposto à luz), as baixas em volta e uma forração rasteira cobrindo a terra, que nunca deve ficar exposta. A poda da planta maior volta para a terra como cobertura. Contas feitas com valores típicos de cada estrato: frutífera pequena de 50 L no centro, hortaliças com 20 cm de espaço e 5 L, aromáticas com 24 cm e 5 L, rasteiras com 12 cm e 3 L. Plantas que pedem mais terra (como couve, cenoura ou limão) reduzem esses números.</p>
-    ${meter}<ul class="cap-opts">${opt.join('')}${big}</ul><p class="cap-leg"><span><i class="tdot d-M"></i>médio: frutífera pequena</span><span><i class="tdot d-B"></i>baixo: hortaliça ou aromática</span><span><i class="tdot d-R"></i>rasteiro: forração</span><span class="cap-leg-n">cada bolinha é uma planta</span></p>
+    ${meter}<ul class="cap-opts">${opt.join('')}${big}</ul><p class="cap-leg"><span><i class="tdot d-M"></i>médio: frutífera pequena</span><span><i class="tdot d-B"></i>baixo: hortaliça ou aromática</span><span><i class="tdot d-R"></i>rasteiro: forração</span></p>
     <h4 class="cap-ex-t">${exT}</h4><div class="cap-ex">${show.map(g=>g[1]).join('')}</div>${show.some(g=>g[1].includes('par-i'))?'<p class="hint">★ combina com uma planta que você já escolheu.</p>':''}</div>`;}
 function myPotPanel(sel){
   const m=myPot(sel);const pct=Math.min(100,Math.round(m.uV/m.V*100));
@@ -5143,6 +5143,7 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid #2F8A3B;vertical-align:-2px;margin-right:4px}
 svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .cat .cat-n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.cat .cat-n .cat-nat{font-size:11.5px;font-weight:600;color:#2F7A38}
+.cap-row small .tdot{display:inline-block;margin:0 4px 0 0;vertical-align:-1px}
 .vt-tag,.vn-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.3;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .vt-tag{color:#2F7A38;background:rgba(47,138,59,.12);border:1px solid rgba(47,138,59,.45)}
 .vn-tag{color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn)}
