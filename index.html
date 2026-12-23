@@ -790,6 +790,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
           <div class="seg" id="modo">
             <button type="button" data-v="chao">No chão</button>
             <button type="button" data-v="vaso">Vasos</button>
+            <button type="button" data-v="calcada">Calçada</button>
             <span class="jc-par"><button type="button" data-v="chuva">Jardim de chuva</button>
             <button type="button" class="zinfo" id="jcI" aria-expanded="false" aria-controls="jcDef" aria-label="O que é jardim de chuva" title="O que é jardim de chuva">i</button></span>
           </div>
@@ -799,6 +800,21 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
             <p><b>Em casa:</b> no quintal, recebendo a água da calha. Em espaço pequeno, cabe um canteiro pluvial, a versão compacta<sup class="ref" title="Pinheiro, 2017">15</sup>.</p>
             <p><b>Na cidade:</b> calçadas, praças, estacionamentos e ruas<sup class="ref" title="Gondim, 2024">25</sup>; biovaletas, faixas rebaixadas e compridas ao lado das vias, que levam a água até os jardins<sup class="ref" title="Pinheiro, 2017">15</sup>; rotatórias e ilhas entre ruas. São Paulo tem jardins de chuva em 5 rotatórias da Rua Teodureto Souto, na Sé, e nas ilhas entre as ruas Vespasiano e Mario, na Lapa<sup class="ref" title="Prefeitura de São Paulo, 2021">28</sup>. Jardins em área pública dependem da prefeitura.</p>
           </div>
+        </div>
+        <div class="field" id="calcF" hidden>
+          <div class="field"><label class="lbl" for="inCaW">Largura da calçada</label><div class="unit"><input id="inCaW" type="number" min="0.5" max="10" step="0.05"><span>m</span></div></div>
+          <span class="lbl" id="calcRedeL">Fiação no lado da árvore</span>
+          <div class="seg" id="calcRede" role="group" aria-labelledby="calcRedeL">
+            <button type="button" data-v="0">Sem fios ou fios isolados</button>
+            <button type="button" data-v="1">Fios comuns ou compactos</button>
+          </div>
+          <span class="lbl" id="calcCanL">Tipo de canteiro</span>
+          <div class="seg" id="calcCan" role="group" aria-labelledby="calcCanL">
+            <button type="button" data-v="q">Quadrado</button>
+            <button type="button" data-v="c">Redondo</button>
+            <button type="button" data-v="t">Faixa contínua</button>
+          </div>
+          <p class="hint">Só para árvore em calçada. Regras do Manual Técnico de Plantio de Árvores Urbanas (MMA, 2026), quadros 9 a 12.</p>
         </div>
         <div class="field" id="chuvaF" hidden>
           <span class="lbl">Formato</span>
@@ -913,7 +929,8 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
         <ul class="oleg" aria-label="Legenda de origem">
           <li><span class="ico-w" data-ico="N"></span>Nativa: ocorre naturalmente no Brasil</li>
           <li><span class="ico-w" data-ico="Z"></span>Naturalizada: veio de fora e se reproduz sozinha aqui</li>
-          <li><span class="ico-w" data-ico="E"></span>Endêmica: só ocorre naturalmente no Brasil</li>
+          <li><span class="obd obd-e">Endêmica do <svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect x=".5" y=".5" width="19" height="13" rx="1.5" fill="#3FCB6B" stroke="#F3F2E5" stroke-width="1"/><path d="M10 2 L17.8 7 L10 12 L2.2 7 Z" fill="#FFE94D"/><circle cx="10" cy="7" r="3" fill="#2F5FD0"/><path d="M7.2 6.6 Q10 5.6 12.8 7.2" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Endêmica: só ocorre naturalmente no Brasil</li>
+          <li><span class="obd obd-am">Ameaçada VU</span>Ameaçada de extinção na lista oficial (Portaria MMA nº 300/2022): VU vulnerável, EN em perigo, CR criticamente em perigo</li>
           <li><span class="ico-w" data-ico="X"></span>Exótica cultivada: veio de fora e depende de cultivo</li>
           <li><span class="cer-tag"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>Cerrado paulista: espécie do cerrado de São Paulo</li>
         </ul>
@@ -1151,6 +1168,38 @@ function fotoMostraFruta(btn){
   fotoCard(btn,s.n,s.sci||'',FRUTA_FOTO[s.id]?fotoFruta(s):fotoInat('inat:'+s.id,s.sci||s.n),FRUTA_ARQ[s.id],mot);
 }
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
+// árvore na calçada: maior porte que cabe, canteiro, distâncias e árvores nativas do app (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: quadros 1, 9, 10, 11 e 12, seções 2.8, 2.9 e 4.5.3)
+const CA_MIN={G:2.80,M:2.10,P:1.50},CA_FX={G:1.20,M:1.20,P:0.90};
+const CA_CAN={G:{q:'2,50 × 2,50 m',c:'2,80 m de diâmetro',t:'1,80 m de largura'},M:{q:'1,80 × 1,80 m',c:'2,00 m de diâmetro',t:'1,20 m de largura'},P:{q:'1,20 × 1,20 m',c:'1,35 m de diâmetro',t:'0,70 m de largura'}};
+const CA_CMIN={G:'1,45 × 1,45 m',M:'0,75 × 0,75 m',P:'0,45 × 0,60 m'};
+const CA_REC={G:{q:4.15,c:4.45,t:3.45},M:{q:3.45,c:3.65,t:2.85},P:{q:2.85,c:3.00,t:2.35}};
+const CA_ESP={G:10,M:6,P:4},CA_NOME={G:'grande',M:'médio',P:'pequeno'},CA_ALT={G:'Mais de 12 m de altura e 10 m de copa',M:'De 8 a 12 m de altura e de 6 a 10 m de copa',P:'Até 8 m de altura e 6 m de copa'};
+const CA_DIST=[['Esquina ou cruzamento',5,5,5],['Cruzamento com semáforo',10,10,10],['Guia rebaixada ou faixa de pedestres',1,2,2],['Entrada de garagem',2,2,2],['Poste ou iluminação',3,4,5],['Transformador',5,8,12],['Rede subterrânea',1,2,2],['Boca de lobo ou caixa de inspeção',2,2,3],['Ponto de ônibus',1.5,2,2]];
+const PALMEIRA=/^(Euterpe|Syagrus|Mauritia|Bactris|Astrocaryum|Attalea|Butia|Acrocomia|Geonoma)\b/;
+const caF2=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calcPanel(){
+  const w=S.calcW||2.4,red=S.calcRede==='1',can=S.calcCan||'q';
+  let h=`<section class="panel calc-p" aria-labelledby="t-calc"><h2 id="t-calc">Árvore na calçada</h2>`;
+  if(w<1.5)return h+`<div class="calc-r no"><h3>Não cabe árvore</h3><p>Com menos de 1,50 m, a calçada não comporta árvore. O manual sugere ampliar a calçada, criar canteiro avançado na esquina ou uma “vaga verde” no lugar de uma vaga de carro.</p></div></section>`;
+  let p=w>=CA_MIN.G?'G':w>=CA_MIN.M?'M':'P',nota='';
+  if(red&&p==='M'){p='P';nota='Com fios comuns, porte médio fica de fora: a copa cresceria na altura dos fios.';}
+  if(red&&p==='G')nota='Com fios comuns, árvore grande só com avaliação técnica e condução do tronco para a copa passar acima dos fios. Se não der, use porte pequeno.';
+  const ptOf=s=>s.pt||0,porte=s=>{const v=ptOf(s);return v>12?'G':v>=8?'M':'P';};
+  const lst=DATA.filter(s=>s.arv&&(s.o==='N'||s.o==='E')&&ptOf(s)&&!INVASORA[s.id]&&!PALMEIRA.test(s.sci||'')&&porte(s)===p)
+    .sort((a,b)=>(!!AMEACA[b.id])-(!!AMEACA[a.id])||(b.o==='E')-(a.o==='E')||a.n.localeCompare(b.n));
+  const rec=CA_REC[p][can];
+  h+=`<div class="calc-r"><h3>Cabe árvore de porte ${CA_NOME[p]}</h3><p>${CA_ALT[p]} quando adulta.${nota?' '+nota:''}</p>
+  <div class="stats"><div class="stat"><b>${CA_CMIN[p]}</b><span>canteiro mínimo</span></div><div class="stat"><b>${CA_CAN[p][can]}</b><span>canteiro recomendado</span></div><div class="stat"><b>${CA_ESP[p]} m</b><span>entre uma árvore e outra</span></div><div class="stat"><b>${caF2(CA_FX[p])} m</b><span>de passagem livre, no mínimo</span></div></div>
+  <p class="hint">${w<rec?`Para o canteiro recomendado, a calçada precisaria de ${caF2(rec)} m. Com ${caF2(w)} m, use o canteiro mínimo ou amplie a calçada junto à árvore.`:'A calçada comporta o canteiro recomendado e mantém a passagem livre.'}</p>
+  <details class="hint-d" open><summary>Distância mínima do tronco até…</summary><ul class="calc-t">${CA_DIST.map(d=>`<li><span>${d[0]}</span><b>${fmt(d[p==='P'?1:p==='M'?2:3])} m</b></li>`).join('')}</ul></details></div>
+  <h3 class="man-h">${lst.length} árvores nativas do app com esse porte</h3>
+  <p class="hint">Sem palmeiras: o manual não as recomenda no lugar de árvores em calçadas. Toque no nome para ver a ficha. Tóxicas: evite perto de escolas, creches e parquinhos.</p>
+  <ul class="calc-l">${lst.map(s=>`<li><button type="button" data-ficha="${s.id}">${esc(s.n)}</button> <span class="hint">${fmt(ptOf(s))} m</span>${s.o==='E'?' '+endBd():''}${amBd(s.id)?' '+amBd(s.id):''}${s.tox?' <span class="obd obd-tx">tóxica</span>':''}</li>`).join('')}</ul>
+  <h3 class="man-h">Plantio e poda na calçada</h3>
+  <ul class="calc-c"><li>Muda de calçada: pelo menos 2,50 m de altura, primeiro galho a 2,10 m e tronco de 3 cm de diâmetro (o recomendado é 3,50 m e 5 cm).</li><li>Berço em forma de bacia, 2 a 3 vezes a largura do torrão, com o colo da muda no nível do solo.</li><li>Poda: só de formação, para conduzir o tronco e tirar galhos baixos. Nunca poda drástica nem para reduzir a copa; se a árvore não cabe, o porte foi mal escolhido.</li><li>Plantar em calçada depende de autorização da prefeitura.</li></ul>
+  <p class="gm-fonte">Fonte: Manual Técnico de Plantio de Árvores Urbanas (MMA, 2026).</p></section>`;
+  return h;
+}
 // ficha da planta em três abas: reconhecer, plantar, cuidar (porte pelo Quadro 1 e berço e cuidados pelas seções 5 e 6 do Manual Técnico de Plantio de Árvores Urbanas, MMA 2026)
 const ORIG_DEF={N:'Nativa: ocorre naturalmente no Brasil.',Z:'Naturalizada: veio de fora e se reproduz sozinha aqui.',E:'Endêmica do Brasil: só ocorre naturalmente no Brasil. O manual do MMA pede para dar valor a espécies endêmicas, raras ou ameaçadas.',X:'Exótica cultivada: veio de fora e depende de cultivo.'};
 const porteMMA=pt=>pt>12?['Grande porte','acima de 12 m de altura e 10 m de copa']:pt>=8?['Médio porte','de 8 a 12 m de altura e de 6 a 10 m de copa']:['Pequeno porte','até 8 m de altura e 6 m de copa'];
@@ -1160,7 +1209,7 @@ function fichaHTML(s){
   const luz=s.sol.split('').map(x=>solTxt[x]).join(' ou ');const R=REFS[s.src];
   const dl=a=>`<dl class="fi-dl">${a.filter(Boolean).map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   const arv=!!s.arv,pt=s.pt||0,P=arv&&pt?porteMMA(pt):null;
-  const rec=`${s.o?`<p class="fi-o"><span class="ico-w">${ICON[s.o]}</span> ${esc(ORIG_DEF[s.o])}</p>`:''}${INVASORA[s.id]?`<p class="fi-w"><b>Invasora em São Paulo.</b> ${esc(INVASORA[s.id])}</p>`:''}
+  const rec=`${s.o?`<p class="fi-o">${s.o==="E"?endBd():`<span class="ico-w">${ICON[s.o]}</span>`} ${esc(ORIG_DEF[s.o])}</p>${AMEACA[s.id]?`<p class="fi-o">${amBd(s.id)} Ameaçada de extinção: ${AM_TXT[AMEACA[s.id]].toLowerCase()}, na Lista Nacional (Portaria MMA nº 300/2022). Plantar e produzir mudas ajuda a conservar a espécie.</p>`:''}`:''}${INVASORA[s.id]?`<p class="fi-w"><b>Invasora em São Paulo.</b> ${esc(INVASORA[s.id])}</p>`:''}
 ${P?`<div class="fi-porte">${porteSVG(pt)}<div><b>${P[0]}</b><br><span class="fi-m">${fmt(pt)} m de altura adulta. No manual do MMA, ${P[0].toLowerCase()} vai ${P[1]}.</span></div></div>`:''}
 ${dl([['Estrato',`${EST[s.e]}: ${SIG_N[s.e]}º de 5 estratos, contando de baixo<span class="fi-m fi-x">Estrato é a altura que a copa ocupa na planta adulta. Do mais alto ao mais baixo: emergente, alto, médio, baixo e rasteiro. Plantas de estratos diferentes dividem o mesmo canteiro sem disputar luz.</span>`],
   ['Luz',esc(luz.charAt(0).toUpperCase()+luz.slice(1))],
@@ -1745,6 +1794,12 @@ const BEIRA=[
  ['jc','Jardim de chuva e bordas úmidas','herbáceas e arbustos que seguram e filtram a enxurrada','falsairis vedelia alamanda heliconia canademacaco maraca marantacinza lutiela fedegosobranco gramasantoagostinho gramamissioneira elegante begoniabrejo']];
 const BEIRA_Z1=new Set(BEIRA[0][3].split(' ').concat(['buriti','capororoca','pinhadobrejo','a_calophyllumbrasiliense','sangra']));
 const ORIG_TXT={N:'Nativa',Z:'Naturalizada',E:'Endêmica',X:'Exótica cultivada'};
+// espécies do app na Lista Nacional de Espécies Ameaçadas de Extinção (Portaria MMA nº 300/2022)
+const AMEACA={jucara:'VU',begoniaprateada:'CR',a_lafoensiaglyptocarpa:'EN',a_aspidospermaparvifolium:'EN',a_pliniaedulis:'VU',a_carinianalegalis:'EN',a_cedrelafissilis:'VU',a_dalbergianigra:'VU',a_ocoteaodorifera:'EN',a_tachigalidenudata:'EN'};
+const AM_TXT={VU:'Vulnerável',EN:'Em perigo',CR:'Criticamente em perigo'};
+const FLAG='<svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect x=".5" y=".5" width="19" height="13" rx="1.5" fill="#3FCB6B" stroke="#F3F2E5" stroke-width="1"/><path d="M10 2 L17.8 7 L10 12 L2.2 7 Z" fill="#FFE94D"/><circle cx="10" cy="7" r="3" fill="#2F5FD0"/><path d="M7.2 6.6 Q10 5.6 12.8 7.2" stroke="#fff" stroke-width=".7" fill="none"/></svg>';
+const endBd=()=>`<span class="obd obd-e" role="img" aria-label="Endêmica do Brasil">Endêmica do ${FLAG}</span>`;
+const amBd=id=>AMEACA[id]?`<span class="obd obd-am" role="img" aria-label="Ameaçada de extinção: ${AM_TXT[AMEACA[id]]}" title="Ameaçada de extinção: ${AM_TXT[AMEACA[id]]} (Portaria MMA nº 300/2022)">Ameaçada ${AMEACA[id]}</span>`:'';
 const PORTE={P:'pequeno',M:'médio',G:'grande'};
 const SIG_N={R:1,B:2,M:3,A:4,E:5};
 const sig=e=>`<span class="sig" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=SIG_N[e]?` class="d-${e}"`:''}></i>`).join('')}</span>`;
@@ -1826,7 +1881,8 @@ function alignSub(){const sub=$('potMine'),btn=document.querySelector('#potmode 
   sub.style.marginLeft='0px';const off=btn.getBoundingClientRect().left-sub.getBoundingClientRect().left+18;sub.style.marginLeft=Math.max(0,off)+'px';}
 window.addEventListener('resize',()=>{try{alignSub();}catch(e){}});
 function bindSeg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=b.dataset.v;if(key!=='vista')S.exemplo=false;update();});}
-bindSeg('modo','modo');bindSeg('jcOrig','jcOrig');bindSeg('jcForma','jcForma');bindSeg('jcSolo','jcSolo');
+bindSeg('modo','modo');bindSeg('calcRede','calcRede');bindSeg('calcCan','calcCan');
+$('inCaW').addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(!isFinite(v))return;S.calcW=Math.min(10,Math.max(.5,v));update(true);});bindSeg('jcOrig','jcOrig');bindSeg('jcForma','jcForma');bindSeg('jcSolo','jcSolo');
 [['inJcA','jcA',1,5000],['inJcW','jcW',.6,4]].forEach(([id,k,mn,mx])=>{$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;S[k]=Math.min(mx,Math.max(mn,v));S.exemplo=false;update(true);});});bindSeg('curso','curso');bindSeg('potmode','potmode');bindSeg('pottipo','pottipo');
 [['pD','pD'],['pC','pC'],['pW','pW'],['pH','pH']].forEach(([id,k])=>{$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;S[k]=v;S.exemplo=false;update(true);});});bindSeg('forma','forma');bindSeg('sol','sol');bindSeg('agua','agua');bindSeg('solo','solo');
 function syncSeg(id,val){const el=$(id);if(!el)return;[...el.querySelectorAll('button[data-v]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val?'true':'false'));}
@@ -1990,7 +2046,7 @@ function showInfo(id){
   const det=`${sciT?sciT+' · ':''}Estrato ${EST[s.e].toLowerCase()} · ${cap(luz)} · ${s.o?cap(ORIG_TXT[s.o].toLowerCase()):'Origem não informada'}`;
   const mot=luzMotivo(s);
   const inv=INVASORA[s.id];
-  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b><button type="button" class="ci-fi" data-ficha="${s.id}">Ficha</button></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}</span>`;
+  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o==="E"?endBd():s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${amBd(s.id)}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b><button type="button" class="ci-fi" data-ficha="${s.id}">Ficha</button></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}</span>`;
   $('chipinfo').title=(inv?inv+' ':'')+det.replace(/<[^>]+>/g,'')+(mot?'. '+mot:'');
 }
 $('cats').addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
@@ -2057,7 +2113,7 @@ function renderCats(){
     const chip=s=>{
       const on=S.sel.includes(s.id);
       const off=!s.sol.includes(S.sol);
-      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${s.o?` <span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span>`:''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
+      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${s.o==="E"?" "+endBd():s.o?` <span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span>`:''}${AMEACA[s.id]?" "+amBd(s.id):''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
     };
     const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n">${nOn?`${nOn} de ${items.length}`:items.length}</span></summary>`;
     if(k==='w'){
@@ -4686,15 +4742,17 @@ function update(fromInput){
   if(!fromInput){$('pD').value=S.pD||30;$('pC').value=S.pC||60;$('pW').value=S.pW||20;$('pH').value=S.pH||25;}
   const JC=S.modo==='chuva';$('chuvaF').hidden=!JC;syncSeg('jcOrig',S.jcOrig||'telhado');syncSeg('jcForma',S.jcForma||'ret');$('jcWF').hidden=S.jcForma==='red';syncSeg('jcSolo',S.jcSolo||'argiloso');
   if(!fromInput){$('inJcA').value=S.jcA||30;$('inJcW').value=S.jcW||1.5;}
-  $('formaF').hidden=S.modo==='vaso'||JC;
-  $('sec-solo').hidden=S.modo==='vaso';$('nPlantas').textContent='2';
-  $('medidas').hidden=S.modo==='vaso'||JC||isCirc();
-  $('medD').hidden=S.modo==='vaso'||JC||!isCirc();
-  syncSeg('curso',S.curso||'nao');$('cursoF').hidden=S.modo==='vaso'||JC;
+  const CA=S.modo==='calcada';$('calcF').hidden=!CA;syncSeg('calcRede',S.calcRede||'0');syncSeg('calcCan',S.calcCan||'q');if(!fromInput)$('inCaW').value=S.calcW||2.4;
+  $('formaF').hidden=S.modo==='vaso'||JC||CA;
+  $('sec-solo').hidden=S.modo==='vaso'||CA;$('nPlantas').textContent='2';
+  $('medidas').hidden=S.modo==='vaso'||JC||CA||isCirc();
+  $('medD').hidden=S.modo==='vaso'||JC||CA||!isCirc();
+  syncSeg('curso',S.curso||'nao');$('cursoF').hidden=S.modo==='vaso'||JC||CA;
   {const on=S.modo==='chao'&&(S.curso==='rio'||S.curso==='lago');$('cursoMed').hidden=!on;
     $('inAgL').textContent=S.curso==='lago'?'Diâmetro do lago':'Largura do rio';$('inAgDL').textContent=S.curso==='lago'?'Beira livre até as plantas':'Distância até o terreno';$('cursoHint').textContent=S.curso==='lago'?'O lago fica no meio do terreno e o plantio se organiza em anéis em volta dele. A linha de árvores mais perto da água recebe as que gostam de solo encharcado.':'No desenho, o rio fica do lado de baixo do terreno. As árvores que gostam de solo encharcado vão para a linha mais perto dele.';
     if(!fromInput){$('inAg').value=S.curso==='lago'?(S.agD||4):(S.agW||3);$('inAgD').value=S.agDist??1;}}
   renderCats();renderIndic();renderTenho();if(!window.__inv){window.__inv=1;renderInv();}
+  if(CA){$('out').innerHTML=calcPanel();mtabSync();return;}
   const p=plan();ultimoPlano=p;
   const adv=advice(p);
   const cm=new Date().getMonth()+1;
@@ -4868,6 +4926,17 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .if-fi{display:none;margin-top:8px;width:100%;min-height:40px;border:0;border-radius:10px;background:var(--leaf);color:var(--surface);font:inherit;font-weight:700}
 @media(max-width:640px){.if-fi{display:block;pointer-events:auto}}
 @media(max-width:480px){.fi-porte{flex-direction:column;align-items:flex-start}}
+.obd{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;white-space:nowrap;vertical-align:1px;line-height:1.5}
+.obd .flag{width:18px;height:13px;flex:none}
+.obd-e{background:#123A26;color:#fff}.obd-am{background:var(--warn-soft);color:var(--warn)}.obd-tx{background:var(--bg);color:var(--warn);border:1px solid var(--line)}
+.oleg .obd{margin-right:6px}
+.calc-r{background:var(--leaf-soft);border-radius:14px;padding:12px 14px;margin:8px 0}.calc-r.no{background:var(--warn-soft)}.calc-r h3{margin:0 0 4px}.calc-r p{margin:0 0 6px}
+.calc-r .stats{margin:10px 0}
+.calc-t{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.calc-t li{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;border-bottom:1px solid var(--line)}.calc-t b{white-space:nowrap}
+.calc-l{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}.calc-l li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.calc-l button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline dotted var(--leaf) 2px;text-underline-offset:3px;min-height:32px}
+.calc-c{margin:4px 0;padding-left:20px}.calc-c li{margin:4px 0}
+
 </style>
 <script>
 // glossário: palavras técnicas com explicação ao tocar (glossário do Manual Técnico de Plantio de Árvores Urbanas, MMA 2026, p. 127–131, e Quadro 1; "estrato" e "endêmica" com o texto do app)
