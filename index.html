@@ -727,8 +727,11 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 .ano-n{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}.ano-n b{color:var(--ink)}
 .crown-d{fill:none;stroke:var(--st-a);stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
 .crown-f{fill:var(--st-a);opacity:.16;stroke:var(--st-a);stroke-width:1.2;stroke-opacity:.5}
-.p-gone{opacity:.22}.prod{fill:var(--fr-o);stroke:var(--surface);stroke-width:1.5}
-.replant circle{fill:var(--surface);stroke:var(--leaf);stroke-width:1.2}.replant text{fill:var(--leaf);font-weight:700;text-anchor:middle;dominant-baseline:central}
+.p-gone{opacity:.22}
+.ai-bg{fill:var(--surface);stroke:var(--line);stroke-width:1.4}.ai-fr{fill:var(--fr-o)}.ai-st{fill:none;stroke:var(--trunk);stroke-width:1.5;stroke-linecap:round}.ai-lf{fill:var(--lf1)}
+.ai-hg{fill:none;stroke:var(--soil);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ai-sd{fill:var(--sun)}
+.ai-rp{fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round}.ai-ah{fill:var(--leaf)}
+.ai-ic{width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:4px}.ano-n b+.ai-ic,.ano-n .ai-ic+b{margin-left:0}
 .wz-i{margin:.2rem 0 .5rem;font-size:.86rem;color:var(--ink-2,#555)}
 .br-g{fill:#4A7A3E}.br-e{stroke:#1D2A18;stroke-opacity:.4;stroke-width:.5}.br-mid{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:.5}.br-w{fill:#7B2B3E}.br-s{fill:#9FB0A3}.br-sb{stroke:#E8EDE6;stroke-width:.7}.br-y{fill:#D8A73C}.br-o{fill:#DD7430}.br-pk{fill:#E8709F}.br-r{fill:#C8262F}.br-sa{fill:#EE8E6E}
 .mr-y{fill:#D7D65A}.mr-s{fill:#C3CBB8}.mr-c{fill:#F1DCC8}.mr-w{fill:#6E2433}.mr-rd{fill:#B4283F}.ph-d{fill:#2C5A2B}.ph-l{fill:#3A6F33}.ph-p{stroke:#557A35;stroke-width:1.1;fill:none}.ph-m{stroke:#A9C27E;stroke-width:.5;opacity:.8}.ph-t{fill:#7A6A4E}.ph-sc{stroke:#5B4D36;stroke-width:.6;fill:none}.ph-n{fill:#EDE7D3}
@@ -3114,8 +3117,8 @@ function drawPlan(p){
     {const f0=9.5*FZ,fs=Math.min(f0,Math.max(2.4,rr*1.25));
      g+=`<text class="lab ${darkLab(q.s.e)}" data-sp="${q.s.id}"${fs<f0?` style="font-size:${fs.toFixed(1)}px"`:''} x="${(q.x*K).toFixed(1)}" y="${(q.y*K).toFixed(1)}">${esc(q.s.a)}</text>`;}
     if(gone)g+=`</g>`;
-    else if(ano===1&&rr>2.5&&(()=>{const m=cicloMeses(q.s);return m!=null&&m<12;})()){const pr=Math.max(2.6,rr*.3),bx=(q.x*K+rr*.8).toFixed(1),by=(q.y*K+rr*.8).toFixed(1);g+=`<g class="replant"><circle cx="${bx}" cy="${by}" r="${pr.toFixed(1)}"/><text x="${bx}" y="${by}" style="font-size:${(pr*1.55).toFixed(1)}px">↻</text><title>${esc(q.s.n)}: não chega a 1 ano, replante</title></g>`;}
-    else if((q.kind==='tree'||q.kind==='med')&&q.s.d>0&&q.s.d<=ano*365&&rr>5){const pr=Math.max(3,rr*.3);g+=`<circle class="prod" cx="${(q.x*K+rr*.72).toFixed(1)}" cy="${(q.y*K-rr*.72).toFixed(1)}" r="${pr.toFixed(1)}"><title>${esc(q.s.n)}: já produz</title></circle>`;}
+    else if(ano===1&&rr>2.5&&(()=>{const m=cicloMeses(q.s);return m!=null&&m<12;})()){const pr=Math.max(2.6,rr*.3),bx=(q.x*K+rr*.8).toFixed(1),by=(q.y*K+rr*.8).toFixed(1);g+=anoIcoG('rep',bx,by,Math.max(3,rr*.34),`${esc(q.s.n)}: não chega a 1 ano, replante`);}
+    else if((q.kind==='tree'||q.kind==='med')&&q.s.d>0&&rr>5){const pr=Math.max(3.4,rr*.36),pd=q.s.d<=ano*365;g+=anoIcoG(pd?'prod':'ainda',(q.x*K+rr*.72).toFixed(1),(q.y*K-rr*.72).toFixed(1),pr,`${esc(q.s.n)}: ${pd?'já produz':'ainda sem colheita'}`);}
   });
   if(circ)g+=`</g>`;
   g+=dims(p,K);
@@ -4577,6 +4580,15 @@ function verif(p){
   return `<ul class="verif" aria-label="Verificação do plano">${it.map(([k,l,x])=>`<li class="${k}"><span class="vi" aria-hidden="true">${ico[k]}</span><div><b>${l}</b><span>${esc(x)}</span></div></li>`).join('')}</ul>`;
 }
 // ano 1, 3 e 10 na vista de cima: o que ainda está no sistema e o que já produz
+// ícones do Ano 1/3/10, desenhados numa caixa de 24 centrada em 0: já produz (fruto), ainda sem colheita (ampulheta), replantar (seta circular)
+function anoIco(k){
+  const bg='<circle class="ai-bg" r="11"/>';
+  if(k==='prod')return bg+'<circle class="ai-fr" cy="1.8" r="5.8"/><path class="ai-st" d="M0-3.8V-6.6"/><path class="ai-lf" d="M0-6C1.6-8.6 4.2-9 5.8-8.4 5.1-6.4 2.6-5.4 0-6Z"/>';
+  if(k==='ainda')return bg+'<path class="ai-sd" d="M0 2.2L3 6H-3Z"/><path class="ai-hg" d="M-5-6.8H5M-5 6.8H5M-3.6-6.8C-3.6-2.6 3.6-2.2 3.6 0S-3.6 2.6-3.6 6.8M3.6-6.8C3.6-2.6-3.6-2.2-3.6 0S3.6 2.6 3.6 6.8"/>';
+  return bg+'<path class="ai-rp" d="M6 0A6 6 0 1 1 3-5.2"/><path class="ai-ah" d="M5.6-3.7L1.7-3.2 4.3-7.3Z"/>';
+}
+const anoIcoSvg=(k,t)=>`<svg class="ai-ic" viewBox="-12 -12 24 24" aria-hidden="true">${anoIco(k)}</svg>`;
+const anoIcoG=(k,x,y,r,t)=>`<g class="ai-g" transform="translate(${x} ${y}) scale(${(r/11).toFixed(3)})">${anoIco(k)}<title>${t}</title></g>`;
 function anoNota(p,ano){
   const sel=p.sel,names=a=>a.map(s=>s.n).join(', ');
   const fora=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;});
@@ -4585,12 +4597,12 @@ function anoNota(p,ano){
   const t=[];
   if(ano<10)t.push(sel.some(isTree)?'Árvores ainda jovens: o círculo tracejado mostra o tamanho aproximado da copa adulta.':'');
   else if(sel.some(isTree))t.push('Copas adultas, no tamanho aproximado usado na vista 3D. Onde elas cobrem os canteiros, leve a horta de sol para onde ainda bate luz.');
-  if(prod.length)t.push(`<b>Já produzem:</b> ${esc(names(prod))}.`);
-  if(ainda.length)t.push(`<b>Ainda sem colheita:</b> ${esc(names(ainda))}.`);
+  if(prod.length)t.push(`${anoIcoSvg('prod')}<b>Já produzem:</b> ${esc(names(prod))}.`);
+  if(ainda.length)t.push(`${anoIcoSvg('ainda')}<b>Ainda sem colheita:</b> ${esc(names(ainda))}.`);
   // plantas que não chegam a 1 ano: mostram a necessidade de replantar
   const curtas=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<12;});
   const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `${s.n}: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
-  if(ano===1&&curtas.length)t.push(`<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${esc(rep_(curtas))}. No desenho, elas têm o sinal ↻.`);
+  if(ano===1&&curtas.length)t.push(`${anoIcoSvg('rep')}<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${esc(rep_(curtas))}. No desenho, elas têm este sinal ${anoIcoSvg('rep')}.`);
   if(fora.length)t.push(`<b>Ciclo já terminou</b> (aparecem apagadas): ${esc(names(fora))}. Elas são a fase inicial do sistema e ocupam o espaço enquanto as plantas de muitos anos crescem. Replante onde o canteiro ainda recebe sol; onde as árvores já fazem sombra, troque por plantas de meia-sombra.`);
   return `<p class="ano-n">${t.filter(Boolean).join(' ')} O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>`;
 }
@@ -4819,7 +4831,7 @@ function update(fromInput){
     const comp=S.modo==='chuva'?[]:p.sel.filter(s=>compOf(s.id));
     if(comp.length){
       const selIds=new Set(S.sel);
-      h+=`<section class="panel" aria-labelledby="t-comp"><h2 id="t-comp">Boas companhias</h2><div class="tbl"><table class="cards"><thead><tr><th>Planta</th><th style="text-align:left">Ciclo</th><th style="text-align:left">Vai bem com</th></tr></thead><tbody>`+comp.map(s=>`<tr><td>${esc(s.n)}</td><td class="src" data-l="Ciclo">${esc(compOf(s.id)[0])}</td><td class="src blk" data-l="Vai bem com">${compOf(s.id)[1].filter(i=>BYID[i]).map(i=>selIds.has(i)?`<strong style="color:var(--leaf)">${esc(BYID[i].n)}</strong>`:esc(BYID[i].n)).join(', ')}</td></tr>`).join('')+`</tbody></table></div><p class="hint">Em verde, as companheiras que já estão no seu plantio.</p></section>`;
+      h+=`<section class="panel" aria-labelledby="t-comp"><h2 id="t-comp">Boas companhias</h2><div class="tbl"><table class="cards"><thead><tr><th>Planta</th><th style="text-align:left">Ciclo</th><th style="text-align:left">Vai bem com</th></tr></thead><tbody>`+comp.map(s=>`<tr><td>${esc(s.n)}</td><td class="src" data-l="Ciclo">${esc(compOf(s.id)[0])}</td><td class="src blk" data-l="Vai bem com"><span class="cc-pair">${compOf(s.id)[1].filter(i=>BYID[i]).map(i=>selIds.has(i)?`<span class="cc-on"><span aria-hidden="true">✓</span>${esc(BYID[i].n)}</span>`:`<button type="button" class="cc-add" data-addsp="${i}" aria-label="Incluir ${esc(BYID[i].n)} no plantio"><span aria-hidden="true">+</span>${esc(BYID[i].n)}</button>`).join('')}</span></td></tr>`).join('')+`</tbody></table></div><p class="hint">Com ✓, as companheiras que já estão no seu plantio. Toque numa com + para incluí-la.</p></section>`;
     }
     h+=`<section class="panel" aria-labelledby="t-cal"><h2 id="t-cal">Calendário de plantio</h2>${calendar(p.sel)}</section>`;
     h+=`<section class="panel" aria-labelledby="t-man"><h2 id="t-man">Cuidados ao longo do tempo</h2>${S.modo==='chuva'?jcCuidados():`${S.modo==='vaso'&&S.potmode!=='meu'&&POT_CARDS?`<h3 class="man-h">Cada vaso</h3>${POT_CARDS}<h3 class="man-h">Ao longo do tempo</h3>`:''}${manejo(p)}`}</section>`;
