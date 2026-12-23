@@ -1877,7 +1877,7 @@ DATA.forEach(s=>{for(const k in GRUPO)if(GRUPO[k].split(' ').includes(s.id))s.c=
 const BYID={};DATA.forEach(s=>BYID[s.id]=s);
 const DEF_SP={R:{el:.25,ep:.2,h:.3},B:{el:.6,ep:.5,h:.8},M:{el:1,ep:1,h:2},A:{el:4,ep:2,h:6}};
 
-const DEFAULT={L:6,W:3,sol:'P',agua:'facil',modo:'chao',vista:'planta',sel:['alface','couve','cebolinha','manjericao','tomate','cenoura','guandu','mandioca','banana','pitanga'],custom:[],exemplo:true};
+const DEFAULT={L:6,W:3,sol:'P',agua:'facil',modo:'chao',vista:'planta',sel:[],custom:[],exemplo:true};
 let S;
 try{S=JSON.parse(localStorage.getItem('quintal-saf-v3')||'null');}catch(e){S=null}
 // estado antigo (v2): aproveita só as plantas criadas pela pessoa
@@ -1887,6 +1887,8 @@ S.custom=(S.custom||[]).filter(c=>c&&c.el);S.vista=S.vista||'planta';
 S.custom.forEach(c=>BYID[c.id]=c);
 S.tenho={};
 S.sel=S.sel.filter(i=>BYID[i]);
+// o exemplo começa sem plantas escolhidas, em qualquer modo
+if(S.exemplo)S.sel=[];
 // no site do GitHub (ou com ?limpo no endereço), o app sempre abre no exemplo do quintal de 6 × 3 m, sem plantas escolhidas
 // site público (GitHub Pages e quintal.marianacoan.com): toda visita começa limpa, sem plantas, no topo da página inicial
 const PUBLICO=/github\.io$|marianacoan\.com$/i.test(location.hostname);
@@ -1936,7 +1938,10 @@ const areaM2=()=>isCirc()?Math.PI*Math.pow((S.D||4)/2,2):S.L*S.W;
 function alignSub(){const sub=$('potMine'),btn=document.querySelector('#potmode button[data-v="meu"]');if(!sub||!btn||sub.hidden)return;
   sub.style.marginLeft='0px';const off=btn.getBoundingClientRect().left-sub.getBoundingClientRect().left+18;sub.style.marginLeft=Math.max(0,off)+'px';}
 window.addEventListener('resize',()=>{try{alignSub();}catch(e){}});
-function bindSeg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=b.dataset.v;if(key!=='vista')S.exemplo=false;update();});}
+function bindSeg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=b.dataset.v;
+  // ao trocar de modo, nenhuma planta vem escolhida de antemão: some o exemplo e, em Calçada ou Jardim de chuva, as plantas que não são desse modo
+  if(key==='modo'){if(S.exemplo)S.sel=[];else if(S.modo==='calcada'||S.modo==='chuva'){const ok=new Set(plantasDoModo().map(s=>s.id));S.sel=S.sel.filter(i=>ok.has(i));Object.keys(S.tenho||{}).forEach(i=>{if(!ok.has(i))delete S.tenho[i];});}}
+  if(key!=='vista')S.exemplo=false;update();});}
 bindSeg('modo','modo');bindSeg('calcRede','calcRede');bindSeg('calcCan','calcCan');
 $('inCaW').addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(!isFinite(v))return;S.calcW=Math.min(10,Math.max(.5,v));update(true);});bindSeg('jcOrig','jcOrig');bindSeg('jcForma','jcForma');bindSeg('jcSolo','jcSolo');
 [['inJcA','jcA',1,5000],['inJcW','jcW',.6,4]].forEach(([id,k,mn,mx])=>{$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;S[k]=Math.min(mx,Math.max(mn,v));S.exemplo=false;update(true);});});bindSeg('curso','curso');bindSeg('potmode','potmode');bindSeg('pottipo','pottipo');
@@ -4855,7 +4860,7 @@ function update(fromInput){
       <div class="sm-i"><b>${vaso?'—':nCons}</b><span>${nCons===1?'consórcio formado':'consórcios formados'}</span></div>
       ${nc&&!vaso?`<a class="sm-i sm-bad" href="#" data-go="cap"><b>${nc}</b><span>${nc===1?'planta não cabe':'plantas não cabem'}</span></a>`:`<a class="sm-i${nWarn?' sm-warn':' sm-ok'}" href="#" data-go="t-av"><b>${nWarn}</b><span>${nWarn===1?'aviso':'avisos'}</span></a>`}
     </section>`;}
-  if(S.exemplo&&S.modo!=='chuva')h+=`<div class="banner">Exemplo: quintal de 6 × 3 m com sol pleno. Troque pelas medidas e plantas do seu espaço.</div>`;
+  if(S.exemplo&&S.modo!=='chuva')h+=`<div class="banner">Exemplo: quintal de 6 × 3 m com sol pleno. Troque pelas medidas do seu espaço e escolha as plantas.</div>`;
   if(S.modo==='chuva'){h+=jcPanel(p);}
   else if(S.modo==='chao'){
     const total=Object.values(p.count).reduce((a,b)=>a+b,0);
