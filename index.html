@@ -1154,7 +1154,7 @@ function fotoInat(chave,sci){
 let FOTO_SITE=window.FOTO_PREV||{};
 if(!window.FOTO_PREV)fetch('fotos/especies/index.json').then(r=>r.ok?r.json():{}).then(j=>{FOTO_SITE=j||{};}).catch(()=>{});
 // miniatura da lista no celular: foto própria ou a guardada no site
-const FOTO_VAZIA='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#E8EBD0"/><path d="M28 42V24M28 30c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="none" stroke="#8A9452" stroke-width="2.4" stroke-linecap="round"/></svg>');
+const FOTO_VAZIA='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#E8EBD0"/><path d="M28 42V24M28 30c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="none" stroke="#8A9452" stroke-width="2.4" stroke-linecap="round"/></svg>');window.FOTO_VAZIA=FOTO_VAZIA;
 const fotoMini=s=>(FOTO_LOCAL['fruta:'+s.id]||[])[0]||(window.FOTO_PREV&&FOTO_PREV['fruta:'+s.id]||{}).f||('fotos/especies/fruta-'+s.id.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')+'.jpg');
 const fotoMiniInd=sci=>{const L=FOTO_LOCAL[sci];if(L)return L[0];const k='ind:'+sci,P=window.FOTO_PREV&&FOTO_PREV[k];return P?P.f:'fotos/especies/'+k.toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')+'.jpg';};
 const temFoto=id=>!!(FRUTA_FOTO[id]||FOTO_INAT.has(id)||FOTO_SITE['fruta:'+id]);
@@ -1221,16 +1221,23 @@ const CA_ESP={G:10,M:6,P:4},CA_NOME={G:'grande',M:'médio',P:'pequeno'},CA_ALT={
 const CA_DIST=[['Esquina ou cruzamento',5,5,5],['Cruzamento com semáforo',10,10,10],['Guia rebaixada ou faixa de pedestres',1,2,2],['Entrada de garagem',2,2,2],['Poste ou iluminação',3,4,5],['Transformador',5,8,12],['Rede subterrânea',1,2,2],['Boca de lobo ou caixa de inspeção',2,2,3],['Ponto de ônibus',1.5,2,2]];
 const PALMEIRA=/^(Euterpe|Syagrus|Mauritia|Bactris|Astrocaryum|Attalea|Butia|Acrocomia|Geonoma)\b/;
 const caF2=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calcPanel(){
-  const w=S.calcW||2.4,red=S.calcRede==='1',can=S.calcCan||'q';
-  let h=`<section class="panel calc-p" aria-labelledby="t-calc"><h2 id="t-calc">Árvore na calçada</h2>`;
-  if(w<1.5)return h+`<div class="calc-r no"><h3>Não cabe árvore</h3><p>Com menos de 1,50 m, a calçada não comporta árvore. O manual sugere ampliar a calçada, criar canteiro avançado na esquina ou uma “vaga verde” no lugar de uma vaga de carro.</p></div></section>`;
+// árvores que o painel da calçada indica (porte pela largura e pela fiação); a lista de plantas mostra só estas no modo Calçada
+function calcLista(){
+  const w=S.calcW||2.4,red=S.calcRede==='1';
+  if(w<1.5)return {p:null,nota:'',lst:[]};
   let p=w>=CA_MIN.G?'G':w>=CA_MIN.M?'M':'P',nota='';
   if(red&&p==='M'){p='P';nota='Com fios comuns, porte médio fica de fora: a copa cresceria na altura dos fios.';}
   if(red&&p==='G')nota='Com fios comuns, árvore grande só com avaliação técnica e condução do tronco para a copa passar acima dos fios. Se não der, use porte pequeno.';
   const ptOf=s=>s.pt||0,porte=s=>{const v=ptOf(s);return v>12?'G':v>=8?'M':'P';};
   const lst=DATA.filter(s=>s.arv&&(s.o==='N'||s.o==='E')&&ptOf(s)&&!INVASORA[s.id]&&!PALMEIRA.test(s.sci||'')&&porte(s)===p)
     .sort((a,b)=>(!!AMEACA[b.id])-(!!AMEACA[a.id])||(b.o==='E')-(a.o==='E')||a.n.localeCompare(b.n));
+  return {p,nota,lst};
+}
+function calcPanel(){
+  const w=S.calcW||2.4,red=S.calcRede==='1',can=S.calcCan||'q';
+  let h=`<section class="panel calc-p" aria-labelledby="t-calc"><h2 id="t-calc">Árvore na calçada</h2>`;
+  if(w<1.5)return h+`<div class="calc-r no"><h3>Não cabe árvore</h3><p>Com menos de 1,50 m, a calçada não comporta árvore. O manual sugere ampliar a calçada, criar canteiro avançado na esquina ou uma “vaga verde” no lugar de uma vaga de carro.</p></div></section>`;
+  const {p,nota,lst}=calcLista();const ptOf=s=>s.pt||0;
   const rec=CA_REC[p][can];
   h+=`<div class="calc-r"><h3>Cabe árvore de porte ${CA_NOME[p]}</h3><p>${CA_ALT[p]} quando adulta.${nota?' '+nota:''}</p>
   <div class="stats"><div class="stat"><b>${CA_CMIN[p]}</b><span>canteiro mínimo</span></div><div class="stat"><b>${CA_CAN[p][can]}</b><span>canteiro recomendado</span></div><div class="stat"><b>${CA_ESP[p]} m</b><span>entre uma árvore e outra</span></div><div class="stat"><b>${caF2(CA_FX[p])} m</b><span>de passagem livre, no mínimo</span></div></div>
@@ -2149,10 +2156,11 @@ function renderCats(){
   const all=DATA.concat(S.custom);
   let h='';
   let wHtml='';
+  const caIds=S.modo==='calcada'?new Set(calcLista().lst.map(s=>s.id)):null;
   CATS.forEach(([k,lab])=>{
     // no modo jardim de chuva, só o grupo de plantas recomendadas para ele
     if(S.modo==='chuva'&&k!=='j')return;
-    const items=all.filter(s=>(s.c===k||(GRUPO_EXTRA[k]||[]).includes(s.id))&&(!q||qn(s.n+' '+(s.sci||'')).includes(q)));
+    const items=all.filter(s=>(s.c===k||(GRUPO_EXTRA[k]||[]).includes(s.id))&&(!caIds||caIds.has(s.id))&&(!q||qn(s.n+' '+(s.sci||'')).includes(q)));
     if(!items.length)return;
     items.sort((a,b)=>a.n.localeCompare(b.n,'pt'));
     const nOn=items.filter(s=>S.sel.includes(s.id)).length;
@@ -2183,13 +2191,13 @@ function renderCats(){
   // Parceiras fica no topo da lista
   const hCats=h;h='';
   {const cons=consorcios().filter(c=>!q||c.sp.some(i=>BYID[i]&&qn(BYID[i].n).includes(q)));
-    if(cons.length&&S.modo!=='chuva'){const ids=new Set(S.sel);const nAll=cons.filter(c=>c.sp.every(i=>ids.has(i))).length;const open=!!q||!!(S.openCats||{}).parc;
+    if(cons.length&&S.modo!=='chuva'&&S.modo!=='calcada'){const ids=new Set(S.sel);const nAll=cons.filter(c=>c.sp.every(i=>ids.has(i))).length;const open=!!q||!!(S.openCats||{}).parc;
       h+=`<details class="cat cat-parc" data-k="parc"${open?' open':''}><summary>${catIco('parc')}<span class="cat-t">Plantas parceiras</span><span class="cat-n">${nAll?`${nAll} de ${cons.length}`:cons.length}</span></summary><ul class="pc-list">`+cons.map(c=>{
         const all=c.sp.every(i=>ids.has(i)),some=c.sp.some(i=>ids.has(i));const R=REFS[c.src];
         return `<li class="pc${all?' all':''}" title="${esc(c.t)}"><div class="pc-n">${c.sp.map(i=>BYID[i]?`<span class="${ids.has(i)?'on':''}">${esc(BYID[i].n)}</span>`:'').join('<i>+</i>')}</div><p class="pc-t">${esc(c.t)}${R&&R.n?`<sup class="ref">${R.n}</sup>`:''}</p><p class="pc-a">${esc(consArr(c.sp))}</p><div class="pc-act">${all?'<span class="cons-ok">✓ no seu plantio</span>':`<button type="button" class="btn cons-add" data-addcons="${c.sp.join(',')}">${some?'Completar consórcio':'Plantar consórcio'}</button>`}${consPot(c.sp).no?`<span class="pc-chao" title="${esc(consPot(c.sp).no.map(s=>s.n).join(' e '))}: plantar direto no chão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-soil" d="M2 17h20v5H2z"/><path class="g-line" d="M2 17h20"/><path class="g-stem" d="M12 17V9"/><path class="g-leaf" d="M12 12c-4 0-6-2-6-5 4 0 6 2 6 5z"/><path class="g-leaf" d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/><path class="g-root" d="M12 17v3M12 18l-2 2M12 18l2 2"/></svg>consórcio não recomendado para vasos</span>`:''}</div></li>`;}).join('')+
         COOP.filter(c=>c[2]<0).map(c=>`<li class="pc bad"><div class="pc-n"><span>${esc(BYID[c[0]].n)}</span><i>✕</i><span>${esc(BYID[c[1]].n)}</span></div><p class="pc-t">Não plantar juntas. ${esc(c[3])}${REFS[c[4]]?`<sup class="ref">${REFS[c[4]].n}</sup>`:''}</p></li>`).join('')+`</ul></details>`;}}
   h+=hCats;
-  $('cats').innerHTML=h||'<p class="empty">Nenhuma planta com esse nome.</p>';
+  $('cats').innerHTML=h||`<p class="empty">${caIds&&!q?'Com menos de 1,50 m, a calçada não comporta árvore.':'Nenhuma planta com esse nome.'}</p>`;
   $('limpar').disabled=!S.sel.length;
   $('nsel').textContent=S.sel.length+(S.sel.length===1?' escolhida':' escolhidas');
   $('tray').innerHTML=S.sel.length?`<span class="tray-t">Sua seleção</span><div class="tray-l">${S.sel.map(i=>BYID[i]).filter(Boolean).map(s=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da seleção"><span class="tdot d-${s.e}" aria-hidden="true"></span>${esc(s.n)}<span class="tray-x" aria-hidden="true">×</span></button>`).join('')}</div>`:`<span class="tray-t">Sua seleção</span><span class="hint">Nenhuma planta escolhida. Abra um grupo abaixo e toque nas plantas.</span>`;
