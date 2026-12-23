@@ -1298,7 +1298,7 @@ const REFS={
  E16:{n:3,t:'Armando, M. S. et al. Agrofloresta para agricultura familiar. Embrapa, Circular Técnica 16, 2002.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/184803/1/ct016.pdf'},
  E249:{n:4,t:'Bevilaqua, G. A. P. et al. Guandu e labe-labe em sistemas biodiversos e agroecológicos. Embrapa Clima Temperado, Circular Técnica 249, 2024.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1166199/1/CIRCULAR-249-1-Guandu-Cajanus-cajan-e-labe-labe.pdf'},
  IPE:{n:5,t:'IPÊ – Instituto de Pesquisas Ecológicas. Café com Floresta: implantação de sistemas agroflorestais.',u:'https://ipe.org.br/images/implantacao-pdf.pdf'},
- PR:{n:0,t:'Prática comum de horticultura (não encontrei estudo específico).'},
+ PR:{n:47,t:'Prática comum de horticultura (não encontrei estudo específico).'},
  C1:{n:6,t:'Salgado, A. S. et al. Consórcios alface-cenoura e alface-rabanete sob manejo orgânico. Pesquisa Agropecuária Brasileira 41(7), 2006.',u:'https://apct.sede.embrapa.br/pab/article/download/7257/4302/22735'},
  C2:{n:7,t:'Maia, J. T. L. S. et al. Viabilidade econômica do cultivo de alface e cenoura em sistemas consorciados. Revista Brasileira de Agroecologia 3(1), 2008.',u:'https://periodicos.unb.br/index.php/rbagroecologia/article/download/48910/37140/157843'},
  C3:{n:8,t:'Cardoso, M. O. et al. Consorciação da couve-de-folhas com alface e/ou cebolinha. Embrapa Amazônia Ocidental, Boletim de Pesquisa 21, 2017.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1075671/1/BolPes21.pdf'},
@@ -3879,7 +3879,7 @@ function legend(p,extra){
   const order='EAMBR';
   ids.sort((a,b)=>order.indexOf(BYID[a].e)-order.indexOf(BYID[b].e)||BYID[a].n.localeCompare(BYID[b].n));
   const kindOf=id=>{const q=p.pts.find(x=>x.s.id===id);return q?q.kind:'bed';};
-  const fnt=s=>{const R=REFS[s.src];return R&&R.n?`<span class="fn" title="${esc(R.t)}"><sup class="ref">${R.n}</sup></span>`:' <span class="fn">(prática)</span>';};
+  const fnt=s=>{const R=REFS[s.src];const R2=R&&R.n?R:REFS.PR;return `<span class="fn" title="${esc(R2.t)}"><sup class="ref">${R2.n}</sup></span>`;};
   const spTxt=s=>{const k=kindOf(s.id);if(k==='tree')return `${cm_(s.ep)} entre árvores na linha`+fnt(s);if(k==='med')return '1 m entre plantas na linha'+fnt(s);const d=1/(s.el*s.ep);return `${cm_(s.ep)} na fileira · ${cm_(s.el)} entre fileiras`+fnt(s)+` · ${d>=1?fmt(d,0):fmt(d,2)} por m²`;};
   const cmpTxt=()=>'';
   const strips=p.strips||[];const ruas=strips.filter(x=>x.t==='path'),cant=strips.filter(x=>x.t==='bed'),lin=strips.filter(x=>x.t==='line');
@@ -4556,7 +4556,7 @@ function spacing(sel){
   }).join('');
   const refs=Object.entries(REFS).filter(([k,v])=>v.n&&used.has(k)).sort((a,b)=>a[1].n-b[1].n)
     .map(([k,v])=>`<li value="${v.n}">${esc(v.t)} <a href="${v.u}" target="_blank" rel="noopener">Abrir</a></li>`).join('');
-  return `<p class="hint">Nos canteiros, as hortaliças seguem o espaçamento das publicações. Nas linhas de árvores, frutíferas e nativas ficam a 2 m uma da outra e as adubadeiras ocupam os espaços entre elas, como nos sistemas agroflorestais testados. Onde não encontrei estudo específico, o app usa a prática comum de horta, marcada como “prática”. Os números sobrescritos na lista de plantas indicam a fonte.</p>
+  return `<p class="hint">Nos canteiros, as hortaliças seguem o espaçamento das publicações. Nas linhas de árvores, frutíferas e nativas ficam a 2 m uma da outra e as adubadeiras ocupam os espaços entre elas, como nos sistemas agroflorestais testados. Onde não encontrei estudo específico, o app usa a prática comum de horta, que também tem seu número nas referências. Os números sobrescritos na lista de plantas indicam a fonte.</p>
   ${refs?`<details class="refs-d"><summary>Fontes dos espaçamentos (${(refs.match(/<li/g)||[]).length})</summary><ol class="refs">${refs}</ol></details>`:''}`;
 }
 
@@ -4915,7 +4915,20 @@ function fitLabels(){
     });
   });
 }
-{let pend=0;new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;dimBg();fitLabels();});}).observe(document.getElementById('out'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
+
+// ações do fim do desenho numa linha só e com o mesmo estilo: mudas, salvar/enviar e como ler o desenho
+function juntaAcoes(){document.querySelectorAll('#out .share:not([data-j])').forEach(sh=>{sh.dataset.j=1;const sec=sh.closest('section')||sh.parentNode;
+  const row=document.createElement('div');row.className='acts';sh.parentNode.insertBefore(row,sh);
+  const eb=sec.querySelector('.compra-box a.tn-eb');if(eb){const pp=eb.parentNode;row.appendChild(eb);if(pp.tagName==='P'&&!pp.children.length&&!pp.textContent.trim())pp.remove();}
+  [...sh.children].forEach(c=>row.appendChild(c));sh.remove();
+  const d=row.nextElementSibling;if(d&&d.matches('details.hint-d')&&!d.hidden){const msg=row.querySelector('.share-msg');row.insertBefore(d,msg||null);}
+  // no celular, rótulos curtos para caber numa linha (o nome completo fica no leitor de tela e na dica)
+  if(document.body.clientWidth<=640)row.querySelectorAll('a.tn-eb,button,summary').forEach(el=>{const full=el.textContent.replace(/[→i]/g,' ').replace(/\s+/g,' ').trim();
+    const curto=/mudas/i.test(full)?'Mudas':/WhatsApp/.test(full)?'WhatsApp':/Salvar/.test(full)?'Salvar':/Como ler/.test(full)?'Como ler':null;if(!curto)return;
+    el.setAttribute('aria-label',full);el.title=full;const tn=[...el.childNodes].reverse().find(n=>n.nodeType===3&&n.data.trim())||[...el.querySelectorAll('span')].find(x=>/[a-z]/i.test(x.textContent)&&!x.classList.contains('zinfo'));
+    if(tn){if(tn.nodeType===3)tn.data=curto;else tn.textContent=curto;}const ar=[...el.querySelectorAll('span[aria-hidden]')].find(x=>x.textContent==='→');if(ar)ar.remove();});
+  const cb=sec.querySelector('.compra-box');if(cb&&!cb.children.length&&!cb.textContent.trim())cb.remove();});}
+{let pend=0;new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;juntaAcoes();dimBg();fitLabels();});}).observe(document.getElementById('out'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
 // abas do plano: mostra uma seção de cada vez (a barra de cima troca a seção, não rola a página)
 function spy(){const nav=document.querySelector('#out .secnav');if(!nav)return;const ls=[...nav.querySelectorAll('a[data-go]')];if(!ls.length)return;
   const ids=ls.map(a=>a.dataset.go);if(!ids.includes(S.sec)&&!(S.sec==='t-av'&&ids.includes('t-coop')))S.sec=ids[0];
@@ -5033,6 +5046,16 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .calc-l{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}.calc-l li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .calc-l button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline dotted var(--leaf) 2px;text-underline-offset:3px;min-height:32px}
 .calc-c{margin:4px 0;padding-left:20px}.calc-c li{margin:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.acts>a.tn-eb,.acts>button,.acts>details>summary{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:13px;font-weight:700;line-height:1.2;color:var(--leaf)!important;border:1px solid var(--leaf)!important;border-radius:999px;padding:6px 12px;background:var(--surface);min-height:32px!important;text-decoration:none;cursor:pointer;position:relative;margin:0}
+.acts>a.tn-eb::after,.acts>button::after,.acts>details>summary::after{content:'';position:absolute;inset:-6px 0}
+.acts>a.tn-eb:hover,.acts>button:hover,.acts>details>summary:hover{background:var(--leaf-soft)}
+.acts svg{width:18px!important;height:18px!important;margin:0!important;flex:none}.acts>button svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts>details{margin:0}.acts>details[open]{flex:1 1 100%}.acts>details>.hint{margin-top:8px}
+.acts>details>summary .zinfo{width:16px;height:16px;font-size:11px;border-color:currentColor}
+.acts .share-msg{flex:1 1 100%}.acts .share-msg:empty{display:none}
+@media (max-width:640px){.acts{gap:6px;flex-wrap:nowrap}.acts>a.tn-eb,.acts>button,.acts>details>summary{padding:6px 10px;font-size:12.5px;gap:5px;white-space:nowrap}.acts svg{width:16px!important;height:16px!important}.acts>details[open]{flex:0 1 auto}.acts:has(details[open]){flex-wrap:wrap}.acts:has(details[open])>details{flex:1 1 100%}}
+
 .refs-all{margin:0;border-top:1px solid var(--line);padding-top:4px;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .refs-all .refs{padding-left:22px}.refs-all li{margin:3px 0}
 .refs-all>summary{cursor:pointer;font-family:var(--f-display,Georgia,serif);font-size:15px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
