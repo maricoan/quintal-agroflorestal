@@ -4071,11 +4071,11 @@ const footA=s=>{const d=Math.cbrt(s.v/.6)/10;return d*d*.785;};
 const SFG={alface:6,rucula:4,cenoura:16,beterraba:9,couve:1,tomate:1,berinjela:1,pimenta:1,quiabo:1,batatadoce:1,manjericao:4,cebolinha:16,salsinha:4,hortela:4,alecrim:1,lavanda:1,perpetua:4,salviavermelha:4,ruelia:4};
 // plantas por m² no plantio mais adensado documentado: amendoim-forrageiro, 8 por metro em sulcos a 50 cm (Perin et al., Embrapa Agrobiologia, Comunicado Técnico 38, 2000)
 const DENS_M2={amendoim:16};
-const prad=s=>{if(s.arv)return .07;if(FORM[s.id]&&FORM[s.id][0]==='groundvine')return .3;const r0=Math.min(.3,Math.max(.06,(s.ep||.3)*.4));
+const prad=s=>{if(s.arv)return .07;if(FORM[s.id]&&FORM[s.id][0]==='groundvine')return .3;const r0=Math.min(.3,Math.max(.06,(s.ep||.3)*.5));
   if(SFG[s.id]){const rs=.305/Math.sqrt(SFG[s.id])/2,rc=(s.ep||.3)/2;return Math.max(.03,Math.min(r0,rs,rc));}
   if(DENS_M2[s.id])return Math.min(r0,Math.sqrt(1/DENS_M2[s.id])/2);return r0;};
 function tryPlace(m,placed,s,tight){
-  const r=prad(s),e=Math.max(.04,r*(m.strict?.85:.5)),hx=m.Wd/200,hy=m.Dp/200;
+  const r=prad(s),e=Math.max(.04,r*.85),hx=m.Wd/200,hy=m.Dp/200;
   const inside=(x,y)=>m.round?Math.hypot(x,y)<=hx-e+1e-9:(Math.abs(x)<=hx-e+1e-9&&Math.abs(y)<=hy-e+1e-9);
   const ok=(x,y)=>placed.every(p=>Math.hypot(p.x-x,p.y-y)>=p.r+r-1e-9);
   if(!placed.length&&(s.arv||(isHost(s)&&m.round)))return (m.strict&&!s.arv&&!inside(0,0))?null:{s,x:0,y:0,r};
@@ -4112,7 +4112,7 @@ const nearT=(trees,x,y)=>trees.reduce((b,t)=>{const d=Math.hypot(t.x-x,t.y-y);re
 const treeZone=(m,host,r)=>host?Math.max(host.r+r,m.round?m.Wd/200*.5:Math.min(.3,Math.min(m.Wd,m.Dp)/200)):0;
 // encaixe em grade regular (anéis no vaso redondo, fileiras desencontradas na floreira): enche melhor o espaço
 function latticePlace(m,placed,s){
-  const r=prad(s),e=Math.max(.04,r*.5),hx=m.Wd/200,hy=m.Dp/200;
+  const r=prad(s),e=Math.max(.04,r*.85),hx=m.Wd/200,hy=m.Dp/200;
   const ok=(x,y)=>placed.every(p=>Math.hypot(p.x-x,p.y-y)>=p.r+r-1e-9);const pts=[];
   if(m.round){const Rin=hx-e;for(let rho=Rin,k=0;rho>=-1e-9;rho-=2*r,k++){const rr=Math.max(0,rho);if(rr<1e-6){pts.push([0,0]);break;}
       const n=Math.max(1,Math.floor(Math.PI/Math.asin(Math.min(1,r/rr))+1e-9));for(let i=0;i<n;i++){const a=(i+(k%2)*.5)/n*Math.PI*2;pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}}
@@ -4266,7 +4266,7 @@ function potCapacity(m){
   const T={id:'_t',arv:1,ep:2,sol:'P',v:50,e:'M'},HO={id:'_h',ep:.25,sol:'PM',v:5,e:'B'},AR={id:'_a',ep:.3,sol:'P',v:5,e:'B'},RA={id:'_r',ep:.15,sol:'PM',v:3,e:'R'};
   const hx=m.Wd/200,hy=m.Dp/200;
   // arranjo regular: anéis no vaso redondo, grade desencontrada na floreira
-  const layout=(kind,centerR)=>{const r=prad(kind),e=Math.max(.04,r*.5);const out=[];
+  const layout=(kind,centerR)=>{const r=prad(kind),e=Math.max(.04,r*.85);const out=[];
     if(m.round){const Rin=hx-e;if(Rin<0)return out;
       const ring=(rho)=>{if(rho<1e-6)return [[0,0]];const n=Math.floor(Math.PI/Math.asin(Math.min(1,r/rho))+1e-9);const o=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2;o.push([Math.cos(a)*rho,Math.sin(a)*rho]);}return o;};
       const tryRings=(rhos)=>{const o=[];rhos.forEach(rho=>{ring(rho).forEach(q=>o.push(q));});return o;};
