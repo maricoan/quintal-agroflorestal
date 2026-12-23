@@ -29,14 +29,28 @@ body:not([data-mexeu]) .mt-b.mt-bad{display:none}
 .tenho>summary{padding-top:10px;padding-bottom:10px}
 .chipinfo:has(.ci-d){background:none;border:0;box-shadow:none;padding:2px 2px 0;margin:4px 0 0;font-size:13px;color:var(--muted)}
 .mt-next{position:static!important;box-shadow:none;margin-top:14px}
+/* 5. botões do fim do Projeto mais juntos */
+#out section.panel.card:has(#vista) .share{margin-top:-6px;gap:6px}
+#out section.panel.card:has(#vista) .share+*{margin-top:-6px}
 }
+@media (max-width:640px){#out #vista{display:grid;grid-template-columns:repeat(3,1fr);gap:0;flex-wrap:nowrap;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);width:100%;box-sizing:border-box}#out #vista button{border:0;min-height:40px;padding:0 6px;font-size:14px;border-radius:999px;white-space:nowrap;justify-content:center}
+#out section.panel.card:has(#vista){flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:10px}
+#out section.panel.card:has(#vista)>*{flex:1 1 100%;min-width:0}
+#out section.panel.card:has(#vista)>.head{order:0}
+#out section.panel.card:has(#vista)>.stats{flex:1 1 0!important;order:1;flex-wrap:nowrap;gap:0 10px!important;margin:0!important;white-space:nowrap}
+#out section.panel.card:has(#vista) .stats .stat b{font-size:13px!important}#out section.panel.card:has(#vista) .stats .stat span{font-size:12px!important}
+#out section.panel.card:has(#vista)>.zoom{flex:0 0 auto!important;order:1!important;display:flex;align-items:center;gap:2px;margin:0}
+#out section.panel.card:has(#vista)>.zoom button{min-width:36px!important;width:36px;min-height:36px!important;height:36px;padding:0}
+#out section.panel.card:has(#vista)>.zoom span{font-size:12px;min-width:0}
+#out section.panel.card:has(#vista)>.ano-row{flex:1 1 100%!important;order:2!important}
+#out section.panel.card:has(#vista)>.drawing{order:4}#out section.panel.card:has(#vista)>.drawing~*{order:5}}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{
   const mark=e=>{if(e.target.closest&&e.target.closest('#mtabs'))return;document.body.dataset.mexeu='1';};
   document.addEventListener('click',mark,true);document.addEventListener('input',mark,true);
   const curto={'Vista de cima':'De cima','Espaço de cada planta':'Espaço','Vista 3D':'3D'};
-  const enc=()=>{if(innerWidth>640)return;document.querySelectorAll('#vista button').forEach(b=>{const t=b.textContent.trim();if(curto[t]){b.title=t;b.setAttribute('aria-label',t);b.textContent=curto[t];}});};
+  const enc=()=>{if(document.body.clientWidth>640)return;document.querySelectorAll('#vista button').forEach(b=>{const t=b.textContent.trim();if(curto[t]){b.title=t;b.setAttribute('aria-label',t);b.textContent=curto[t];}});};
   new MutationObserver(enc).observe(document.body,{childList:true,subtree:true});enc();
 });
 </script>
@@ -491,6 +505,7 @@ details.add summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--
 .stat{display:flex;flex-direction:column}
 .stat b{font-family:var(--f-body);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
+@media (max-width:640px){#out .stats{gap:4px 12px;margin:2px 0 0}#out .stats .stat{flex-direction:row;align-items:baseline;gap:4px}#out .stats .stat b{font-size:14px;font-weight:700}#out .stats .stat span{font-size:12.5px}}
 .drawing{background:var(--ground);border-radius:8px;overflow-x:auto;padding:8px}
 .drawing.plain{background:var(--bg)}
 .drawing svg{display:block;width:var(--zw,100%);max-width:none;height:auto;min-width:300px}
@@ -3047,7 +3062,7 @@ function mtabSync(){const t=S.mtab||'espaco';document.body.dataset.mtab=t;
   document.querySelectorAll('#mtabs [data-mt]').forEach(b=>{if(b.dataset.mt===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const np=$('mt-np');if(np)np.textContent=S.sel.length?S.sel.length:'';
   const nw=$('mt-nw');if(nw)mtAlert(nw);}
-function stripList(p){const nm={bed:'Canteiro',path:'Rua',line:'Linha de árvores',free:'Beira livre',borda:'Borda úmida'};const rot=planRot();
+function stripList(p){return '';const nm={bed:'Canteiro',path:'Rua',line:'Linha de árvores',free:'Beira livre',borda:'Borda úmida'};const rot=planRot();
   if(p.rings)return `<div class="strips"><span class="strips-t">Anéis, do lago para fora</span><ol>${p.rings.map(st=>`<li class="st-${st.t}"><span>${nm[st.t]}</span><b>${cm_(st.h)}</b></li>`).join('')}</ol></div>`;
   return `<div class="strips"><span class="strips-t">Faixas ${rot?'da esquerda para a direita':'de cima para baixo'}</span><ol>${p.strips.map(st=>`<li class="st-${st.t}"><span>${nm[st.t]}</span><b>${cm_(st.h)}</b></li>`).join('')}</ol>${rot?'<p class="hint">No celular, o desenho aparece deitado para caber melhor na tela. A rosa dos ventos continua indicando o norte.</p>':''}</div>`;}
 function ringsPlan(p,K,L,W){
@@ -4853,7 +4868,48 @@ function update(fromInput){
 function dimBg(){document.querySelectorAll('#out svg text.dimt:not([data-bg]),#out svg text.s-dim:not([data-bg])').forEach(t=>{let b;try{b=t.getBBox();}catch(e){return;}if(!b||!b.width)return;t.dataset.bg=1;
   const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','dimbg');r.setAttribute('x',(b.x-2).toFixed(1));r.setAttribute('y',(b.y-1).toFixed(1));r.setAttribute('width',(b.width+4).toFixed(1));r.setAttribute('height',(b.height+2).toFixed(1));r.setAttribute('rx','2');
   if(t.getAttribute('transform'))r.setAttribute('transform',t.getAttribute('transform'));t.parentNode.insertBefore(r,t);});}
-{let pend=0;new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;dimBg();});}).observe(document.getElementById('out'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
+// legendas do desenho: depois de desenhar, afasta as medidas que caem sobre as siglas das plantas ou umas sobre as outras, traz de volta as que saem da tela e afasta os ícones do Ano 1/3/10 das siglas
+function fitLabels(){
+  const inter=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+  const mv=(r,dx,dy)=>({left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy,width:r.width,height:r.height});
+  const loc=(el,sx,sy)=>{const m=el.getScreenCTM();if(!m)return [0,0];const d=m.a*m.d-m.b*m.c;if(!d)return [0,0];return [(m.d*sx-m.c*sy)/d,(-m.b*sx+m.a*sy)/d];};
+  document.querySelectorAll('#out svg').forEach(svg=>{
+    const sr=svg.getBoundingClientRect();if(!sr.width||!sr.height)return;
+    const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+    const labs=[...svg.querySelectorAll('text.lab')].filter(vis);
+    // ícones do Ano 1/3/10 que cobrem uma sigla: empurra para fora, na direção oposta à sigla
+    svg.querySelectorAll('g.ai-g:not([data-fit])').forEach(g=>{g.dataset.fit=1;const m=/translate\(([-\d.]+)[ ,]+([-\d.]+)\)(.*)/.exec(g.getAttribute('transform')||'');if(!m)return;
+      let x=+m[1],y=+m[2];for(let k=0;k<4;k++){const gr=g.getBoundingClientRect();const hit=labs.find(t=>inter(gr,t.getBoundingClientRect())>1);if(!hit)break;
+        const tr=hit.getBoundingClientRect();let vx=(gr.left+gr.right)/2-(tr.left+tr.right)/2,vy=(gr.top+gr.bottom)/2-(tr.top+tr.bottom)/2;const n=Math.hypot(vx,vy)||1;const st=Math.max(2,gr.width*.35);
+        const [dx,dy]=loc(g.parentNode,vx/n*st,vy/n*st);x+=dx;y+=dy;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})${m[3]}`);}});
+    const obs=labs.map(t=>t.getBoundingClientRect()).concat([...svg.querySelectorAll('g.ai-g')].map(g=>g.getBoundingClientRect()));
+    const M=2;
+    [...svg.querySelectorAll('text.dimt,text.s-dim')].filter(vis).forEach(t=>{
+      if(t.dataset.fit)return;t.dataset.fit=1;const bg=t.previousElementSibling&&t.previousElementSibling.matches('rect.dimbg')?t.previousElementSibling:null;
+      const box=()=>{const a=t.getBoundingClientRect();if(!bg)return a;const b=bg.getBoundingClientRect();return {left:Math.min(a.left,b.left),right:Math.max(a.right,b.right),top:Math.min(a.top,b.top),bottom:Math.max(a.bottom,b.bottom),width:Math.max(a.right,b.right)-Math.min(a.left,b.left),height:Math.max(a.bottom,b.bottom)-Math.min(a.top,b.top)};};
+      const shift=(sx,sy)=>{if(!sx&&!sy)return;const [dx,dy]=loc(t,sx,sy);t.setAttribute('x',(+t.getAttribute('x')||0)+dx);t.setAttribute('y',(+t.getAttribute('y')||0)+dy);
+        if(bg){bg.setAttribute('x',(+bg.getAttribute('x')+dx).toFixed(1));bg.setAttribute('y',(+bg.getAttribute('y')+dy).toFixed(1));}};
+      const fsz=()=>parseFloat(getComputedStyle(t).fontSize)||10;
+      const encolhe=f=>{const n=fsz()*f;t.style.fontSize=n+'px';if(bg){const b=t.getBBox();bg.setAttribute('x',(b.x-2).toFixed(1));bg.setAttribute('y',(b.y-1).toFixed(1));bg.setAttribute('width',(b.width+4).toFixed(1));bg.setAttribute('height',(b.height+2).toFixed(1));}};
+      // não cabe na largura do desenho: diminui a letra
+      for(let k=0;k<6&&box().width>sr.width-2*M;k++)encolhe(.85);
+      const dentro=r=>r.left>=sr.left+M&&r.right<=sr.right-M&&r.top>=sr.top+M&&r.bottom<=sr.bottom-M;
+      const pena=r=>obs.reduce((s,o)=>s+inter(r,o),0);
+      for(let tent=0;tent<4;tent++){
+        const r=box();if(dentro(r)&&pena(r)<1)break;
+        // nas primeiras tentativas só desloca um pouco (a medida fica junto da sua linha) e diminui a letra; na última, procura mais longe
+        const w=r.width,h=r.height,C0=[[0,0],[0,-h*.6],[0,h*.6],[w*.25,0],[-w*.25,0]],C=tent<3?C0:C0.concat([[0,-h],[0,h],[w*.6,0],[-w*.6,0],[w*.6,-h],[-w*.6,-h],[w*.6,h],[-w*.6,h],[0,-2*h],[0,2*h],[w,0],[-w,0]]);
+        // primeiro, puxa de volta para dentro do desenho
+        const cx=Math.max(0,sr.left+M-r.left)-Math.max(0,r.right-(sr.right-M)),cy=Math.max(0,sr.top+M-r.top)-Math.max(0,r.bottom-(sr.bottom-M));
+        let best=null,bp=1e9;
+        for(const [ox,oy] of C){const q=mv(r,cx+ox,cy+oy);if(!dentro(q))continue;const p=pena(q);if(p<bp){bp=p;best=[cx+ox,cy+oy];}if(p<1)break;}
+        if(best)shift(best[0],best[1]);else shift(cx,cy);
+        if(pena(box())<1)break;if(tent<3&&fsz()>7)encolhe(.86);}
+      obs.push(box());
+    });
+  });
+}
+{let pend=0;new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;dimBg();fitLabels();});}).observe(document.getElementById('out'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
 // abas do plano: mostra uma seção de cada vez (a barra de cima troca a seção, não rola a página)
 function spy(){const nav=document.querySelector('#out .secnav');if(!nav)return;const ls=[...nav.querySelectorAll('a[data-go]')];if(!ls.length)return;
   const ids=ls.map(a=>a.dataset.go);if(!ids.includes(S.sec)&&!(S.sec==='t-av'&&ids.includes('t-coop')))S.sec=ids[0];
