@@ -330,7 +330,7 @@ details.ficha>summary{grid-template-columns:64px minmax(0,1fr) auto}
 
 <footer>
   <p>Os tempos de germinação variam com a temperatura, a umidade e a idade da semente; use-os como ordem de grandeza. As fichas resumem a literatura técnica e a prática de viveiro e podem ser conferidas nas fontes abaixo. Confira a identificação da planta antes de colher. As plantas que a Prefeitura de São Paulo classifica como invasoras não estão aqui: veja a seção "Evite plantar" no <a href="https://quintal.marianacoan.com/">Quintal</a>.</p>
-  <details class="fontes"><summary>Fontes <span>(55)</span></summary>
+  <details class="fontes"><summary>Fontes <span>(56)</span></summary>
   <ol>
     <li id="fonte-1">Carvalho, P. E. R. <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139728/1/Especies-Arboreas-Brasileiras-vol-1-Carvalho-Brasileiro.pdf">Espécies arbóreas brasileiras</a>, vols. 1 a 5. Embrapa Florestas, 2003–2014.</li>
     <li id="fonte-2">Lorenzi, H. Árvores brasileiras, vols. 1 a 3. Instituto Plantarum.</li>
@@ -387,6 +387,7 @@ details.ficha>summary{grid-template-columns:64px minmax(0,1fr) auto}
     <li id="fonte-53"><a href="https://dialnet.unirioja.es/descarga/articulo/2900801.pdf">Produção de mudas de bromélias por rametes (brotos)</a>; e Correia, D. et al. <a href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/422626/1/Pa059.pdf">Micropropagação de bromélias</a>. Embrapa Agroindústria Tropical.</li>
     <li id="fonte-54">Puccio, P. <a href="https://www.monaconatureencyclopedia.com/neoregelia-cruenta/?lang=en">Neoregelia cruenta</a>. Monaco Nature Encyclopedia.</li>
     <li id="fonte-55"><a href="https://www.ipef.br/publicacoes/scientia/v53_2025/2318-1222-scifor-53-e4037.pdf">Facilitação por Aechmea blanchetiana em restinga</a>. Scientia Forestalis 53, 2025; e Scrok, G. J.; Varassin, I. G. <a href="https://doaj.org/article/ff8474d7c3224cd08ee5807f074581d1">Biologia reprodutiva de Aechmea distichantha</a>. Acta Botanica Brasilica 25(3), 2011.</li>
+    <li id="fonte-56">Coan, Mariana. Fotos e orientações de cultivo enviadas pela autora do site.</li>
   </ol>
   </details>
   <p class="assina">Criado por Mariana Coan em outubro de 2026 · <a href="https://www.marianacoan.com">www.marianacoan.com</a> · <a href="https://instagram.com/mariana_coan">@mariana_coan</a></p>
@@ -500,7 +501,7 @@ function falhou(id,r){const s=RUINS[id]||(RUINS[id]=new Set());if(r&&r.via)s.add
   document.querySelectorAll(`[data-k="${id}"]`).forEach(el=>{delete el.dataset.ok;pintar(el);});}
 function pintar(el){const id=el.dataset.k;if(el.dataset.ok)return;el.dataset.ok=1;pedir(id).then(r=>{if(r&&!r.none&&RUINS[id]&&RUINS[id].has(r.via))return;if(!r||r.none){if(el.tagName==='FIGURE')el.innerHTML='';else el.innerHTML=catIco(grDe(id));return;}
   const d=DATA.find(x=>x.id===id);
-  if(el.tagName==='FIGURE')el.innerHTML=`<img src="${esc(r.src)}" alt="${esc(KIND_TXT[r.k]+' de '+d.n)}" loading="lazy"><figcaption><b>${r.lab||KIND_TXT[r.k]}</b>${esc(r.cred||'')}${r.href?` · <a href="${esc(r.href)}" target="_blank" rel="noopener">${r.cred==='Wikipédia'?'ver na Wikipédia':'Wikimedia Commons'}</a>`:''}</figcaption>`;
+  if(el.tagName==='FIGURE')el.innerHTML=`<img src="${esc(r.src)}" alt="${esc(KIND_TXT[r.k]+' de '+d.n)}" loading="lazy"><figcaption><b>${r.lab||KIND_TXT[r.k]}</b>${/Mariana Coan/.test(r.cred||'')?`Foto${supF([56])}`:esc(r.cred||'')}${r.href?` · <a href="${esc(r.href)}" target="_blank" rel="noopener">${r.cred==='Wikipédia'?'ver na Wikipédia':'Wikimedia Commons'}</a>`:''}</figcaption>`;
   else el.innerHTML=`<img src="${esc(r.src)}" alt="" loading="lazy">`;
   const im=el.querySelector('img');if(im)im.addEventListener('error',()=>{if(el.tagName==='FIGURE')el.innerHTML='';else el.innerHTML=catIco(grDe(id));falhou(id,r);},{once:true});});}
 const OBS='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){OBS.unobserve(e.target);pintar(e.target);}}),{rootMargin:'300px'}):null;
@@ -527,10 +528,11 @@ function ok(d){
 const CITS=[
  ['(UF/IFAS; RHS)',[47,48],'p'],['(Cook et al., 2020)',[41],'p'],['(Plantarum, 2024)',[38],'p'],['(Acta Botanica Brasilica, 2015)',[21],'p'],['(Chaves Neto et al., 2022)',[40],'p'],['(Menegaes et al., 2017)',[18],'p'],['(Humberto et al., 2018)',[19],'p'],['(Alawaadh, HortScience 2020)',[44],'p'],['(Flovet, 2023)',[45],'p'],['(Tamaki e Carvalho, Rodriguésia 2020)',[52],'p'],['(Freitas e Moura, Vértices 2023)',[52],'p'],['(Scientia Forestalis, 2025)',[55],'p'],['(Scrok e Varassin, 2011)',[55],'p'],['(Garden.org)',[22],'p'],['(UF/IFAS)',[47],'p'],['(NC State)',[39],'p'],['(Iowa State Extension)',[46],'p'],['(Embrapa)',[53],'p'],
  ['UnB (2021)',[23],'a'],['Pinheiro (2017)',[42],'a'],['UC ANR',[24],'a'],['Fairfax Master Gardeners',[25],'a'],['Mother Earth News',[26],'a'],['Montana State University Extension',[27],'a'],['University of Missouri Extension',[28],'a'],['University of Maryland Extension',[29],'a'],['Iowa State University Extension',[30],'a'],['Old Farmer’s Almanac',[31],'a'],['Homes &amp; Gardens',[32],'a'],['UFPB (2019, L. camara)',[33],'a'],['Mississippi State Extension',[34],'a'],['University of Minnesota Extension',[35],'a'],['University of Florida',[36],'a'],['NC State Extension',[37],'a'],
- ['A NC State',[49],'a'],['Prefeitura de São Paulo lista',[43],'a','Prefeitura de São Paulo'],['Prefeitura de São Paulo multiplica',[51],'a','Prefeitura de São Paulo'],['A ESALQ/USP',[50],'a'],['estudo sobre produção de bromélias por brotos',[53],'a']];
+ ['A NC State',[49],'a'],['Prefeitura de São Paulo lista',[43],'a','Prefeitura de São Paulo'],['Prefeitura de São Paulo multiplica',[51],'a','Prefeitura de São Paulo'],['A ESALQ/USP',[50],'a'],['estudo sobre produção de bromélias por brotos',[53],'a'],['orientação enviada por Mariana Coan',[56],'o']];
 const supF=ns=>`<sup class="ref">${ns.map(n=>`<a href="#fonte-${n}" aria-label="Fonte ${n}">${n}</a>`).join(',')}</sup>`;
 const cit=t=>{let h=esc(t);for(const [p,ns,m,ate] of CITS){if(!h.includes(p))continue;
   if(m==='p')h=h.split(p).join(supF(ns)).replace(/ (<sup class="ref">)/g,'$1');
+  else if(m==='o')h=h.split(p).join('orientação prática'+supF(ns));
   else{const k=ate||p;h=h.split(p).join(k+supF(ns)+p.slice(k.length));}}
  return h;};
 function ficha(d,k){

@@ -1183,7 +1183,7 @@ function fotoMostra(btn){
   const x=INDIC.find(i=>i[0]===btn.dataset.ind);if(!x)return;
   const loc=FOTO_LOCAL[x[2]],st=FOTO_SITE['ind:'+x[2]];
   if(!loc&&st){fotoPronta(btn,x[1],x[2],st.f,st.c);return;}
-  if(loc){fotoCard(btn,x[1],x[2],new Promise(()=>{}));const box=fotoEl.querySelector('.if-img');box.innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}
+  if(loc){fotoCard(btn,x[1],x[2],new Promise(()=>{}));const box=fotoEl.querySelector('.if-img');box.innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',fotoCred(loc[1]));return;}
   fotoCard(btn,x[1],x[2],fotoBusca(x[2]),FOTO_ARQ[x[2]]);
 }
 function fotoMostraFruta(btn){
@@ -1192,9 +1192,11 @@ function fotoMostraFruta(btn){
   // planta apagada: o cartão da foto diz por que ela não é a mais indicada para o espaço
   const mot=btn.classList.contains('off')?luzMotivo(s):'';
   const st=FOTO_SITE['fruta:'+s.id];if(!loc&&st){fotoPronta(btn,s.n,s.sci||'',st.f,st.c,mot);return;}
-  if(loc){fotoCard(btn,s.n,s.sci||'',new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(s.n)}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}
+  if(loc){fotoCard(btn,s.n,s.sci||'',new Promise(()=>{}),null,mot);fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(s.n)}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',fotoCred(loc[1]));return;}
   fotoCard(btn,s.n,s.sci||'',FRUTA_FOTO[s.id]?fotoFruta(s):fotoInat('inat:'+s.id,s.sci||s.n),FRUTA_ARQ[s.id],mot);
 }
+// crédito da foto: as fotos enviadas pela autora apontam para a referência, só com o sobrescrito
+const fotoCred=c=>/Mariana Coan/.test(c||'')?`<span class="if-c">Foto<sup class="ref">${REFS.FOTOMC.n}</sup></span>`:`<span class="if-c">Foto: ${esc(c)}</span>`;
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
 // árvore na calçada: maior porte que cabe, canteiro, distâncias e árvores nativas do app (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: quadros 1, 9, 10, 11 e 12, seções 2.8, 2.9 e 4.5.3)
 const CA_MIN={G:2.80,M:2.10,P:1.50},CA_FX={G:1.20,M:1.20,P:0.90};
@@ -1298,6 +1300,7 @@ const REFS={
  E16:{n:3,t:'Armando, M. S. et al. Agrofloresta para agricultura familiar. Embrapa, Circular Técnica 16, 2002.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/184803/1/ct016.pdf'},
  E249:{n:4,t:'Bevilaqua, G. A. P. et al. Guandu e labe-labe em sistemas biodiversos e agroecológicos. Embrapa Clima Temperado, Circular Técnica 249, 2024.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1166199/1/CIRCULAR-249-1-Guandu-Cajanus-cajan-e-labe-labe.pdf'},
  IPE:{n:5,t:'IPÊ – Instituto de Pesquisas Ecológicas. Café com Floresta: implantação de sistemas agroflorestais.',u:'https://ipe.org.br/images/implantacao-pdf.pdf'},
+ FOTOMC:{n:48,t:'Coan, Mariana. Fotos enviadas pela autora do app.'},
  PR:{n:47,t:'Prática comum de horticultura (não encontrei estudo específico).'},
  C1:{n:6,t:'Salgado, A. S. et al. Consórcios alface-cenoura e alface-rabanete sob manejo orgânico. Pesquisa Agropecuária Brasileira 41(7), 2006.',u:'https://apct.sede.embrapa.br/pab/article/download/7257/4302/22735'},
  C2:{n:7,t:'Maia, J. T. L. S. et al. Viabilidade econômica do cultivo de alface e cenoura em sistemas consorciados. Revista Brasileira de Agroecologia 3(1), 2008.',u:'https://periodicos.unb.br/index.php/rbagroecologia/article/download/48910/37140/157843'},
@@ -1948,7 +1951,7 @@ $('tnPlanta').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('tnList').addEventListener('click',e=>{const b=e.target.closest('[data-tnrm]');if(!b)return;const id=b.dataset.tnrm;S.sel=S.sel.filter(i=>i!==id);delete S.tenho[id];update();});
 document.getElementById('invBox').addEventListener('click',e=>{const c=e.target.closest('[data-inv]');if(c){invSel=invSel===c.dataset.inv?null:c.dataset.inv;renderInv();return;}});
 {const IV=document.getElementById('invBox');
- const mostra=c=>{const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(!x)return;const loc=FOTO_LOCAL['inv:'+x[0]],st=FOTO_SITE['inv:'+x[0]];if(!loc&&st){fotoPronta(c,x[1],x[2],st.f,st.c);return;}if(loc){fotoCard(c,x[1],x[2],new Promise(()=>{}));fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',`<span class="if-c">Foto: ${esc(loc[1])}</span>`);return;}const sci=x[2].split(' ').slice(0,2).join(' ').replace(/[,(]/g,'');fotoCard(c,x[1],x[2],fotoWiki('inv:'+x[0],[['en',sci],['pt',sci]]));};
+ const mostra=c=>{const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(!x)return;const loc=FOTO_LOCAL['inv:'+x[0]],st=FOTO_SITE['inv:'+x[0]];if(!loc&&st){fotoPronta(c,x[1],x[2],st.f,st.c);return;}if(loc){fotoCard(c,x[1],x[2],new Promise(()=>{}));fotoEl.querySelector('.if-img').innerHTML=`<img alt="Foto de ${esc(x[1])}" src="${loc[0]}">`;fotoEl.insertAdjacentHTML('beforeend',fotoCred(loc[1]));return;}const sci=x[2].split(' ').slice(0,2).join(' ').replace(/[,(]/g,'');fotoCard(c,x[1],x[2],fotoWiki('inv:'+x[0],[['en',sci],['pt',sci]]));};
  IV.addEventListener('pointerover',e=>{const c=e.target.closest('[data-inv]');if(!c)return;const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(x)invInfo(x);if(c!==fotoAt)mostra(c);});
  IV.addEventListener('focusin',e=>{const c=e.target.closest('[data-inv]');if(!c)return;const x=INV_ALL.find(i=>i[0]===c.dataset.inv);if(x)invInfo(x);});
  IV.addEventListener('pointerout',e=>{const c=e.target.closest('[data-inv]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});}
@@ -5053,6 +5056,7 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .acts svg{width:18px!important;height:18px!important;margin:0!important;flex:none}.acts>button svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .acts>details{margin:0}.acts>details[open]{flex:1 1 100%}.acts>details>.hint{margin-top:8px}
 .acts>details>summary .zinfo{width:16px;height:16px;font-size:11px;border-color:currentColor}
+.ifoto sup.ref a{pointer-events:auto}
 .acts .share-msg{flex:1 1 100%}.acts .share-msg:empty{display:none}
 @media (max-width:640px){.acts{gap:6px;flex-wrap:nowrap}.acts>a.tn-eb,.acts>button,.acts>details>summary{padding:6px 10px;font-size:12.5px;gap:5px;white-space:nowrap}.acts svg{width:16px!important;height:16px!important}.acts>details[open]{flex:0 1 auto}.acts:has(details[open]){flex-wrap:wrap}.acts:has(details[open])>details{flex:1 1 100%}}
 
