@@ -1952,8 +1952,15 @@ $('busca').addEventListener('input',()=>{renderCats();invBusca();});
 // ---- O que você já tem ----
 const TIPO_TXT={muda:['muda','mudas'],estaca:['estaca','estacas'],semente:['semente','sementes']};
 const normN=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
-function renderTenho(){
+// no modo Calçada ou Jardim de chuva, só as plantas que já aparecem na lista desse modo
+function plantasDoModo(){
   const all=DATA.concat(S.custom);
+  if(S.modo==='calcada'){const ids=new Set(calcLista().lst.map(s=>s.id));return all.filter(s=>ids.has(s.id));}
+  if(S.modo==='chuva')return all.filter(s=>s.c==='j'||(GRUPO_EXTRA.j||[]).includes(s.id));
+  return all;
+}
+function renderTenho(){
+  const all=plantasDoModo();
   $('tnLista').innerHTML=all.map(s=>`<option value="${esc(s.n)}">`).join('');
   $('tnList').innerHTML=Object.entries(S.tenho).filter(([id])=>BYID[id]).map(([id,t])=>`<li>${t.n!=null?`<b>${t.n}</b> ${TIPO_TXT[t.tipo][t.n===1?0:1]} de`:'Sementes abundantes de'} ${esc(BYID[id].n)}<button type="button" data-tnrm="${id}" aria-label="Tirar ${esc(BYID[id].n)}">×</button></li>`).join('');
 }
@@ -1961,9 +1968,9 @@ document.querySelectorAll('input[name=tnTipoR]').forEach(r=>r.addEventListener('
 $('tnTipo').addEventListener('change',()=>{const q=$('tnQtd'),sem=$('tnTipo').value==='semente';q.disabled=false;q.placeholder=sem?'qtd.':'';if(sem&&q.value==='1')q.value='';if(!sem&&!q.value)q.value=1;});
 function tnAdd(){
   const q=normN($('tnPlanta').value);if(!q){$('tnMsg').textContent='Escreva o nome da planta.';return;}
-  const all=DATA.concat(S.custom);
+  const all=plantasDoModo();
   const s=all.find(x=>normN(x.n)===q)||all.find(x=>normN(x.n).startsWith(q))||all.find(x=>normN(x.n).includes(q));
-  if(!s){$('tnMsg').textContent='Não encontrei essa planta na lista do app. Escolha uma das sugestões.';return;}
+  if(!s){$('tnMsg').textContent=S.modo==='calcada'?'Essa planta não está entre as árvores indicadas para esta calçada. Escolha uma das sugestões.':S.modo==='chuva'?'Essa planta não está entre as indicadas para jardim de chuva. Escolha uma das sugestões.':'Não encontrei essa planta na lista do app. Escolha uma das sugestões.';return;}
   const tipo=$('tnTipo').value,qv=$('tnQtd').value.trim(),n=tipo==='semente'&&!(+qv>0)?null:Math.max(1,Math.round(+qv||1));
   const auto=S.tenho[s.id]?S.tenho[s.id].auto:!S.sel.includes(s.id);
   S.tenho[s.id]={tipo,n,auto};
