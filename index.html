@@ -2207,7 +2207,7 @@ function renderCats(){
   // Beira d'água vem logo depois de Grandes árvores
   if(wHtml){const i=h.indexOf('<details class="cat" data-k="x"');h=i>=0?h.slice(0,i)+wHtml+h.slice(i):h+wHtml;}
   // no modo Vasos, explica as marcas de vaso antes dos grupos
-  const vtLeg=S.modo==='vaso'&&h?`<p class="hint vt-leg"><span class="vt-tag">começa no vaso</span> árvore de chão que pode passar a fase de muda no vaso, como num viveiro em casa, e ir para o solo quando a muda estiver pronta: ${MUDA_GER}${mudaRef()}, ou o tempo da ficha da espécie.</p>`:'';
+  const vtLeg=S.modo==='vaso'&&h&&S.sel.some(i=>BYID[i]&&mudaVaso(BYID[i]))?`<p class="hint vt-leg"><span class="vt-tag">começa no vaso</span> árvore de chão que pode passar a fase de muda no vaso, como num viveiro em casa, e ir para o solo quando a muda estiver pronta: ${MUDA_GER}${mudaRef()}, ou o tempo da ficha da espécie.</p>`:'';
   // Parceiras fica no topo da lista
   const hCats=h;h='';
   {const cons=consorcios().filter(c=>!q||c.sp.some(i=>BYID[i]&&qn(BYID[i].n).includes(q)));
@@ -5178,6 +5178,13 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .sm-nat.low{border-color:var(--warn);background:var(--warn-soft)}.sm-nat.low b,.sm-nat.low span{color:var(--warn)}
 .lg .nm .o-bd{display:inline-flex;align-items:center;gap:3px;flex:none}.lg .nm-r{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lg .nm .o-bd .ico{width:18px;height:13px}
 .lg .nm .o-bd .obd{font-size:11px}
+/* legenda das plantas: sigla, ícone de origem, nome e quantidade alinhados pela 1ª linha */
+.legend .lg{align-items:flex-start;padding:3px 0}
+.legend .lg .ab{margin-top:0}
+.legend .lg .nm{gap:1px}
+.legend .lg .nm-r{min-height:22px;line-height:1.3;row-gap:2px}
+.legend .lg .nm .o-bd{min-width:18px}
+.legend .lg .q{flex:none;line-height:22px;white-space:nowrap}
 .nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid #2F8A3B;vertical-align:-2px;margin-right:4px}
 svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .cat .cat-n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.cat .cat-n .cat-nat{font-size:11.5px;font-weight:600;color:#2F7A38}
