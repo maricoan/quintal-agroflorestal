@@ -2691,9 +2691,10 @@ const potAno=()=>S.modo==='vaso'?(S.potAno||1):1;
 function mudaBloco(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';const a=potAno();
   const seg=`<div class="seg mv-ano" role="group" aria-label="Ano no vaso">${[1,3,10].map(n=>`<button type="button" data-pano="${n}" aria-pressed="${a===n}">Ano ${n}</button>`).join('')}</div>`;
   const nm=tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ');
-  const txt=a===1?`<svg class="mv-leg" viewBox="-12 -12 24 24" aria-hidden="true">${mudaIco(0,0,11)}</svg> ${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Cabe num saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou num vaso maior. Depois disso, leve para o chão no começo das chuvas.`
+  const key=`<p class="hint mv-key"><svg class="mv-leg" viewBox="-12 -12 24 24" aria-hidden="true">${mudaIco(0,0,11)}</svg> <b>Muda de árvore:</b> fica no vaso só por um tempo e depois vai para o chão.</p>`;
+  const txt=a===1?`${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Cabe num saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou num vaso maior. Depois disso, leve para o chão no começo das chuvas.`
     :`<b>Ano ${a}:</b> ${nm} já ${tp.length>1?'foram':'foi'} para o chão. O espaço no vaso fica livre para outras plantas. <button type="button" class="mv-chao" data-gochao>Planejar no chão →</button>`;
-  return `<div class="mv-box">${seg}<p class="hint">${txt}</p></div>`;}
+  return `<div class="mv-box">${seg}${key}<p class="hint">${txt}</p></div>`;}
 // Cuidados: quando levar a muda do vaso para o chão
 function mudaCuidados(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';
   return `<div class="mv-cuid"><h3 class="man-h">Quando levar para o chão</h3><p class="hint">${tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ')} ${tp.length>1?'começam':'começa'} no vaso, como num viveiro em casa: basta um saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou um vaso maior. Leve para o chão quando aparecer um destes sinais:</p><ol class="mv-sin"><li><b>Tempo e tamanho:</b> ${tp.map(s=>`${esc(s.n)}, ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}.</li><li><b>Raízes:</b> raízes saindo pelo fundo ou enroladas no vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior.</li><li><b>Estação:</b> o melhor momento é o começo das chuvas, porque assim não é preciso regar tanto. Antes, faça 30 dias de rustificação: menos rega e sol pleno.</li></ol><p class="gm-fonte">Fontes: Embrapa Cerrados (Oliveira, 2005)${mudaRef()} e Abreu et al. (2015)${mudaRefR()}${tp.some(s=>VASO_TEMP[s.id])?' e as fichas do Sementes do Quintal':''}.</p><button type="button" class="mv-chao" data-gochao>Planejar onde plantar no chão →</button></div>`;}
@@ -3964,7 +3965,7 @@ function legend(p,extra){
   const ic=(p.interc||[]).map(x=>`${x.steps.slice(0,x.g.length===2?1:x.g.length).map(([a,b,d])=>`${esc(a.n)} ↔ ${esc(b.n)} ${cm_(d)}`).join(', ')} (fileiras a ${cm_(x.rowGap)})`);
   const natK=ids.some(i=>BYID[i]&&(BYID[i].o==='N'||BYID[i].o==='E'))?`<p class="hint"><span class="nat-k" aria-hidden="true"></span>Contorno verde no desenho: espécie nativa ou endêmica do Brasil.</p>`:'';
   return natK+`<div class="sp-sum">${ruaTxt?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
-   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
+   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm"><span class="nm-r">${oBd(s)}${nmL(s)}</span><small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
 }
 
 // ---------- vasos e floreiras em vista isométrica ----------
@@ -4529,7 +4530,7 @@ const potSun=it=>{const s=it.sp[0];return (s.sol||'P')==='P'?1:(s.sol||'').inclu
 // legenda dos vasos no mesmo formato da legenda do chão, com o link para as mudas
 function potLegend(list,cnt){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   const order='EAMBR';u.sort((x,y)=>order.indexOf(x.e)-order.indexOf(y.e)||x.n.localeCompare(y.n));
-  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${fmt(s.v,2)} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
+  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm"><span class="nm-r">${oBd(s)}${nmL(s)}</span><small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${fmt(s.v,2)} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
 function potExtras(list,cnt){const info={};list.forEach(s=>{info[s.id]=s;});ultimoPlano={count:cnt,vaso:true,info};return potLegend(list,cnt)+comprasPanel({count:cnt,tenho:[]})+shareBar();}
 function abLegend(list){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   return `<div class="ab-leg" aria-label="Legenda das siglas">${u.map(s=>`<span class="ab-i" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span>${esc(s.n)}</span>`).join('')}</div>`;}
@@ -5175,7 +5176,7 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .summary.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sm-nat{border:2px solid #2F8A3B;background:rgba(47,138,59,.08)}.sm-nat b,.sm-nat span{color:#2F7A38}
 .sm-nat.low{border-color:var(--warn);background:var(--warn-soft)}.sm-nat.low b,.sm-nat.low span{color:var(--warn)}
-.lg .nm .o-bd{display:inline-flex;vertical-align:middle;margin-left:5px}.lg .nm .o-bd .ico{width:18px;height:13px}
+.lg .nm .o-bd{display:inline-flex;align-items:center;gap:3px;flex:none}.lg .nm-r{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lg .nm .o-bd .ico{width:18px;height:13px}
 .lg .nm .o-bd .obd{font-size:11px}
 .nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid #2F8A3B;vertical-align:-2px;margin-right:4px}
 svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
@@ -5184,7 +5185,7 @@ svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .mv-bg{fill:var(--surface);stroke:#2F8A3B;stroke-width:1.6}.mv-ar{fill:none;stroke:#2F8A3B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mv-gr{fill:none;stroke:var(--trunk,#8a5a2b);stroke-width:2.2;stroke-linecap:round}
 .mv-vazio{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
 .mv-box{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}.mv-box .hint{margin:0}.mv-ano{align-self:flex-start}
-.mv-leg{width:18px;height:18px;vertical-align:-4px}
+.mv-leg{width:18px;height:18px;vertical-align:-4px}.mv-key{display:flex;align-items:center;gap:6px}
 .mv-chao{font:inherit;font-weight:700;font-size:13px;color:var(--leaf);background:transparent;border:1px solid var(--leaf);border-radius:999px;padding:4px 12px;cursor:pointer;margin-top:4px}
 .mv-cuid{margin:4px 0 14px}.mv-sin{margin:6px 0;padding-left:20px}.mv-sin li{margin:3px 0}
 .cal .vt-tag{font-size:10.5px}
