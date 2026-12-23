@@ -1324,7 +1324,7 @@ const REFS={
  IPE:{n:5,t:'IPÊ – Instituto de Pesquisas Ecológicas. Café com Floresta: implantação de sistemas agroflorestais.',u:'https://ipe.org.br/images/implantacao-pdf.pdf'},
  WIKI:{n:49,t:'Wikipédia, a enciclopédia livre. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://pt.wikipedia.org'},
  COMMONS:{n:50,t:'Wikimedia Commons. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://commons.wikimedia.org'},
- INAT:{n:51,t:'iNaturalist. Fotos de observações das espécies; o autor e a licença estão em cada foto.',u:'https://www.inaturalist.org'},ECV:{n:52,t:'Oliveira, M. C. de. Viveiro e produção de mudas de algumas espécies arbóreas nativas do Cerrado. Embrapa Cerrados, Documentos 147, 2005. Muda pronta para o campo com 30 a 40 cm; em geral cerca de 6 meses no viveiro, até 12; 30 dias de rustificação; mudas velhas ficam com raízes enoveladas; plantio no início das chuvas.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/859972/1/doc147.pdf'},
+ INAT:{n:51,t:'iNaturalist. Fotos de observações das espécies; o autor e a licença estão em cada foto.',u:'https://www.inaturalist.org'},ABR:{n:53,t:'Abreu, A. H. M. de et al. Produção de mudas e crescimento inicial em campo de Enterolobium contortisiliquum produzidas em diferentes recipientes. Floresta, v. 45, n. 1, p. 141-150, 2015. Mudas de árvore nativa em sacos plásticos de 14 × 20 cm (1.248 cm³) ou tubetes de 280 cm³.',u:'https://core.ac.uk/download/328062691.pdf'},ECV:{n:52,t:'Oliveira, M. C. de. Viveiro e produção de mudas de algumas espécies arbóreas nativas do Cerrado. Embrapa Cerrados, Documentos 147, 2005. Muda pronta para o campo com 30 a 40 cm; em geral cerca de 6 meses no viveiro, até 12; 30 dias de rustificação; mudas velhas ficam com raízes enoveladas; plantio no início das chuvas.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/859972/1/doc147.pdf'},
  FOTOMC:{n:48,t:'Coan, Mariana. Fotos enviadas pela autora do app.'},
  PR:{n:47,t:'Prática comum de horticultura (não encontrei estudo específico).'},
  C1:{n:6,t:'Salgado, A. S. et al. Consórcios alface-cenoura e alface-rabanete sob manejo orgânico. Pesquisa Agropecuária Brasileira 41(7), 2006.',u:'https://apct.sede.embrapa.br/pab/article/download/7257/4302/22735'},
@@ -2682,19 +2682,22 @@ const MUDA_GER='30 a 40 cm de altura, em geral cerca de 6 meses no vaso (até 12
 const mudaVaso=s=>!!s&&!s.v&&!s.custom&&(!!VASO_TEMP[s.id]||(MUDA_SEM.has(s.id)&&(s.o==='N'||s.o==='E')));
 const mudaTempo=s=>VASO_TEMP[s.id]?`muda pronta para o chão em ${VASO_TEMP[s.id]}`:`muda pronta com ${MUDA_GER}`;
 const mudaRef=()=>REFS.ECV?`<sup class="ref">${REFS.ECV.n}</sup>`:'';
+const mudaRefR=()=>REFS.ABR?`<sup class="ref">${REFS.ABR.n}</sup>`:'';
 const mudaIco=(x,y,r)=>`<g class="mv-ic" transform="translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) scale(${(r/11).toFixed(3)})"><circle r="11" class="mv-bg"/><path d="M0 -6.5v8.5M-4 -2l4 4 4-4" class="mv-ar"/><path d="M-6.5 6.5h13" class="mv-gr"/><title>Muda: depois vai para o chão</title></g>`;
 const potAno=()=>S.modo==='vaso'?(S.potAno||1):1;
 // ano no vaso: no 1º ano a muda aparece com a seta; no ano 3 e no 10 ela já foi para o chão
 function mudaBloco(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';const a=potAno();
   const seg=`<div class="seg mv-ano" role="group" aria-label="Ano no vaso">${[1,3,10].map(n=>`<button type="button" data-pano="${n}" aria-pressed="${a===n}">Ano ${n}</button>`).join('')}</div>`;
   const nm=tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ');
-  const txt=a===1?`<svg class="mv-leg" viewBox="-12 -12 24 24" aria-hidden="true">${mudaIco(0,0,11)}</svg> ${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Depois disso, leve para o chão no começo das chuvas.`
+  const txt=a===1?`<svg class="mv-leg" viewBox="-12 -12 24 24" aria-hidden="true">${mudaIco(0,0,11)}</svg> ${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Cabe num saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou num vaso maior. Depois disso, leve para o chão no começo das chuvas.`
     :`<b>Ano ${a}:</b> ${nm} já ${tp.length>1?'foram':'foi'} para o chão. O espaço no vaso fica livre para outras plantas. <button type="button" class="mv-chao" data-gochao>Planejar no chão →</button>`;
   return `<div class="mv-box">${seg}<p class="hint">${txt}</p></div>`;}
 // Cuidados: quando levar a muda do vaso para o chão
 function mudaCuidados(sel){const tp=(sel||[]).filter(mudaVaso);if(!tp.length)return '';
-  return `<div class="mv-cuid"><h3 class="man-h">Quando levar para o chão</h3><p class="hint">${tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ')} ${tp.length>1?'começam':'começa'} no vaso, como num viveiro em casa. Leve para o chão quando aparecer um destes sinais:</p><ol class="mv-sin"><li><b>Tempo e tamanho:</b> ${tp.map(s=>`${esc(s.n)}, ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}.</li><li><b>Raízes:</b> raízes saindo pelo fundo ou enroladas no vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior.</li><li><b>Estação:</b> o melhor momento é o começo das chuvas, porque assim não é preciso regar tanto. Antes, faça 30 dias de rustificação: menos rega e sol pleno.</li></ol><p class="gm-fonte">Fonte: Embrapa Cerrados (Oliveira, 2005)${mudaRef()}${tp.some(s=>VASO_TEMP[s.id])?' e as fichas do Sementes do Quintal':''}.</p><button type="button" class="mv-chao" data-gochao>Planejar onde plantar no chão →</button></div>`;}
-const potSel=sel=>sel.map(s=>mudaVaso(s)?Object.assign({},s,{v:VT_L,arv:0,e:'M',h:1,_temp:1}):s);
+  return `<div class="mv-cuid"><h3 class="man-h">Quando levar para o chão</h3><p class="hint">${tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ')} ${tp.length>1?'começam':'começa'} no vaso, como num viveiro em casa: basta um saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou um vaso maior. Leve para o chão quando aparecer um destes sinais:</p><ol class="mv-sin"><li><b>Tempo e tamanho:</b> ${tp.map(s=>`${esc(s.n)}, ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}.</li><li><b>Raízes:</b> raízes saindo pelo fundo ou enroladas no vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior.</li><li><b>Estação:</b> o melhor momento é o começo das chuvas, porque assim não é preciso regar tanto. Antes, faça 30 dias de rustificação: menos rega e sol pleno.</li></ol><p class="gm-fonte">Fontes: Embrapa Cerrados (Oliveira, 2005)${mudaRef()} e Abreu et al. (2015)${mudaRefR()}${tp.some(s=>VASO_TEMP[s.id])?' e as fichas do Sementes do Quintal':''}.</p><button type="button" class="mv-chao" data-gochao>Planejar onde plantar no chão →</button></div>`;}
+// muda de árvore: recipiente a partir de um saco de 14 × 20 cm, cerca de 1,25 L (Abreu et al., 2015); a muda fica com 30 a 40 cm
+const MUDA_L=1.25;
+const potSel=sel=>sel.map(s=>mudaVaso(s)?Object.assign({},s,{v:MUDA_L,arv:0,e:'M',h:.4,ep:.175,el:.175,_temp:1}):s);
 // ===== Jardim de chuva =====
 // Zonas: fundo (encharca com frequência), talude (umidade moderada) e borda (seca) — Okimoto e Santos (2023), a partir de Yuan e Dunnett (2018).
 // Espécies: nativas indicadas para jardins de chuva por Pinheiro (2017) e, para fundo encharcado, elegante e begônia-do-brejo (Cerrado Infinito).
@@ -2976,7 +2979,7 @@ function jcCuidados(){
 function advice(p){
   if(S.modo==='chuva')return jcAdvice(p);
   const out=[];const sel=p.sel;const area=areaM2();
-  if(S.modo==='vaso'){const tp=sel.filter(mudaVaso);if(tp.length)out.push({k:'tip',t:`${tp.map(s=>`${s.n} (${mudaTempo(s)})`).join('; ')}: ${tp.length>1?'são árvores':'é árvore'} de chão. Dá para começar num vaso de pelo menos ${VT_L} L, como um viveiro em casa, e replantar no solo, de preferência no começo das chuvas, assim que a muda passar desse tempo ou as raízes começarem a sair pelo fundo do vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior (Embrapa Cerrados).`});}
+  if(S.modo==='vaso'){const tp=sel.filter(mudaVaso);if(tp.length)out.push({k:'tip',t:`${tp.map(s=>`${s.n} (${mudaTempo(s)})`).join('; ')}: ${tp.length>1?'são árvores':'é árvore'} de chão. Dá para começar num saco de muda de 14 × 20 cm (cerca de 1,25 L) ou num vaso maior, como um viveiro em casa, e replantar no solo, de preferência no começo das chuvas, assim que a muda passar desse tempo ou as raízes começarem a sair pelo fundo do vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior (Embrapa Cerrados).`});}
   const has=f=>sel.some(f);
   const names=a=>a.map(s=>s.n).join(', ');
   // plantas de sombra num espaço de sol pleno: pedem proteção, não mais luz
@@ -4014,7 +4017,7 @@ function drawPotsIso(items){
       const mm={round:m.round,Wd:m.Wd*100,Dp:m.Dp*100};const placed=it.kind==='cons'?it.placed.slice():[];
       if(it.kind!=='cons')it.sp.concat((it.under||[]).slice().sort((a,b)=>sN(b)-sN(a))).forEach(s=>{const q=tryPlace(mm,placed,s);if(q)placed.push(q);});
       const lab=it.sp.concat(it.under||[]).map(s=>s.n.replace(/ \(.*\)$/,'')).join(' + ');
-      pots.push({round:m.round,Wd:m.Wd,Dp:m.Dp,H,X0:X+m.Wd/2,Y0:Y+m.Dp/2,placed,label:lab,sep:' + ',wrap:24,sub:`${it.v} L`});
+      pots.push({round:m.round,Wd:m.Wd,Dp:m.Dp,H,X0:X+m.Wd/2,Y0:Y+m.Dp/2,placed,label:lab,sep:' + ',wrap:24,sub:`${fmt(it.v,2)} L`});
       X+=m.Wd+.35;rowD=Math.max(rowD,m.Dp);});
     Y+=rowD+.55;});
   return isoPots(pots,'Vasos sugeridos em 3D');
@@ -4127,7 +4130,7 @@ function myPot(sel){
   const volOf=s=>{const h=!isHost(s)&&placed.find(p=>isHost(p.s)&&underOk(p.s,s));return [h?s.v*.5:s.v,h];};
   order.forEach(s=>{
     const [vv,h]=volOf(s);
-    if(uV+vv>V+.01){out.push([s,s.v>V?`precisa de pelo menos ${s.v} L`:`falta terra (precisa de ${fmt(vv,0)} L; sobram ${fmt(Math.max(0,V-uV),0)} L)`]);return;}
+    if(uV+vv>V+.01){out.push([s,s.v>V?`precisa de pelo menos ${fmt(s.v,2)} L`:`falta terra (precisa de ${fmt(vv,0)} L; sobram ${fmt(Math.max(0,V-uV),0)} L)`]);return;}
     const nTsel=order.filter(o=>o.arv).length;
     const p=s.arv&&!m.round&&nTsel>1?(()=>{const k=placed.filter(q=>q.s.arv).length;return {s,x:(k?1:-1)*(m.Wd/200-TEND),y:0,r:prad(s)};})():tryPlace(m,placed,s,tight&&!isHost(s));
     if(!p){out.push([s,`falta espaço na superfície: precisa de um círculo de ${Math.round(prad(s)*200)} cm só para ela`]);return;}
@@ -4522,7 +4525,7 @@ const potSun=it=>{const s=it.sp[0];return (s.sol||'P')==='P'?1:(s.sol||'').inclu
 // legenda dos vasos no mesmo formato da legenda do chão, com o link para as mudas
 function potLegend(list,cnt){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   const order='EAMBR';u.sort((x,y)=>order.indexOf(x.e)-order.indexOf(y.e)||x.n.localeCompare(y.n));
-  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${s.v} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
+  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${fmt(s.v,2)} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
 function potExtras(list,cnt){const info={};list.forEach(s=>{info[s.id]=s;});ultimoPlano={count:cnt,vaso:true,info};return potLegend(list,cnt)+comprasPanel({count:cnt,tenho:[]})+shareBar();}
 function abLegend(list){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   return `<div class="ab-leg" aria-label="Legenda das siglas">${u.map(s=>`<span class="ab-i" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span>${esc(s.n)}</span>`).join('')}</div>`;}
@@ -4547,7 +4550,7 @@ function drawPotsTop(items){
       const nms=it.sp.concat(it.under||[]).map(s=>s.n.replace(/ \(.*\)$/,''));const mx=Math.max(10,Math.floor((w+gap*K)/6.2));const ls=[];let cur='';
       nms.forEach(t=>{const nx=cur?cur+' + '+t:t;if(nx.length>mx&&cur){ls.push(cur);cur=t;}else cur=nx;});if(cur)ls.push(cur);
       ls.forEach((t,k)=>{b+=`<text class="nm-lab" x="${X(cx)}" y="${X(cy+hMax/2+16+k*13)}">${esc(t)}</text>`;});
-      b+=`<text class="s-dim" x="${X(cx)}" y="${X(cy+hMax/2+16+ls.length*13+2)}" text-anchor="middle">${it.kind==='jard'?'60 × 20 cm':m.round?'Ø '+m.Wd+' cm':m.Wd+' × '+m.Dp+' cm'} · ${it.v} L</text>`;
+      b+=`<text class="s-dim" x="${X(cx)}" y="${X(cy+hMax/2+16+ls.length*13+2)}" text-anchor="middle">${it.kind==='jard'?'60 × 20 cm':m.round?'Ø '+m.Wd+' cm':m.Wd+' × '+m.Dp+' cm'} · ${fmt(it.v,2)} L</text>`;
       x+=w+gap*K;});
     y+=hMax+30+58+Math.max(0,...r.it.map(it=>Math.ceil(it.sp.concat(it.under||[]).map(s=>s.n).join(' + ').length/Math.max(10,(dim(it).Wd/100*K+gap*K)/6.2))-1))*13;});
   const sb=.5*K;b+=`<line class="s-sunline" x1="10" y1="${y+8}" x2="${10+sb}" y2="${y+8}"/><line class="s-sunline" x1="10" y1="${y+3}" x2="10" y2="${y+13}"/><line class="s-sunline" x1="${10+sb}" y1="${y+3}" x2="${10+sb}" y2="${y+13}"/><text class="s-dim" x="${16+sb}" y="${y+12}">50 cm</text>`;
@@ -4581,7 +4584,7 @@ function drawPots(items){
           body+=potPlantSVG(s,cx,top-3,w/it.sp.length*.95,ph,w/it.sp.length);
           const jm=Math.max(...it.sp.map(potPlantH))*K;
           body+=`<text class="hlab" x="${cx.toFixed(1)}" y="${(top-3-jm-5-(it.sp.length-1-i)*11).toFixed(1)}">${cmTxt(potRange(s))}</text>`;});
-        if(h>=13&&w>=34)body+=`<text class="potlab" x="${(x+w/2).toFixed(1)}" y="${(top+h/2+3).toFixed(1)}">${w>=60?'mín. ':''}${it.v} L</text>`;
+        if(h>=13&&w>=34)body+=`<text class="potlab" x="${(x+w/2).toFixed(1)}" y="${(top+h/2+3).toFixed(1)}">${w>=60?'mín. ':''}${fmt(it.v,2)} L</text>`;
       }else{
         const s=it.sp[0];const inset=w*.13;
         body+=`<polygon class="pot" points="${x.toFixed(1)},${top.toFixed(1)} ${(x+w).toFixed(1)},${top.toFixed(1)} ${(x+w-inset).toFixed(1)},${floorY.toFixed(1)} ${(x+inset).toFixed(1)},${floorY.toFixed(1)}"/><rect class="pot-rim" x="${(x-2).toFixed(1)}" y="${(top-4).toFixed(1)}" width="${(w+4).toFixed(1)}" height="7" rx="2"/>`;
@@ -4602,7 +4605,7 @@ function drawPots(items){
         {const rg=potRange(s),y0=top-4-rg[0]/100*K,y1=top-4-rg[1]/100*K,bx=x+w+gap*K*.5;
           body+=`<g class="hbar"><line x1="${bx.toFixed(1)}" y1="${(top-4).toFixed(1)}" x2="${bx.toFixed(1)}" y2="${y0.toFixed(1)}" class="hb-base"/><line x1="${bx.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${y1.toFixed(1)}" class="hb-rng"/><line x1="${(bx-3).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(bx+3).toFixed(1)}" y2="${y0.toFixed(1)}" class="hb-rng"/><line x1="${(bx-3).toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(bx+3).toFixed(1)}" y2="${y1.toFixed(1)}" class="hb-rng"/><title>Altura no vaso: ${cmTxt(rg)}</title></g>`;
           body+=`<text class="hlab" x="${cx.toFixed(1)}" y="${(y1-6).toFixed(1)}">${cmTxt(rg)}</text>`;}
-        if(h>=16&&w>=30)body+=`<text class="potlab" x="${cx.toFixed(1)}" y="${(top+h/2+3).toFixed(1)}">${w>=60?'mín. ':''}${it.v} L</text>`;
+        if(h>=16&&w>=30)body+=`<text class="potlab" x="${cx.toFixed(1)}" y="${(top+h/2+3).toFixed(1)}">${w>=60?'mín. ':''}${fmt(it.v,2)} L</text>`;
       }
       const lab=it.sp.map(s=>s.n.replace(/ \(.*\)$/,'')).join(' + ');const slot=(w+gap*K)*(r.it.length>1?1.9:3);const mx=Math.max(6,Math.floor(slot/5.8));
       const ii=r.it.indexOf(it),narrow=(w+gap*K)<95;
@@ -4917,10 +4920,10 @@ function update(fromInput){
     const pi=potItems(potSel(p.sel));
     h+=`<section class="panel card" aria-labelledby="t-vas"><div class="head"><h2 id="t-vas">3. Vasos sugeridos</h2><div class="seg" id="potvista"${p.sel.length?'':' hidden'}><button type="button" data-v="frente" aria-pressed="${S.potview!=='cima'}">Vista 3D</button><button type="button" data-v="cima" aria-pressed="${S.potview==='cima'}">Vista de cima</button></div></div>`;
     if(pi.items.length){
-      h+=`<ul class="pot-sum">${pi.items.map(it=>`<li><b>${it.kind==='cons'?`${it.round?'Vaso':'Floreira'} de ${it.v} L`:it.kind==='jard'?`Jardineira de ${it.v} L`:`Vaso mínimo de ${it.v} L`}</b> <span>${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span></li>`).join('')}</ul>`;
+      h+=`<ul class="pot-sum">${pi.items.map(it=>`<li><b>${it.kind==='cons'?`${it.round?'Vaso':'Floreira'} de ${fmt(it.v,2)} L`:it.kind==='jard'?`Jardineira de ${fmt(it.v,2)} L`:`Vaso mínimo de ${fmt(it.v,2)} L`}</b> <span>${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span></li>`).join('')}</ul>`;
       h+=mudaBloco(potSel(p.sel));
       h+=S.potview==='cima'?`<div class="drawing plain">${drawPotsTop(pi.items)}</div>${abLegend(pi.items.flatMap(it=>it.sp.concat(it.under||[])))}<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Cada vaso visto de cima, na mesma escala. O círculo tracejado é o espaço mínimo de cada planta: o adensamento máximo documentado para vaso (método square foot gardening) ou, sem esse dado, cerca de 80% do espaçamento de canteiro. Nas frutíferas, a árvore fica no centro e as baixas em volta, as de sol do lado da luz (à esquerda).</p></details>`:`<div class="drawing plain">${drawPotsIso(pi.items)}</div><details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Vasos e plantas na mesma escala, na altura máxima que costumam alcançar em vaso (valores aproximados). Altas atrás, baixas na frente. Com a luz vindo da esquerda, os vasos que pedem mais sol ficam à esquerda. Na varanda, deixe as altas do lado oposto à luz.</p></details>${pi.items.some(it=>it.under&&it.under.length)?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Plantas na borda dos vasos</summary><p class="hint">Hortaliças e aromáticas de raiz rasa vão na borda dos vasos das frutíferas, a 10–15 cm do tronco, e somam só metade do volume que pediriam sozinhas. É prática comum, com pouco estudo publicado. Pode a frutífera para a copa não fechar sobre elas.</p></details>`:''}`;
-      POT_CARDS=`<div class="pots">`+pi.items.map(it=>`<div class="potc"><b>${it.kind==='cons'?`Consórcio · ${it.round?'vaso redondo':'floreira'} de ${it.v} L`:it.kind==='jard'?`Jardineira de 60 cm · mínimo ${it.v} L`:`Vaso mínimo de ${it.v} L`}</b><span class="who">${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span><span class="hint">${potDims(it)}</span><span class="hint"><b>Altura no vaso:</b> ${it.sp.map(s=>`${it.sp.length>1?esc(s.n)+' ':''}${cmTxt(potRange(s))}`).join(' · ')}</span><span class="hint">${it.kind==='jard'?it.sp.map(s=>`${esc(s.n)}: mín. ${s.v} L`).join(' · '):`${EST[it.sp[0].e]} · colheita em ${esc(it.sp[0].col)}`}</span>${it.under&&it.under.length?`<span class="hint"><b>Na borda:</b> ${it.under.map(u=>`${esc(u.n)} (${underWhy(it.sp[0],u)}; altura ${cmTxt(potRange(u))})`).join(' · ')}</span>`+potNotes(it.sp[0],it.under).map(t=>`<span class="hint">${esc(t)}</span>`).join(''):''}</div>`).join('')+`</div>`;
+      POT_CARDS=`<div class="pots">`+pi.items.map(it=>`<div class="potc"><b>${it.kind==='cons'?`Consórcio · ${it.round?'vaso redondo':'floreira'} de ${fmt(it.v,2)} L`:it.kind==='jard'?`Jardineira de 60 cm · mínimo ${fmt(it.v,2)} L`:`Vaso mínimo de ${fmt(it.v,2)} L`}</b><span class="who">${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span><span class="hint">${potDims(it)}</span><span class="hint"><b>Altura no vaso:</b> ${it.sp.map(s=>`${it.sp.length>1?esc(s.n)+' ':''}${cmTxt(potRange(s))}`).join(' · ')}</span><span class="hint">${it.kind==='jard'?it.sp.map(s=>`${esc(s.n)}: mín. ${fmt(s.v,2)} L`).join(' · '):`${EST[it.sp[0].e]} · colheita em ${esc(it.sp[0].col)}`}</span>${it.under&&it.under.length?`<span class="hint"><b>Na borda:</b> ${it.under.map(u=>`${esc(u.n)} (${underWhy(it.sp[0],u)}; altura ${cmTxt(potRange(u))})`).join(' · ')}</span>`+potNotes(it.sp[0],it.under).map(t=>`<span class="hint">${esc(t)}</span>`).join(''):''}</div>`).join('')+`</div>`;
       {const all=pi.items.flatMap(it=>it.sp.concat(it.under||[]));const cnt={};all.forEach(s=>{cnt[s.id]=(cnt[s.id]||0)+1;});h+=potExtras(all,cnt);}
     }else h+=emptyState(`<b class="es-t">Como começar seu vaso sintrópico</b></p><ol class="es-passos"><li><b>Espaço:</b> diga quanto sol chega e se a rega é fácil. Se já tem um vaso ou floreira, marque e informe as medidas.</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem. Misture alturas diferentes: rasteira, baixa, média e alta.</li><li><b>Vasos:</b> o app mostra aqui o tamanho de cada vaso e onde fica cada planta.</li></ol><p hidden>`,POT_ILL);
     (pi.consNo||[]).forEach(c=>{h+=`<ul class="notes"><li class="note warn"><span class="tag">Atenção</span><div class="body"><span><b>${esc(c.sp.map(s=>s.n).join(' + '))}</b> não é apropriado para vaso: ${esc(c.no.map(s=>s.n).join(' e '))} ${c.no.length>1?'precisam':'precisa'} de chão. Plante esse consórcio no modo "No chão".</span></div></li></ul>`;});
