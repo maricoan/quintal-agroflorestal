@@ -2688,13 +2688,28 @@ const mudaRefR=()=>REFS.ABR?`<sup class="ref">${REFS.ABR.n}</sup>`:'';
 const mudaIco=(x,y,r)=>`<g class="mv-ic" transform="translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) scale(${(r/11).toFixed(3)})"><circle r="11" class="mv-bg"/><path d="M0 -6.5v8.5M-4 -2l4 4 4-4" class="mv-ar"/><path d="M-6.5 6.5h13" class="mv-gr"/><title>Muda: depois vai para o chão</title></g>`;
 const potAno=()=>S.modo==='vaso'?(S.potAno||1):1;
 // ano no vaso: no 1º ano a muda aparece com a seta; no ano 3 e no 10 ela já foi para o chão
-function mudaBloco(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';const a=potAno();
+function mudaBloco(sel,groups){let tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';const a=potAno();
+  if(groups){const noPot=new Set((groups||[]).flat().filter(s=>s._temp).map(s=>s.id));const t2=tp.filter(s=>noPot.has(s.id));if(t2.length)tp=t2;}
   const seg=`<div class="seg mv-ano" role="group" aria-label="Ano no vaso">${[1,3,10].map(n=>`<button type="button" data-pano="${n}" aria-pressed="${a===n}">Ano ${n}</button>`).join('')}</div>`;
   const nm=tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ');
   const key=`<p class="hint mv-key"><svg class="mv-leg" viewBox="-12 -12 24 24" aria-hidden="true">${mudaIco(0,0,11)}</svg> <b>Muda de árvore:</b> fica no vaso só por um tempo e depois vai para o chão.</p>`;
-  const txt=a===1?`${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Cabe num saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou num vaso maior. Depois disso, leve para o chão no começo das chuvas.`
-    :`<b>Ano ${a}:</b> ${nm} já ${tp.length>1?'foram':'foi'} para o chão. O espaço no vaso fica livre para outras plantas. <button type="button" class="mv-chao" data-gochao>Planejar no chão →</button>`;
-  return `<div class="mv-box">${seg}${key}<p class="hint">${txt}</p></div>`;}
+  // em cada recipiente: a muda e as plantas menores que dividem o vaso com ela
+  const G=(groups||[]).map(g=>({m:g.filter(s=>s._temp),c:g.filter(s=>!s._temp)})).filter(g=>g.m.length);
+  const nomes=l=>l.map(s=>esc(s.n)).join(' e ');
+  const juntos=G.filter(g=>g.c.length),sos=G.filter(g=>!g.c.length);
+  const sug=sos.length?mudaPar(sel):[];
+  let par='';
+  if(a===1){
+    if(juntos.length)par+=juntos.map(g=>`<p class="mv-par"><b>Plantio temporário:</b> muda de ${nomes(g.m)} + ${nomes(g.c)} no mesmo recipiente. Enquanto a muda cresce, ${g.c.length>1?'as plantas menores aproveitam':nomes(g.c)+' aproveita'} o vaso; quando a muda for para o chão, ${g.c.length>1?'elas ficam':'fica'} no lugar.</p>`).join('');
+    if(sos.length)par+=`<p class="mv-par"><b>Aproveite o vaso:</b> a muda de ${nomes(sos.flatMap(g=>g.m))} pode dividir o recipiente com uma planta menor, que fica quando a muda for para o chão.${sug.length?` Por exemplo: ${sug.map(s=>`<button type="button" class="mv-add" data-addsp="${s.id}">+ ${esc(s.n)}</button>`).join(' ')}`:''}</p>`;}
+  const ficam=[...new Set(juntos.flatMap(g=>g.c))];
+  const txt=a===1?`${nm}: ${tp.length>1?'são mudas':'é muda'} de árvore de chão, uma por recipiente. ${tp.map(s=>`${esc(s.n)}: ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}. Cabe num saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou num vaso maior. Depois disso, leve para o chão no começo das chuvas.`
+    :`<b>Ano ${a}:</b> ${nm} já ${tp.length>1?'foram':'foi'} para o chão.${ficam.length?` Ficam no vaso: ${nomes(ficam)}.`:' O espaço no vaso fica livre para outras plantas.'} <button type="button" class="mv-chao" data-gochao>Planejar no chão →</button>`;
+  return `<div class="mv-box">${seg}${key}${par}<p class="hint">${txt}</p></div>`;}
+// plantas menores para dividir o vaso com a muda: baixas ou rasteiras, de vaso pequeno, para a mesma luz; nativas primeiro
+function mudaPar(sel){const ids=new Set((sel||[]).map(s=>s.id)),L=S.sol||'P',h=(sel||[]).find(s=>s._temp)||{id:'_m'};
+  return DATA.filter(s=>!s.arv&&(s.c==='h'||s.c==='t')&&(s.e==='B'||s.e==='R')&&s.v&&s.v<=5&&!ids.has(s.id)&&!INVASORA[s.id]&&(s.sol||'').includes(L)&&underOk(h,s)&&underFp(s)<=ringA(30))
+    .sort((a,b)=>(+(b.o==='N'||b.o==='E'))-(+(a.o==='N'||a.o==='E'))||a.n.localeCompare(b.n,'pt')).slice(0,4);}
 // Cuidados: quando levar a muda do vaso para o chão
 function mudaCuidados(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';
   return `<div class="mv-cuid"><h3 class="man-h">Quando levar para o chão</h3><p class="hint">${tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ')} ${tp.length>1?'começam':'começa'} no vaso, como num viveiro em casa: basta um saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou um vaso maior. Leve para o chão quando aparecer um destes sinais:</p><ol class="mv-sin"><li><b>Tempo e tamanho:</b> ${tp.map(s=>`${esc(s.n)}, ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}.</li><li><b>Raízes:</b> raízes saindo pelo fundo ou enroladas no vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior.</li><li><b>Estação:</b> o melhor momento é o começo das chuvas, porque assim não é preciso regar tanto. Antes, faça 30 dias de rustificação: menos rega e sol pleno.</li></ol><p class="gm-fonte">Fontes: Embrapa Cerrados (Oliveira, 2005)${mudaRef()} e Abreu et al. (2015)${mudaRefR()}${tp.some(s=>VASO_TEMP[s.id])?' e as fichas do Sementes do Quintal':''}.</p><button type="button" class="mv-chao" data-gochao>Planejar onde plantar no chão →</button></div>`;}
@@ -4121,6 +4136,9 @@ function myPot(sel){
     const bad=cand.find(o=>{const c=coop(o.id,s.id);return c&&c.v<0;});if(bad){out.push([s,'não deve ficar junto de '+bad.n]);return;}
     // uma árvore por recipiente: as copas e as raízes de duas frutíferas disputam o mesmo espaço
     // (só cabe mais de uma em recipientes com pelo menos 0,8 m² de superfície por árvore)
+    // uma muda de árvore por recipiente, junto de plantas menores (depois ela vai para o chão)
+    if(s._temp){const o=cand.find(x=>x._temp||x.arv);if(o){out.push([s,o._temp?`já há a muda de ${o.n} ${round?'neste vaso':'nesta floreira'}: uma muda de árvore por recipiente`:`já há ${o.n} ${round?'neste vaso':'nesta floreira'}; a muda precisa de um recipiente só dela, com plantas menores`]);return;}}
+    if(s.arv&&cand.some(x=>x._temp)){out.push([s,`já há a muda de ${cand.find(x=>x._temp).n} ${round?'neste vaso':'nesta floreira'}`]);return;}
     if(s.arv){const nT=cand.filter(o=>o.arv).length,maxT=maxTrees({round,Wd,Dp,H});
       if(nT>=maxT){out.push([s,maxT>1?`já há duas frutíferas nesta floreira, uma em cada ponta`:`já há ${cand.find(o=>o.arv).n} ${round?'neste vaso':'nesta floreira'}; cada frutífera precisa de um recipiente só dela${!round?' (floreiras a partir de 200 × 50 cm e 50 cm de fundo comportam uma em cada ponta)':''}`]);return;}}
     cand.push(s);});
@@ -4321,7 +4339,7 @@ function myPotPanel(sel){
   let h=`<section class="panel card" aria-labelledby="t-mine"><div class="head"><h2 id="t-mine">3. ${m.round?'Seu vaso':'Sua floreira'}</h2><div class="seg" id="potvista"${(sel&&sel.length)?'':' hidden'}><button type="button" data-v="frente" aria-pressed="${S.potview!=='cima'}">Vista 3D</button><button type="button" data-v="cima" aria-pressed="${S.potview==='cima'}">Vista de cima</button></div></div>
   <div class="stats"><div class="stat"><b>${fmt(m.V,0)} L</b><span>volume de terra</span></div><div class="stat"><b>${m.placed.length}</b><span>${m.placed.length===1?'muda':'mudas'} · ${m.fit.length} ${m.fit.length===1?'espécie':'espécies'}</span></div><div class="stat"><b>${pct}%</b><span>do volume ocupado</span></div></div>
 
-  ${mudaBloco(sel)}${S.potview==='cima'?'':`<div class="drawing plain">${drawMyPotIso(m)}</div>`}
+  ${mudaBloco(sel,[m.fit])}${S.potview==='cima'?'':`<div class="drawing plain">${drawMyPotIso(m)}</div>`}
   ${m.placed&&m.placed.length?`<div class="pot-top-w${S.potview==='cima'?' big':''}"><div class="drawing plain">${drawPotTop(m)}</div>${abLegend(m.placed.map(p=>p.s))}<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Cada círculo tracejado é o espaço mínimo da planta: o adensamento máximo documentado para vaso (método square foot gardening) ou, sem esse dado, cerca de 80% do espaçamento usado no canteiro. Os círculos não se sobrepõem, e o centro de cada planta fica afastado da parede do vaso; só a folhagem pode passar da borda: ${m.fit.map(s=>`${esc(s.n.replace(/ \(.*\)$/,''))} ${Math.round(prad(s)*200)} cm${m.count[s.id]>1?` (${m.count[s.id]} mudas)`:''}`).join(' · ')}.${m.placed.some(p=>p.s.arv)?' Na frutífera, o círculo marca só a zona do tronco; as plantas de raiz rasa ficam em volta, a pelo menos '+Math.round(Math.min(...m.placed.filter(p=>!p.s.arv).map(p=>nearT(m.placed.filter(q=>q.s.arv),p.x,p.y).d).concat([9]))*100)+' cm do tronco; a terra em volta do tronco fica só com palha, para as raízes da árvore.':''}</p></details></div>`:''}`;
   h+=capacityBox(m,sel);
   if(m.placed&&m.placed.length){const cnt={};m.placed.forEach(q=>{cnt[q.s.id]=(cnt[q.s.id]||0)+1;});h+=potExtras(m.placed.map(q=>q.s),cnt);}
@@ -4361,21 +4379,21 @@ function potItems(sel0){
     c.sp.forEach(i=>used.add(i));});
   sel=sel.filter(s=>!used.has(s.id));
   const ok=sel.filter(s=>s.v>0),no=sel.filter(s=>!s.v);
-  const hosts=ok.filter(s=>s.arv).sort((a,b)=>b.v-a.v);
-  let rest=ok.filter(s=>!s.arv);
+  const hosts=ok.filter(s=>s.arv||s._temp).sort((a,b)=>b.v-a.v);
+  let rest=ok.filter(s=>!s.arv&&!s._temp);
   // distribui as plantas de raiz rasa entre os vasos das frutíferas, uma por vez
-  const HS=hosts.map(h=>({h,under:[],used:0,ring:ringA(h.v)}));
+  const HS=hosts.map(h=>({h,under:[],used:0,ring:h._temp?ringA(30):ringA(h.v),max:h._temp?2:3}));
   let moved=true;
   while(moved){moved=false;
-    for(const o of HS){if(o.under.length>=3)continue;
+    for(const o of HS){if(o.under.length>=o.max)continue;
       const c=rest.filter(s=>underOk(o.h,s)&&!o.under.some(u=>{const k=coop(u.id,s.id);return k&&k.v<0;})&&o.used+underFp(s)<=o.ring+1e-9)
         .sort((a,b)=>underPrio(o.h,a)-underPrio(o.h,b)||a.v-b.v)[0];
       if(c){o.under.push(c);o.used+=underFp(c);rest=rest.filter(s=>s!==c);moved=true;}}}
   // o vaso cresce até caberem todas com a distância mínima; se não der, a planta volta para outro recipiente
   const potDimV=v=>{const d=Math.round(Math.cbrt(v/.6)*10);return {round:true,Wd:d,Dp:d};};
   const fitsAll=(v,list)=>{const m=potDimV(v),pl=[];return list.every(s=>{const p=tryPlace(m,pl,s);if(p)pl.push(p);return !!p;});};
-  const items=HS.map(o=>{let v=Math.ceil(o.h.v+.5*o.under.reduce((a,s)=>a+s.v,0));
-    while(o.under.length){let vv=v;while(vv<=v*2.2&&!fitsAll(vv,[o.h,...o.under]))vv+=5;if(fitsAll(vv,[o.h,...o.under])){v=vv;break;}rest.push(o.under.pop());v=Math.ceil(o.h.v+.5*o.under.reduce((a,s)=>a+s.v,0));}
+  const items=HS.map(o=>{const kU=o.h._temp?1:.5;let v=Math.ceil(o.h.v+kU*o.under.reduce((a,s)=>a+s.v,0));
+    while(o.under.length){let vv=v;while(vv<=v*2.2&&!fitsAll(vv,[o.h,...o.under]))vv+=5;if(fitsAll(vv,[o.h,...o.under])){v=vv;break;}rest.push(o.under.pop());v=Math.ceil(o.h.v+kU*o.under.reduce((a,s)=>a+s.v,0));}
     return {kind:'vaso',v,sp:[o.h],under:o.under};});
   rest.filter(s=>s.v>5).sort((a,b)=>b.v-a.v).forEach(s=>items.push({kind:'vaso',v:s.v,sp:[s],under:[]}));
   // jardineiras de 60 cm: cabem quantas a largura de cada planta permitir (até 4), juntando as que cooperam
@@ -4926,7 +4944,7 @@ function update(fromInput){
     h+=`<section class="panel card" aria-labelledby="t-vas"><div class="head"><h2 id="t-vas">3. Vasos sugeridos</h2><div class="seg" id="potvista"${p.sel.length?'':' hidden'}><button type="button" data-v="frente" aria-pressed="${S.potview!=='cima'}">Vista 3D</button><button type="button" data-v="cima" aria-pressed="${S.potview==='cima'}">Vista de cima</button></div></div>`;
     if(pi.items.length){
       h+=`<ul class="pot-sum">${pi.items.map(it=>`<li><b>${it.kind==='cons'?`${it.round?'Vaso':'Floreira'} de ${fmt(it.v,2)} L`:it.kind==='jard'?`Jardineira de ${fmt(it.v,2)} L`:`Vaso mínimo de ${fmt(it.v,2)} L`}</b> <span>${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span></li>`).join('')}</ul>`;
-      h+=mudaBloco(potSel(p.sel));
+      h+=mudaBloco(potSel(p.sel),pi.items.map(it=>it.sp.concat(it.under||[])));
       h+=S.potview==='cima'?`<div class="drawing plain">${drawPotsTop(pi.items)}</div>${abLegend(pi.items.flatMap(it=>it.sp.concat(it.under||[])))}<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Cada vaso visto de cima, na mesma escala. O círculo tracejado é o espaço mínimo de cada planta: o adensamento máximo documentado para vaso (método square foot gardening) ou, sem esse dado, cerca de 80% do espaçamento de canteiro. Nas frutíferas, a árvore fica no centro e as baixas em volta, as de sol do lado da luz (à esquerda).</p></details>`:`<div class="drawing plain">${drawPotsIso(pi.items)}</div><details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Vasos e plantas na mesma escala, na altura máxima que costumam alcançar em vaso (valores aproximados). Altas atrás, baixas na frente. Com a luz vindo da esquerda, os vasos que pedem mais sol ficam à esquerda. Na varanda, deixe as altas do lado oposto à luz.</p></details>${pi.items.some(it=>it.under&&it.under.length)?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Plantas na borda dos vasos</summary><p class="hint">Hortaliças e aromáticas de raiz rasa vão na borda dos vasos das frutíferas, a 10–15 cm do tronco, e somam só metade do volume que pediriam sozinhas. É prática comum, com pouco estudo publicado. Pode a frutífera para a copa não fechar sobre elas.</p></details>`:''}`;
       POT_CARDS=`<div class="pots">`+pi.items.map(it=>`<div class="potc"><b>${it.kind==='cons'?`Consórcio · ${it.round?'vaso redondo':'floreira'} de ${fmt(it.v,2)} L`:it.kind==='jard'?`Jardineira de 60 cm · mínimo ${fmt(it.v,2)} L`:`Vaso mínimo de ${fmt(it.v,2)} L`}</b><span class="who">${esc(it.sp.map(s=>s.n).join(' + '))}${it.under&&it.under.length?` <span class="und">+ ${esc(it.under.map(s=>s.n).join(', '))} na borda</span>`:''}</span><span class="hint">${potDims(it)}</span><span class="hint"><b>Altura no vaso:</b> ${it.sp.map(s=>`${it.sp.length>1?esc(s.n)+' ':''}${cmTxt(potRange(s))}`).join(' · ')}</span><span class="hint">${it.kind==='jard'?it.sp.map(s=>`${esc(s.n)}: mín. ${fmt(s.v,2)} L`).join(' · '):`${EST[it.sp[0].e]} · colheita em ${esc(it.sp[0].col)}`}</span>${it.under&&it.under.length?`<span class="hint"><b>Na borda:</b> ${it.under.map(u=>`${esc(u.n)} (${underWhy(it.sp[0],u)}; altura ${cmTxt(potRange(u))})`).join(' · ')}</span>`+potNotes(it.sp[0],it.under).map(t=>`<span class="hint">${esc(t)}</span>`).join(''):''}</div>`).join('')+`</div>`;
       {const all=pi.items.flatMap(it=>it.sp.concat(it.under||[]));const cnt={};all.forEach(s=>{cnt[s.id]=(cnt[s.id]||0)+1;});h+=potExtras(all,cnt);}
@@ -5193,6 +5211,8 @@ svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .mv-vazio{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
 .mv-box{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}.mv-box .hint{margin:0}.mv-ano{align-self:flex-start}
 .mv-leg{width:18px;height:18px;vertical-align:-4px}.mv-key{display:flex;align-items:center;gap:6px}
+.mv-par{margin:0;padding:8px 10px;border-radius:10px;background:rgba(47,138,59,.08);border:1px solid rgba(47,138,59,.35);font-size:13.5px;line-height:1.45}
+.mv-add{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 35%,var(--line));border-radius:999px;padding:2px 9px;margin:3px 2px 0 0;cursor:pointer}
 .mv-chao{font:inherit;font-weight:700;font-size:13px;color:var(--leaf);background:transparent;border:1px solid var(--leaf);border-radius:999px;padding:4px 12px;cursor:pointer;margin-top:4px}
 .mv-cuid{margin:4px 0 14px}.mv-sin{margin:6px 0;padding-left:20px}.mv-sin li{margin:3px 0}
 .cal .vt-tag{font-size:10.5px}
