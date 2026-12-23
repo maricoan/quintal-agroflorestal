@@ -3169,8 +3169,8 @@ function drawPlan(p){
   g+=rot?`<text class="s-dim" x="-14" y="${W*K/2}" text-anchor="middle">${fmt(W)} m</text>`:`<text class="s-dim" transform="translate(-12 ${W*K/2}) rotate(-90)" text-anchor="middle">${fmt(W)} m</text>`;}
   if(A&&A.t==='rio')g+=waterPlan(A,K);
   g+=`</g>`;
-  // no celular, ícones do Ano 1/3/10 25% maiores e sempre de pé (o desenho deitado gira o grupo, o ícone gira de volta)
-  if(mob)g=g.replace(/<g class="ai-g" transform="translate\(([^)]*)\) scale\(([\d.]+)\)">/g,(m,t,sc)=>`<g class="ai-g" transform="translate(${t}) scale(${(+sc*1.25).toFixed(3)})${rot?' rotate(90)':''}">`);
+  // ícones do Ano 1/3/10 25% maiores e sempre de pé (no celular, o desenho deitado gira o grupo, o ícone gira de volta)
+  g=g.replace(/<g class="ai-g" transform="translate\(([^)]*)\) scale\(([\d.]+)\)">/g,(m,t,sc)=>`<g class="ai-g" transform="translate(${t}) scale(${(+sc*1.25).toFixed(3)})${rot?' rotate(90)':''}">`);
   if(rot){g=g.replace(/<text(?![^>]*transform=)([^>]*)>/g,(m,a)=>{const x=(a.match(/\sx="([-\d.]+)"/)||[0,0])[1],y=(a.match(/\sy="([-\d.]+)"/)||[0,0])[1];return `<text${a} transform="rotate(90 ${x} ${y})">`;});
     return open+`<g transform="translate(0 ${vw.toFixed(1)}) rotate(-90)">`+g+`</g></svg>`;}
   return open+g+`</svg>`;
