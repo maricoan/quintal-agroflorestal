@@ -823,7 +823,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
   <div class="grid" role="main">
     <div class="col">
       <section class="panel" id="sec-espaco" aria-labelledby="t-terreno">
-        <div class="head"><h2 id="t-terreno">1. Seu espaço</h2><button type="button" id="limpar" class="btn-clear">Limpar seleção</button></div>
+        <div class="head"><h2 id="t-terreno">1. Seu espaço</h2></div><button type="button" id="limpar" class="btn-clear" hidden>Limpar seleção</button>
         <div class="field">
           <span class="lbl">Onde vai plantar</span>
           <div class="seg" id="modo">
@@ -1861,7 +1861,7 @@ const SIG_N={R:1,B:2,M:3,A:4,E:5};
 const sig=e=>`<span class="sig" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=SIG_N[e]?` class="d-${e}"`:''}></i>`).join('')}</span>`;
 const ORIG_SIG={N:'N',Z:'N',E:'E',X:'EX'};
 const ICON={
- N:'<svg class="ico" viewBox="0 0 26 18" aria-hidden="true"><rect x="0" y="1" width="20" height="14" rx="1.5" fill="#009C3B"/><path d="M10 2.8 L18.2 8 L10 13.2 L1.8 8 Z" fill="#FFDF00"/><circle cx="10" cy="8" r="3.1" fill="#002776"/><path d="M7.2 7.6 Q10 6.6 12.8 8.2" stroke="#fff" stroke-width=".7" fill="none"/><circle cx="20.5" cy="12.8" r="5.2" class="ico-bg"/><path d="M18 12.4h1.5v4h-1.5z M20.2 16.4h2.6c.5 0 .9-.3 1-.8l.6-2.5c.1-.6-.3-1.1-.9-1.1h-1.7l.3-1.6c.1-.6-.3-1-.8-1l-1.1 2.6z" fill="#F2C200" stroke="#7A5C00" stroke-width=".45" stroke-linejoin="round"/></svg>',
+ N:'<svg class="ico" viewBox="0 0 26 18" aria-hidden="true"><circle cx="11" cy="9" r="8.2" fill="#2F8A3B"/><path d="M6.6 13.2C6.4 8.4 9.4 5 15.6 4.6c.2 5.8-3 8.8-8.6 8.8z" fill="#F3F2E5"/><path d="M6.8 13.2l5.6-5.4" stroke="#2F8A3B" stroke-width="1.1" stroke-linecap="round"/></svg>',
  Z:'<svg class="ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M9.5 1.6 L13 1.2 L15.6 2.8 L18.2 3 L20.3 4.4 L24.4 5.9 L24.8 7.5 L22.7 10 L21.7 12.6 L19.2 14.1 L17.2 16 L15.6 17.6 L14.4 16.1 L14.9 14.1 L13 12.6 L11 12.1 L10 10.2 L8 9.6 L6.6 8 L7.1 5.5 L8.2 3.9 Z" class="ico-map"/><path d="M0.9 15.2 L11.6 8.6" class="ico-halo" stroke-width="4" stroke-linecap="round"/><path d="M8.3 7.8 L12.6 8 L10.8 11.8" class="ico-halo" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M0.9 15.2 L11.6 8.6" class="ico-arrow" stroke-width="2" stroke-linecap="round"/><path d="M8.3 7.8 L12.6 8 L10.8 11.8" class="ico-arrow" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
  E:'<svg class="ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M9.5 1.6 L13 1.2 L15.6 2.8 L18.2 3 L20.3 4.4 L24.4 5.9 L24.8 7.5 L22.7 10 L21.7 12.6 L19.2 14.1 L17.2 16 L15.6 17.6 L14.4 16.1 L14.9 14.1 L13 12.6 L11 12.1 L10 10.2 L8 9.6 L6.6 8 L7.1 5.5 L8.2 3.9 Z" class="ico-map"/><path d="M15.6 13.6 C15.6 13.6 12 9.6 12 7.3 A3.6 3.6 0 1 1 19.2 7.3 C19.2 9.6 15.6 13.6 15.6 13.6 Z" class="ico-pin"/><circle cx="15.6" cy="7.3" r="1.35" class="ico-bg"/></svg>',
  X:'<svg class="ico" viewBox="0 0 26 18" aria-hidden="true"><path d="M0.5 17.5 Q13 9 25.5 17.5 Z" class="ico-soil"/><path d="M5 1.5 L17 13" class="ico-wood" stroke-width="2" stroke-linecap="round"/><path d="M14.6 11.2 L19.6 9.4 L21.4 13.6 L17.2 14.8 Z" class="ico-metal"/></svg>'
@@ -2106,6 +2106,8 @@ const semId=id=>id.replace(/_/g,'-');
 const SEM_SEM=new Set(['marolo','murici','pitangacerrado','rabodeburro','azulzinha','pixirica','arranhagato','branqueja','frutadopombo','sumare','batatadeperdiz']);
 const semLink=(id,txt)=>BYID[id]&&!BYID[id].custom&&!SEM_SEM.has(id)?`<a class="sem-l" href="${SEM_URL}#${semId(id)}" target="_blank" rel="noopener">${txt}</a>`:'';
 // nome da planta na legenda: leva à ficha de como produzir mudas
+// selo de origem ao lado do nome: folha para nativa, "Endêmica do Brasil" para endêmica, e ameaçada quando for o caso
+const oBd=s=>(s.o==='E'||s.o==='N'||AMEACA[s.id])?`<span class="o-bd">${s.o==='E'?endBd():s.o==='N'?`<span class="ico-w" role="img" aria-label="Nativa" title="Nativa do Brasil">${ICON.N}</span>`:''}${amBd(s.id)}</span>`:'';
 const nmL=s=>semLink(s.id,esc(s.n)).replace('class="sem-l"','class="sem-l nm-l" title="Como produzir mudas"')||esc(s.n);
 function showInfo(id){
   const s=BYID[id];if(!s)return;
@@ -2114,7 +2116,8 @@ function showInfo(id){
   const det=`${sciT?sciT+' · ':''}Estrato ${EST[s.e].toLowerCase()} · ${cap(luz)} · ${s.o?cap(ORIG_TXT[s.o].toLowerCase()):'Origem não informada'}`;
   const mot=luzMotivo(s);
   const inv=INVASORA[s.id];
-  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o==="E"?endBd():s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${amBd(s.id)}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b><button type="button" class="ci-fi" data-ficha="${s.id}">Ficha</button></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}</span>`;
+  const why=[AMEACA[s.id]?'Ameaçada de extinção: plantar ajuda a conservar a espécie':'',s.o==='E'?'Só ocorre naturalmente no Brasil':'',CERRADO.has(s.id)?'Espécie do cerrado paulista':'',s.c==='p'&&(s.o==='N'||s.o==='E')?'Flores nativas para polinizadores':'',s.c==='f'&&(s.o==='N'||s.o==='E')?'Frutífera nativa':''].filter(Boolean).slice(0,2).join(' · ');
+  $('chipinfo').innerHTML=`<span class="ci-top">${sig(s.e)}${s.o==="E"?endBd():s.o?`<span class="ico-w">${ICON[s.o]}</span>`:''}${amBd(s.id)}${CERRADO.has(s.id)?`<span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}<b>${esc(s.n)}</b><button type="button" class="ci-fi" data-ficha="${s.id}">Ficha</button></span><span class="ci-d">${inv?`<b class="ci-inv">Invasora em SP.</b> `:''}${det}${why?`<span class="ci-why">${why}</span>`:''}</span>`;
   $('chipinfo').title=(inv?inv+' ':'')+det.replace(/<[^>]+>/g,'')+(mot?'. '+mot:'');
 }
 $('cats').addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)showInfo(b.dataset.id);});
@@ -2174,8 +2177,9 @@ function renderCats(){
     if(S.modo==='chuva'&&k!=='j')return;
     const items=all.filter(s=>(s.c===k||(GRUPO_EXTRA[k]||[]).includes(s.id))&&(!caIds||caIds.has(s.id))&&(!q||qn(s.n+' '+(s.sci||'')).includes(q)));
     if(!items.length)return;
-    items.sort((a,b)=>a.n.localeCompare(b.n,'pt'));
-    const nOn=items.filter(s=>S.sel.includes(s.id)).length;
+    const natOf=s=>s.o==='N'||s.o==='E';
+    items.sort((a,b)=>natOf(b)-natOf(a)||a.n.localeCompare(b.n,'pt'));
+    const nOn=items.filter(s=>S.sel.includes(s.id)).length,nNat=items.filter(natOf).length;
     const oc=(S.openCats||{})[k];
     const molhado=S.solo==='umido'||(S.modo==='chao'&&(S.curso==='rio'||S.curso==='lago'));
     const open=!!q||!!oc||(k==='w'&&molhado&&oc!==false&&S.modo!=='chuva')||(k==='j'&&S.modo==='chuva'&&oc!==false);
@@ -2184,7 +2188,7 @@ function renderCats(){
       const off=!s.sol.includes(S.sol);
       return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${s.o==="E"?" "+endBd():s.o?` <span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span>`:''}${AMEACA[s.id]?" "+amBd(s.id):''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
     };
-    const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n">${nOn?`${nOn} de ${items.length}`:items.length}</span></summary>`;
+    const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n"><span>${nOn?`${nOn} de ${items.length}`:items.length}</span>${nNat?`<span class="cat-nat">${nNat} ${nNat===1?'nativa':'nativas'}</span>`:''}</span></summary>`;
     if(k==='w'){
       const R=REFS.MBP;let b='';
       BEIRA.forEach(([z,t,sub,ids])=>{const L=ids.split(' ');const its=items.filter(s=>L.includes(s.id));if(!its.length)return;
@@ -2212,7 +2216,9 @@ function renderCats(){
   $('cats').innerHTML=h||`<p class="empty">${caIds&&!q?'Com menos de 1,50 m, a calçada não comporta árvore.':'Nenhuma planta com esse nome.'}</p>`;
   $('limpar').disabled=!S.sel.length;
   $('nsel').textContent=S.sel.length+(S.sel.length===1?' escolhida':' escolhidas');
-  $('tray').innerHTML=S.sel.length?`<span class="tray-t">Sua seleção</span><div class="tray-l">${S.sel.map(i=>BYID[i]).filter(Boolean).map(s=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da seleção"><span class="tdot d-${s.e}" aria-hidden="true"></span>${esc(s.n)}<span class="tray-x" aria-hidden="true">×</span></button>`).join('')}</div>`:`<span class="tray-t">Sua seleção</span><span class="hint">Nenhuma planta escolhida. Abra um grupo abaixo e toque nas plantas.</span>`;
+  {const lb=$('limpar');if(lb.parentNode&&lb.parentNode.closest&&lb.parentNode.closest('#tray'))document.body.appendChild(lb);}
+  $('tray').innerHTML=S.sel.length?`<div class="tray-h"><span class="tray-t">Sua seleção</span></div><div class="tray-l">${S.sel.map(i=>BYID[i]).filter(Boolean).map(s=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da seleção"><span class="tdot d-${s.e}" aria-hidden="true"></span>${esc(s.n)}<span class="tray-x" aria-hidden="true">×</span></button>`).join('')}</div>`:`<span class="tray-t">Sua seleção</span><span class="hint">Nenhuma planta escolhida. Abra um grupo abaixo e toque nas plantas.</span>`;
+  {const lb=$('limpar'),th=$('tray').querySelector('.tray-h');if(th){th.appendChild(lb);lb.hidden=false;}else lb.hidden=true;}
 }
 
 // ---------- plano ----------
@@ -3177,6 +3183,7 @@ function drawPlan(p){
     if(q.kind!=='bed'&&rr>6)g+=`<circle class="shd" cx="${(q.x*K+rr*.18).toFixed(1)}" cy="${(q.y*K+rr*.22).toFixed(1)}" r="${(rr*.98).toFixed(1)}"/>`;
     const gone=foraA.has(q.s.id);if(gone)g+=`<g class="p-gone">`;
     g+=`<circle class="p-${q.s.e}" data-sp="${q.s.id}" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${rr.toFixed(1)}"><title>${esc(q.s.n)}${gone?' (ciclo já terminou)':''}</title></circle>`;
+    if(q.s.o==='N'||q.s.o==='E'){const sw=Math.max(.8,Math.min(2.6,rr*.16));g+=`<circle class="nat-r" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${(rr+sw/2).toFixed(1)}" stroke-width="${sw.toFixed(2)}"/>`;}
     // sigla sempre dentro da esfera: nas plantas pequenas a letra encolhe junto com o círculo (use o zoom para ler)
     {const f0=9.5*FZ,fs=Math.min(f0,Math.max(2.4,rr*1.25));
      g+=`<text class="lab ${darkLab(q.s.e)}" data-sp="${q.s.id}"${fs<f0?` style="font-size:${fs.toFixed(1)}px"`:''} x="${(q.x*K).toFixed(1)}" y="${(q.y*K).toFixed(1)}">${esc(q.s.a)}</text>`;}
@@ -3808,7 +3815,7 @@ function draw3D(p,raio){
 // lista de todas as plantas que já estão no desenho, para a pessoa escolher qual tirar e abrir espaço
 function otherList(arr,count){
   if(!arr.length)return '';
-  return `<div class="cap-other"><b>Ou tire outra planta para abrir espaço:</b><div class="cap-list other">${arr.map(s=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da área de plantio">${sig(s.e)}${esc(s.n)}${count&&count[s.id]?` <span class="hint" style="font-weight:400">· ${count[s.id]}</span>`:''}<span class="cap-x" aria-hidden="true">×</span></button>`).join('')}</div></div>`;
+  return `<details class="cap-other"><summary>Ou tire outra planta para abrir espaço (${arr.length})</summary><div class="cap-list other">${arr.map(s=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da área de plantio">${sig(s.e)}${esc(s.n)}${count&&count[s.id]?` <span class="hint" style="font-weight:400">· ${count[s.id]}</span>`:''}<span class="cap-x" aria-hidden="true">×</span></button>`).join('')}</div></details>`;
 }
 function capAlert(p){
   const nc=(p.naoCoube||[]).concat(p.dropped||[]);
@@ -3927,8 +3934,9 @@ function legend(p,extra){
   const strips=p.strips||[];const ruas=strips.filter(x=>x.t==='path'),cant=strips.filter(x=>x.t==='bed'),lin=strips.filter(x=>x.t==='line');
   const ruaTxt=[ruas.length?`ruas de ${[...new Set(ruas.map(r=>cm_(r.h)))].join(' e ')}`:'',cant.length?`canteiros de ${[...new Set(cant.map(r=>cm_(r.h)))].join(' e ')}`:'',lin.length?`linhas de árvores de ${cm_(lin[0].h)}`:''].filter(Boolean).join(' · ');
   const ic=(p.interc||[]).map(x=>`${x.steps.slice(0,x.g.length===2?1:x.g.length).map(([a,b,d])=>`${esc(a.n)} ↔ ${esc(b.n)} ${cm_(d)}`).join(', ')} (fileiras a ${cm_(x.rowGap)})`);
-  return `<div class="sp-sum">${ruaTxt?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
-   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}<small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
+  const natK=ids.some(i=>BYID[i]&&(BYID[i].o==='N'||BYID[i].o==='E'))?`<p class="hint"><span class="nat-k" aria-hidden="true"></span>Contorno verde no desenho: espécie nativa ou endêmica do Brasil.</p>`:'';
+  return natK+`<div class="sp-sum">${ruaTxt?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
+   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
 }
 
 // ---------- vasos e floreiras em vista isométrica ----------
@@ -4489,7 +4497,7 @@ const potSun=it=>{const s=it.sp[0];return (s.sol||'P')==='P'?1:(s.sol||'').inclu
 // legenda dos vasos no mesmo formato da legenda do chão, com o link para as mudas
 function potLegend(list,cnt){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   const order='EAMBR';u.sort((x,y)=>order.indexOf(x.e)-order.indexOf(y.e)||x.n.localeCompare(y.n));
-  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}<small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${s.v} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
+  return `<div class="legend">`+u.map(s=>{const l='';const n=cnt[s.id]||1;return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm">${nmL(s)}${oBd(s)}<small class="sp">${EST[s.e]} · altura no vaso ${cmTxt(potRange(s))}${s.v?` · mín. ${s.v} L de terra`:''}</small>${l?`<small class="cmp">${l}</small>`:''}</span><span class="q">${n} ${n>1?'plantas':'planta'}</span></div>`;}).join('')+`</div>`;}
 function potExtras(list,cnt){const info={};list.forEach(s=>{info[s.id]=s;});ultimoPlano={count:cnt,vaso:true,info};return potLegend(list,cnt)+comprasPanel({count:cnt,tenho:[]})+shareBar();}
 function abLegend(list){const seen=new Set(),u=list.filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!u.length)return '';
   return `<div class="ab-leg" aria-label="Legenda das siglas">${u.map(s=>`<span class="ab-i" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span>${esc(s.n)}</span>`).join('')}</div>`;}
@@ -4853,13 +4861,15 @@ function update(fromInput){
       <div class="sm-i"><b>${p.sel.length}</b><span>${p.sel.length===1?'espécie':'espécies'} · ${nM} mudas</span></div>
       <div class="sm-i"><b>${fmt(c.vol,0)} L</b><span>de água na superfície</span></div>
       <a class="sm-i${nWarn?' sm-warn':' sm-ok'}" href="#" data-go="t-av"><b>${nWarn}</b><span>${nWarn===1?'aviso':'avisos'}</span></a>
-    </section>`;}else
-    h+=`<section class="summary" aria-label="Resumo do plano">
+    </section>`;}else{
+    const natTr=p.sel.filter(isTree),natN=natTr.filter(s=>s.o==='N'||s.o==='E').length,natPc=natTr.length?Math.round(natN/natTr.length*100):0;
+    const natBox=natTr.length?`<a class="sm-i sm-nat${natPc<80?' low':''}" href="#" data-go="t-av" title="${natPc}% das espécies de árvores são nativas. A meta do app é 80%."><b>${natN} de ${natTr.length}</b><span>árvores nativas · meta 80%</span></a>`:'';
+    h+=`<section class="summary${natBox?' s5':''}" aria-label="Resumo do plano">
       <div class="sm-i"><b>${vaso?(S.potmode==='meu'?fmt(myPot(p.sel).V,0)+' L':'—'):fmt(areaM2())+' m²'}</b><span>${vaso?(S.potmode==='meu'?'no seu vaso':'em vasos'):(isCirc()?'terreno circular':'de terreno')}</span></div>
       <div class="sm-i"><b>${p.sel.length}</b><span>${p.sel.length===1?'espécie':'espécies'}${vaso?'':` · ${nPl} mudas`}</span></div>
       <div class="sm-i"><b>${vaso?'—':nCons}</b><span>${nCons===1?'consórcio formado':'consórcios formados'}</span></div>
-      ${nc&&!vaso?`<a class="sm-i sm-bad" href="#" data-go="cap"><b>${nc}</b><span>${nc===1?'planta não cabe':'plantas não cabem'}</span></a>`:`<a class="sm-i${nWarn?' sm-warn':' sm-ok'}" href="#" data-go="t-av"><b>${nWarn}</b><span>${nWarn===1?'aviso':'avisos'}</span></a>`}
-    </section>`;}
+      ${natBox}${nc&&!vaso?`<a class="sm-i sm-bad" href="#" data-go="cap"><b>${nc}</b><span>${nc===1?'planta não cabe':'plantas não cabem'}</span></a>`:`<a class="sm-i${nWarn?' sm-warn':' sm-ok'}" href="#" data-go="t-av"><b>${nWarn}</b><span>${nWarn===1?'aviso':'avisos'}</span></a>`}
+    </section>`;}}
   if(S.exemplo&&S.modo!=='chuva')h+=`<div class="banner">Exemplo: quintal de 6 × 3 m com sol pleno. Troque pelas medidas do seu espaço e escolha as plantas.</div>`;
   if(S.modo==='chuva'){h+=jcPanel(p);}
   else if(S.modo==='chao'){
@@ -5032,7 +5042,15 @@ $('out').addEventListener('click',e=>{
     if(!id){O.classList.remove('hl-on');return;}O.classList.add('hl-on');O.querySelectorAll(`[data-sp="${id}"]`).forEach(e=>e.classList.add('hl'));};
   O.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('.drawing:not(.no-hl) svg [data-sp], .legend [data-sp], .ab-leg [data-sp]');set(t?t.dataset.sp:null);});
   O.addEventListener('pointerleave',()=>set(null));
-  O.addEventListener('click',e=>{const t=e.target.closest('.drawing:not(.no-hl) svg [data-sp], .legend [data-sp], .ab-leg [data-sp]');if(t){set(cur===t.dataset.sp?null:t.dataset.sp);}else if(cur&&!e.target.closest('button,a'))set(null);});
+  O.addEventListener('click',e=>{const t=e.target.closest('.drawing:not(.no-hl) svg [data-sp], .legend [data-sp], .ab-leg [data-sp]');if(t){set(cur===t.dataset.sp?null:t.dataset.sp);}else if(cur&&!e.target.closest('button,a'))set(null);
+    // tocar numa sigla do desenho mostra o nome da planta
+    let tip=$('spTip');const s=t&&t.closest('svg')&&BYID[t.dataset.sp];
+    if(!s){if(tip)tip.hidden=true;return;}
+    if(!tip){tip=document.createElement('div');tip.id='spTip';tip.setAttribute('role','status');document.body.appendChild(tip);}
+    tip.innerHTML=`<b>${esc(s.n)}</b><small>${s.o?ORIG_TXT[s.o]:''}${s.o&&EST[s.e]?' · ':''}${EST[s.e]?'estrato '+EST[s.e].toLowerCase():''}</small>`;tip.hidden=false;
+    const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX-r.width/2))+'px';tip.style.top=Math.max(6,e.clientY-r.height-14)+'px';
+    clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.hidden=true;},2600);});
+  addEventListener('scroll',()=>{const tip=$('spTip');if(tip)tip.hidden=true;},{passive:true});
   new MutationObserver(()=>{if(cur){const id=cur;cur=null;set(id);}}).observe(O,{childList:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;S.mtab=b.dataset.mt;save();mtabSync();window.scrollTo(0,0);update();});
 try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
@@ -5054,7 +5072,7 @@ try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(varre))).observe(document.body,{childList:true,subtree:true});
  setTimeout(()=>varre(document.body),0);
  document.addEventListener('click',e=>{const a=e.target.closest('sup.ref a[href^="#ref-"]');if(!a)return;e.preventDefault();const li=document.getElementById(a.getAttribute('href').slice(1));if(!li)return;
-   const d=$('referencias');d.open=true;li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('ref-hl');void li.offsetWidth;li.classList.add('ref-hl');});}
+   const d=$('referencias');d.classList.add('ref-show');d.open=true;li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('ref-hl');void li.offsetWidth;li.classList.add('ref-hl');});}
 update();
 })();
 </script>
@@ -5114,6 +5132,25 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .refs-all>summary::-webkit-details-marker{display:none}.refs-all>summary::before{content:'›';font-size:16px;transition:transform .15s;color:var(--leaf)}.refs-all[open]>summary::before{transform:rotate(90deg)}
 .refs-all>summary span{font-family:var(--f-body,system-ui);font-size:12px;color:var(--muted)}
 .refs-all .refs{margin-top:8px}.refs-all li{scroll-margin:80px}
+/* revisão de design 2: origem visível no plano, meta de nativas, nome da sigla no toque */
+.summary.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sm-nat{border:2px solid #2F8A3B;background:rgba(47,138,59,.08)}.sm-nat b,.sm-nat span{color:#2F7A38}
+.sm-nat.low{border-color:var(--warn);background:var(--warn-soft)}.sm-nat.low b,.sm-nat.low span{color:var(--warn)}
+.lg .nm .o-bd{display:inline-flex;vertical-align:middle;margin-left:5px}.lg .nm .o-bd .ico{width:18px;height:13px}
+.lg .nm .o-bd .obd{font-size:11px}
+.nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid #2F8A3B;vertical-align:-2px;margin-right:4px}
+svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
+.cat .cat-n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.cat .cat-n .cat-nat{font-size:11.5px;font-weight:600;color:#2F7A38}
+.ci-why{display:block;color:#2F7A38;font-weight:600;margin-top:2px}
+#spTip{position:fixed;z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;box-shadow:0 4px 12px rgba(40,30,20,.18);pointer-events:none;max-width:70vw}
+#spTip small{display:block;color:var(--muted);font-size:11.5px}
+details.cap-other>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:6px;align-items:center}
+details.cap-other>summary::-webkit-details-marker{display:none}details.cap-other>summary::before{content:'›';transition:transform .15s}details.cap-other[open]>summary::before{transform:rotate(90deg)}
+details.cap-other[open]>summary{margin-bottom:8px}
+.tray-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.tray-h .btn-clear{padding:4px 10px;font-size:12.5px}
+@media (max-width:640px){body[data-mtab="espaco"] #referencias:not(.ref-show),body[data-mtab="plantas"] #referencias:not(.ref-show){display:none}}
+@media (max-width:640px){.summary.s5{grid-template-columns:repeat(4,minmax(0,1fr))}.summary.s5 .sm-nat{grid-column:1/-1;order:-1;flex-direction:row;align-items:baseline;gap:6px}.summary.s5 .sm-nat b{font-size:18px}
+.acts{flex-wrap:wrap}.acts>a.tn-eb,.acts>button,.acts>details>summary{padding:6px 8px;font-size:12px;gap:4px}.acts:has(.wa)>details.hint-d>summary{font-size:0;gap:0;padding:6px 7px}.acts:has(.wa)>details.hint-d>summary .zinfo{font-size:12px;margin:0}}
 .ref-hl{animation:refhl 2.4s ease-out}@keyframes refhl{0%,40%{background:var(--pc-bg)}100%{background:transparent}}
 sup.ref a{color:var(--leaf);text-decoration:none;font-weight:700;padding:0 1px}sup.ref a:hover{text-decoration:underline}
 
