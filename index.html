@@ -538,6 +538,7 @@ svg text{font-family:var(--f-mono);fill:var(--ink)}
 .s-floor{stroke:var(--line);stroke-width:1.5}
 .s-sun{fill:var(--sun)} .s-sunline{stroke:var(--sun);stroke-width:1.5;fill:none}
 .pot{fill:var(--pot)} .pot-dark-f{fill:var(--pot-dark)} .iso-lab{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.pot-iso .iso-lab .s-dim{font-size:calc(12px * var(--fz,1))}
 .ab-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:8px}
 .ab-i{display:inline-flex;align-items:center;gap:6px}
 .ab-leg .ab{min-width:26px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:11.5px;padding:0 5px}
@@ -2679,7 +2680,8 @@ const VASO_TEMP={"pequi": "cerca de 8 meses", "mangaba": "4 a 6 meses", "jatobac
 // árvores nativas que o Sementes ensina a fazer por semente: passam a fase de muda num vaso e depois vão para o chão
 const MUDA_SEM=new Set('cambuci grumixama uvaia jucara aroeira inga embauba dedaleira candeia sangra crindiuva patadevaca guariroba guapuruvu salgueiro mulungu angico sapucaia jenipapo peitodepombo pindaiba urundeuva fedegoso cafezinho goiabeiramato limaobravo paineira figueirabranca canafistulaf amendoinzeiro embira canelabatalha canelaocotea gabirobaarvore cambui paudalho buriti capororoca pinhadobrejo pequi mangaba baru araticum jatobacerrado mamacadela barbatimao pauterra faveira caraiba pimentamacaco angicocerrado fumobravo'.split(' '));
 const MUDA_GER='30 a 40 cm de altura, em geral cerca de 6 meses no vaso (até 12)';
-const mudaVaso=s=>!!s&&!s.v&&!s.custom&&(!!VASO_TEMP[s.id]||(MUDA_SEM.has(s.id)&&(s.o==='N'||s.o==='E')));
+// qualquer árvore de chão sem vaso próprio (e que não seja invasora) pode passar a fase de muda num vaso
+const mudaVaso=s=>!!s&&!s.v&&!s.custom&&!INVASORA[s.id]&&(!!VASO_TEMP[s.id]||!!s.arv||MUDA_SEM.has(s.id));
 const mudaTempo=s=>VASO_TEMP[s.id]?`muda pronta para o chão em ${VASO_TEMP[s.id]}`:`muda pronta com ${MUDA_GER}`;
 const mudaRef=()=>REFS.ECV?`<sup class="ref">${REFS.ECV.n}</sup>`:'';
 const mudaRefR=()=>REFS.ABR?`<sup class="ref">${REFS.ABR.n}</sup>`:'';
@@ -2693,11 +2695,13 @@ function mudaBloco(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)retu
     :`<b>Ano ${a}:</b> ${nm} já ${tp.length>1?'foram':'foi'} para o chão. O espaço no vaso fica livre para outras plantas. <button type="button" class="mv-chao" data-gochao>Planejar no chão →</button>`;
   return `<div class="mv-box">${seg}<p class="hint">${txt}</p></div>`;}
 // Cuidados: quando levar a muda do vaso para o chão
-function mudaCuidados(sel){const tp=(sel||[]).filter(mudaVaso);if(!tp.length)return '';
+function mudaCuidados(sel){const tp=(sel||[]).filter(s=>s._temp);if(!tp.length)return '';
   return `<div class="mv-cuid"><h3 class="man-h">Quando levar para o chão</h3><p class="hint">${tp.map(s=>`<b>${esc(s.n)}</b>`).join(', ')} ${tp.length>1?'começam':'começa'} no vaso, como num viveiro em casa: basta um saco de muda de 14 × 20 cm (cerca de 1,25 L)${mudaRefR()} ou um vaso maior. Leve para o chão quando aparecer um destes sinais:</p><ol class="mv-sin"><li><b>Tempo e tamanho:</b> ${tp.map(s=>`${esc(s.n)}, ${mudaTempo(s)}${VASO_TEMP[s.id]?'':mudaRef()}`).join('; ')}.</li><li><b>Raízes:</b> raízes saindo pelo fundo ou enroladas no vaso. Muda que passa do tempo fica com as raízes enoveladas e pega pior.</li><li><b>Estação:</b> o melhor momento é o começo das chuvas, porque assim não é preciso regar tanto. Antes, faça 30 dias de rustificação: menos rega e sol pleno.</li></ol><p class="gm-fonte">Fontes: Embrapa Cerrados (Oliveira, 2005)${mudaRef()} e Abreu et al. (2015)${mudaRefR()}${tp.some(s=>VASO_TEMP[s.id])?' e as fichas do Sementes do Quintal':''}.</p><button type="button" class="mv-chao" data-gochao>Planejar onde plantar no chão →</button></div>`;}
 // muda de árvore: recipiente a partir de um saco de 14 × 20 cm, cerca de 1,25 L (Abreu et al., 2015); a muda fica com 30 a 40 cm
 const MUDA_L=1.25;
-const potSel=sel=>sel.map(s=>mudaVaso(s)?Object.assign({},s,{v:MUDA_L,arv:0,e:'M',h:.4,ep:.175,el:.175,_temp:1}):s);
+// árvore com vaso próprio (pitanga, jabuticaba…) num vaso seu menor que o mínimo dela também entra como muda
+const potVol=()=>{try{return S.potmode==='meu'?myPot([]).V:Infinity;}catch(e){return Infinity;}};
+const potSel=sel=>{const V=potVol();return sel.map(s=>mudaVaso(s)||(s.arv&&s.v&&!s.custom&&!INVASORA[s.id]&&V<s.v)?Object.assign({},s,{v:MUDA_L,arv:0,e:'M',h:.4,ep:.175,el:.175,_temp:1}):s);};
 // ===== Jardim de chuva =====
 // Zonas: fundo (encharca com frequência), talude (umidade moderada) e borda (seca) — Okimoto e Santos (2023), a partir de Yuan e Dunnett (2018).
 // Espécies: nativas indicadas para jardins de chuva por Pinheiro (2017) e, para fundo encharcado, elegante e begônia-do-brejo (Cerrado Infinito).
@@ -4945,7 +4949,7 @@ function update(fromInput){
       h+=`<section class="panel" aria-labelledby="t-comp"><h2 id="t-comp">Boas companhias</h2><div class="tbl"><table class="cards"><thead><tr><th>Planta</th><th style="text-align:left">Ciclo</th><th style="text-align:left">Vai bem com</th></tr></thead><tbody>`+comp.map(s=>`<tr><td>${esc(s.n)}</td><td class="src" data-l="Ciclo">${esc(compOf(s.id)[0])}</td><td class="src blk" data-l="Vai bem com"><span class="cc-pair">${compOf(s.id)[1].filter(i=>BYID[i]).map(i=>selIds.has(i)?`<span class="cc-on"><span aria-hidden="true">✓</span>${esc(BYID[i].n)}</span>`:`<button type="button" class="cc-add" data-addsp="${i}" aria-label="Incluir ${esc(BYID[i].n)} no plantio"><span aria-hidden="true">+</span>${esc(BYID[i].n)}</button>`).join('')}</span></td></tr>`).join('')+`</tbody></table></div><p class="hint">Com ✓, as companheiras que já estão no seu plantio. Toque numa com + para incluí-la.</p></section>`;
     }
     h+=`<section class="panel" aria-labelledby="t-cal"><h2 id="t-cal">Calendário de plantio</h2>${calendar(p.sel)}</section>`;
-    h+=`<section class="panel" aria-labelledby="t-man"><h2 id="t-man">Cuidados ao longo do tempo</h2>${S.modo==='chuva'?jcCuidados():`${S.modo==='vaso'&&S.potmode!=='meu'&&POT_CARDS?`<h3 class="man-h">Cada vaso</h3>${POT_CARDS}<h3 class="man-h">Ao longo do tempo</h3>`:''}${S.modo==='vaso'?mudaCuidados(p.sel):''}${manejo(p)}`}</section>`;
+    h+=`<section class="panel" aria-labelledby="t-man"><h2 id="t-man">Cuidados ao longo do tempo</h2>${S.modo==='chuva'?jcCuidados():`${S.modo==='vaso'&&S.potmode!=='meu'&&POT_CARDS?`<h3 class="man-h">Cada vaso</h3>${POT_CARDS}<h3 class="man-h">Ao longo do tempo</h3>`:''}${S.modo==='vaso'?mudaCuidados(potSel(p.sel)):''}${manejo(p)}`}</section>`;
   }
   const tab=S.rtab==='parceiras'?'parceiras':'plano';
   const tabs=`<div class="rtabs" role="tablist"><button type="button" role="tab" data-rtab="plano" aria-selected="${tab==='plano'}">Plano</button><button type="button" role="tab" data-rtab="parceiras" aria-selected="${tab==='parceiras'}">Parceiras</button></div>`;
