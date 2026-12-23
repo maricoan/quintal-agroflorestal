@@ -43,7 +43,15 @@ body:not([data-mexeu]) .mt-b.mt-bad{display:none}
 #out section.panel.card:has(#vista)>.zoom button{min-width:36px!important;width:36px;min-height:36px!important;height:36px;padding:0}
 #out section.panel.card:has(#vista)>.zoom span{font-size:12px;min-width:0}
 #out section.panel.card:has(#vista)>.ano-row{flex:1 1 100%!important;order:2!important}
-#out section.panel.card:has(#vista)>.drawing{order:4}#out section.panel.card:has(#vista)>.drawing~*{order:5}}
+#out section.panel.card:has(#vista)>.drawing{order:4}#out section.panel.card:has(#vista)>.drawing~*{order:5}
+.chipinfo:not(:has(.ci-top)){height:auto;min-height:0;padding:5px 12px;font-size:12.5px;box-shadow:0 3px 8px rgba(60,40,20,.10)}.chipinfo:not(:has(.ci-top)) .ci-d{font-size:12px}
+#chipinfo.chipinfo:has(.ci-top){position:sticky!important;top:calc(env(safe-area-inset-top, 0px) + 8px)!important;z-index:8;height:auto!important;min-height:0!important;max-height:none;overflow:visible;margin:4px 0 0!important;padding:8px 12px!important;background:var(--ci-bg)!important;border:1px solid var(--line)!important;box-shadow:0 6px 16px rgba(60,40,20,.18)!important;color:var(--ci-fg);line-height:1.35}
+#chipinfo.chipinfo:has(.ci-top) .ci-top{flex-wrap:wrap;row-gap:2px}
+#chipinfo.chipinfo:has(.ci-top) .ci-top b{white-space:normal;overflow:visible;text-overflow:clip}
+#chipinfo.chipinfo:has(.ci-top) .ci-d{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+#chipinfo .ci-fi{display:none}
+#out .hint+.tl{border-top:1px solid var(--line);padding-top:16px}
+#out section.panel.card:has(#vista)>.share{margin-top:-8px!important}#out section.panel.card:has(#vista)>.share~*{margin-top:-8px!important}}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{
@@ -140,7 +148,7 @@ header p{margin:0;color:var(--muted);max-width:62ch}
   .hero .hero-logo{width:40cqi;height:40cqi}
   .hero h1{font-size:clamp(20px,8.2cqi,34px);overflow-wrap:anywhere}
   .hero .eyebrow{font-size:clamp(9px,2.8cqi,11px)}
-  .hero-t>p:not(.hero-short):not(.hero-free){grid-column:2;grid-row:1;align-self:end}
+  .hero-t>p:not(.hero-short):not(.hero-free){grid-column:2;grid-row:1 / span 2;align-self:center}
   .hero-t>p.hero-free{grid-column:2;grid-row:2;align-self:start}
 }
 /* celular: topo compacto, só logo, nome e "uso público e gratuito" */
@@ -345,9 +353,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .tray-l button:hover{border-color:var(--warn)}
 .tray-x{color:var(--warn);font-size:14px;line-height:1}
 /* papel das cores: verde = o que você preenche; amarelo = atenção; vermelho = evite; neutro = informação */
-.indic,.tenho{border:1.5px solid rgba(52,128,44,.85);border-radius:8px;padding:0 10px;background:rgba(88,170,60,.17)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .indic,:root:not([data-theme="light"]) .tenho{background:rgba(70,150,60,.3);border-color:rgba(160,225,135,.85)}}
-:root[data-theme="dark"] .indic,:root[data-theme="dark"] .tenho{background:rgba(70,150,60,.3);border-color:rgba(160,225,135,.85)}
+.indic,.tenho{border:1.5px solid rgba(52,128,44,.85);border-radius:8px;padding:0 10px;background:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .indic,:root:not([data-theme="light"]) .tenho{background:transparent;border-color:rgba(160,225,135,.85)}}
+:root[data-theme="dark"] .indic,:root[data-theme="dark"] .tenho{background:transparent;border-color:rgba(160,225,135,.85)}
 .indic summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:9px 0;list-style:none}
 .indic summary::-webkit-details-marker{display:none}
 .indic>summary::after,.tenho>summary::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;opacity:.75}
@@ -626,7 +634,7 @@ td.src{text-align:left;font-size:12.5px;color:var(--muted)}
 td.mo{padding:5px 2px}
 td.mo i{display:block;height:14px;border-radius:3px}
 td.mo i.on{background:var(--leaf)}
-.curm{background:var(--soil-soft)}
+.curm{background:color-mix(in srgb,var(--sun) 30%,var(--surface))}th.curm{color:var(--ink)}
 td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
 .refs-d summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:6px}
 .refs-d summary::-webkit-details-marker{display:none}
@@ -786,9 +794,8 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 </svg><div class="brand-t">
       <span class="eyebrow">Planejador de quintal sintrópico e horta</span>
       <h1>Quintal Agroflorestal</h1></div></div>
-      <p>Informe as medidas, luz, rega e tipo de solo e escolha o que quer plantar. O app sugere espaçamento necessário entre plantas com base na agricultura sintrópica e monta o desenho, calendário para plantio e cuidados para cada fase do crescimento das espécies.</p>
+      <p>Planeje um quintal sintrópico com espécies nativas e endêmicas.</p>
       <p class="hero-short">Monte seu plantio com espaçamentos de base técnica.</p>
-      <p class="hero-free">Aplicativo de uso <strong>público</strong> e <strong>gratuito</strong>.<span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></p>
     </div>
 
   </header>
@@ -2157,7 +2164,7 @@ function renderCats(){
   const hCats=h;h='';
   {const cons=consorcios().filter(c=>!q||c.sp.some(i=>BYID[i]&&qn(BYID[i].n).includes(q)));
     if(cons.length&&S.modo!=='chuva'){const ids=new Set(S.sel);const nAll=cons.filter(c=>c.sp.every(i=>ids.has(i))).length;const open=!!q||!!(S.openCats||{}).parc;
-      h+=`<details class="cat cat-parc" data-k="parc"${open?' open':''}><summary>${catIco('parc')}<span class="cat-t">Parceiras <span class="cat-sub">consórcios com estudo</span></span><span class="cat-n">${nAll?`${nAll} de ${cons.length}`:cons.length}</span></summary><ul class="pc-list">`+cons.map(c=>{
+      h+=`<details class="cat cat-parc" data-k="parc"${open?' open':''}><summary>${catIco('parc')}<span class="cat-t">Plantas parceiras</span><span class="cat-n">${nAll?`${nAll} de ${cons.length}`:cons.length}</span></summary><ul class="pc-list">`+cons.map(c=>{
         const all=c.sp.every(i=>ids.has(i)),some=c.sp.some(i=>ids.has(i));const R=REFS[c.src];
         return `<li class="pc${all?' all':''}" title="${esc(c.t)}"><div class="pc-n">${c.sp.map(i=>BYID[i]?`<span class="${ids.has(i)?'on':''}">${esc(BYID[i].n)}</span>`:'').join('<i>+</i>')}</div><p class="pc-t">${esc(c.t)}${R&&R.n?`<sup class="ref">${R.n}</sup>`:''}</p><p class="pc-a">${esc(consArr(c.sp))}</p><div class="pc-act">${all?'<span class="cons-ok">✓ no seu plantio</span>':`<button type="button" class="btn cons-add" data-addcons="${c.sp.join(',')}">${some?'Completar consórcio':'Plantar consórcio'}</button>`}${consPot(c.sp).no?`<span class="pc-chao" title="${esc(consPot(c.sp).no.map(s=>s.n).join(' e '))}: plantar direto no chão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-soil" d="M2 17h20v5H2z"/><path class="g-line" d="M2 17h20"/><path class="g-stem" d="M12 17V9"/><path class="g-leaf" d="M12 12c-4 0-6-2-6-5 4 0 6 2 6 5z"/><path class="g-leaf" d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/><path class="g-root" d="M12 17v3M12 18l-2 2M12 18l2 2"/></svg>consórcio não recomendado para vasos</span>`:''}</div></li>`;}).join('')+
         COOP.filter(c=>c[2]<0).map(c=>`<li class="pc bad"><div class="pc-n"><span>${esc(BYID[c[0]].n)}</span><i>✕</i><span>${esc(BYID[c[1]].n)}</span></div><p class="pc-t">Não plantar juntas. ${esc(c[3])}${REFS[c[4]]?`<sup class="ref">${REFS[c[4]].n}</sup>`:''}</p></li>`).join('')+`</ul></details>`;}}
@@ -4618,8 +4625,8 @@ function anoNota(p,ano){
   if(ainda.length)t.push(`${anoIcoSvg('ainda')}<b>Ainda sem colheita:</b> ${esc(names(ainda))}.`);
   // plantas que não chegam a 1 ano: mostram a necessidade de replantar
   const curtas=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<12;});
-  const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `${s.n}: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
-  if(ano===1&&curtas.length)t.push(`${anoIcoSvg('rep')}<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${esc(rep_(curtas))}. No desenho, elas têm este sinal ${anoIcoSvg('rep')}.`);
+  const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `<b>${esc(s.n)}</b>: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
+  if(ano===1&&curtas.length)t.push(`${anoIcoSvg('rep')}<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${rep_(curtas)}. No desenho, elas têm este sinal ${anoIcoSvg('rep')}.`);
   if(fora.length)t.push(`<b>Ciclo já terminou</b> (aparecem apagadas): ${esc(names(fora))}. Elas são a fase inicial do sistema e ocupam o espaço enquanto as plantas de muitos anos crescem. Replante onde o canteiro ainda recebe sol; onde as árvores já fazem sombra, troque por plantas de meia-sombra.`);
   return `<p class="ano-n">${t.filter(Boolean).join(' ')} O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>`;
 }
@@ -4630,7 +4637,7 @@ function calendar(sel){
   let h=`<div class="tbl"><table class="cal"><thead><tr><th>Planta</th>${MESES.map((m,i)=>`<th class="${i+1===cm?'curm':''}">${m}</th>`).join('')}<th style="text-align:right">1ª colheita</th></tr></thead><tbody>`;
   rows.forEach(s=>{h+=`<tr><td>${esc(s.n)}</td>${MESES.map((m,i)=>`<td class="mo${i+1===cm?' curm':''}"><i class="${s.pl.includes(i+1)?'on':''}"></i></td>`).join('')}<td class="h">${esc(s.col)}</td></tr>`;});
   const nm=MESES.map((m,i)=>rows.filter(s=>s.pl.includes(i+1)).length),mx=Math.max(...nm);
-  h+=`</tbody><tfoot><tr><td>Plantas por mês</td>${nm.map((n,i)=>`<td class="${n===mx&&n>0?'mx':''}${i+1===cm?' curm':''}">${n}</td>`).join('')}<td></td></tr></tfoot></table></div><p class="hint">Faixas verdes: meses bons para plantar no Sudeste. A coluna destacada é o mês atual. A última linha conta quantas plantas do seu plano podem ir para a terra em cada mês; em destaque, o mês em que cabe o maior número. As árvores pegam melhor no início das chuvas, de outubro a março.</p>`;
+  h+=`</tbody><tfoot><tr><td>Plantas por mês</td>${nm.map((n,i)=>`<td class="${n===mx&&n>0?'mx':''}${i+1===cm?' curm':''}">${n}</td>`).join('')}<td></td></tr></tfoot></table></div><p class="hint" aria-label="Legenda do calendário de plantio"><b>Legenda do calendário de plantio:</b> faixas verdes são os meses bons para plantar no Sudeste. A coluna destacada é o mês atual. A última linha conta quantas plantas do seu plano podem ir para a terra em cada mês; em destaque, o mês em que cabe o maior número. As árvores pegam melhor no início das chuvas, de outubro a março.</p>`;
   h+=linhaColheitas(sel);
   return h;
 }
@@ -4837,9 +4844,8 @@ function update(fromInput){
     h+=`</section>`;}
   }
   const vf=verif(p);
-  if(adv.length||agora.length||vf){
+  if(adv.length||vf){
     h+=`<section class="panel" aria-labelledby="t-av"><h2 id="t-av">${vf?'Verificação do plano':'Ajustes e sugestões'}</h2>${vf}`;
-    if(agora.length)h+=`<div class="field"><h3>Bom para plantar em ${MESES_L[cm-1]}</h3><div class="now">${agora.map(s=>`<span>${esc(s.n)}</span>`).join('')}</div></div>`;
     if(adv.length)h+=`<ul class="notes">`+adv.map(a=>`<li class="note ${a.k}"><span class="tag">${a.k==='warn'?'Atenção':a.k==='tip'?'Sugestão':'Observe'}</span><div class="body"><span>${esc(a.t)}</span>${a.add&&a.add.length?`<div class="acts">${a.add.map(i=>`<button type="button" data-addsp="${i}">+ ${esc(BYID[i].n)}</button>`).join('')}</div>`:''}</div></li>`).join('')+`</ul>`;
     if(S.modo==='chao'&&aguaGeo())h+=nascBox();
     h+=`</section>`;
