@@ -976,6 +976,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 
     <div class="col" id="out"></div>
   </div>
+  <details class="refs-all" id="referencias"><summary>Referências <span id="refsN"></span></summary><ol class="refs" id="refsAll"></ol></details>
   <footer class="credit">
     <span>Desenvolvido por <b>Mariana Coan</b> em outubro de 2026</span>
     <a href="https://www.marianacoan.com" target="_blank" rel="noopener">www.marianacoan.com</a>
@@ -999,7 +1000,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
     <li><b>Nascente com agrofloresta:</b> outras plantas usadas pela Embrapa Cerrados na recuperação de nascentes com agrofloresta.</li>
     <li><b>Jardim de chuva e bordas úmidas:</b> ervas e arbustos que seguram e filtram a enxurrada antes que ela chegue à água.</li>
   </ul>
-  <p class="zd-f">Antes de plantar perto de uma nascente, observe o terreno: solo sempre encharcado, alagamento de vez em quando ou só úmido. Isso define o que aguenta cada lugar. Fonte: Pinheiro, M. B., FAU-USP, 2017; Embrapa Cerrados.</p>
+  <p class="zd-f">Antes de plantar perto de uma nascente, observe o terreno: solo sempre encharcado, alagamento de vez em quando ou só úmido. Isso define o que aguenta cada lugar. Fontes: Pinheiro<sup class="ref">15</sup> e Embrapa Cerrados<sup class="ref">18</sup>.</p>
 </dialog>
 <nav class="mtabs" id="mtabs" aria-label="Partes do app">
   <button type="button" data-mt="espaco"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 12h17M12 5v14"/></svg><span>Espaço</span></button>
@@ -1067,7 +1068,7 @@ function renderIndic(){
     h+=`</div>`;});
   h+=`<ul class="ind-l">${sel.map(x=>`<li><b>${esc(x[1])}</b> <i>${esc(x[2])}</i>: ${esc(x[3])}.</li>`).join('')}</ul>`;
   const R1=REFS.EC62,R2=REFS.UFSC;
-  h+=`<details class="ind-d"><summary>Leia antes de usar · fontes</summary><p class="ind-n">São pistas, não diagnóstico: valem quando a planta aparece em quantidade e espalhada. Para ter certeza, faça uma análise de solo. Fontes: <a href="${R1.u}" target="_blank" rel="noopener">Embrapa Hortaliças, 2008</a> e <a href="${R2.u}" target="_blank" rel="noopener">Oficinas Agroecológicas UFSC/Embrapa</a>.</p></details></div>`;
+  h+=`<details class="ind-d"><summary>Leia antes de usar · fontes</summary><p class="ind-n">São pistas, não diagnóstico: valem quando a planta aparece em quantidade e espalhada. Para ter certeza, faça uma análise de solo. Fontes: <a href="${R1.u}" target="_blank" rel="noopener">Embrapa Hortaliças, 2008</a><sup class="ref">${R1.n}</sup> e <a href="${R2.u}" target="_blank" rel="noopener">Oficinas Agroecológicas UFSC/Embrapa</a><sup class="ref">${R2.n}</sup>.</p></details></div>`;
   $('indicRes').innerHTML=h;
 }
 // Foto ao passar o mouse: miniatura da Wikipédia (pt, depois en), buscada só quando pedida.
@@ -1220,7 +1221,7 @@ ${dl([['Estrato',`${EST[s.e]}: ${SIG_N[s.e]}º de 5 estratos, contando de baixo<
   s.tox?['Cuidado','Tóxica em parte ou em dose alta; longe de crianças e animais.']:null])}`;
   const meses=s.pl&&s.pl.length===12?'O ano todo':(s.pl||[]).map(m=>MESES[m-1]).join(', ');
   const pla=`${dl([['Quando',esc(meses)+(arv?'. Árvores pegam melhor no começo das chuvas.':'')],
-  s.el?['Espaçamento',`${fmt(s.el)} m entre linhas e ${fmt(s.ep)} m entre plantas${R&&R.t?`<span class="fi-m fi-x">Fonte: ${esc(R.t)}</span>`:''}`]:null,
+  s.el?['Espaçamento',`${fmt(s.el)} m entre linhas e ${fmt(s.ep)} m entre plantas${R&&R.n?`<sup class="ref">${R.n}</sup>`:''}`]:null,
   ['Vaso',s.v>0?`pelo menos ${fmt(s.v)} L`:'não indicada para vaso'],
   arv?['Berço',`Em forma de bacia, 2 a 3 vezes a largura do torrão, com as paredes arranhadas.${pt>=8?' Plantada no chão, uma árvore deste porte pede berço de pelo menos 60 cm de profundidade.':''}`]:null,
   arv?['Colo','No nível do solo ou um pouco acima, nunca enterrado.']:null])}${calMini(s)}${semLink(s.id,'Como produzir mudas desta planta')?`<p>${semLink(s.id,'Como produzir mudas desta planta')}</p>`:''}`;
@@ -1310,6 +1311,7 @@ const REFS={
  SV11:{n:41,t:'Scrok, G. J.; Varassin, I. G. Biologia reprodutiva e polinização em Aechmea distichantha. Acta Botanica Brasilica 25(3): 571–576, 2011.',u:'https://doaj.org/article/ff8474d7c3224cd08ee5807f074581d1'},
  FM23:{n:42,t:'Freitas, G. V.; Moura, R. B. Embebição de sementes de Alcantarea imperialis sob duas condições de luminosidade. Vértices 25(1), 2023; e Inhotim, ficha da bromélia-imperial.',u:'https://editoraessentia.iff.edu.br/index.php/vertices/article/download/17186/18094/53438'},
  RS21:{n:43,t:'Rebello, J. F. S.; Sakamoto, D. G. Agricultura sintrópica segundo Ernst Götsch. São Paulo: Reviver, 2021 (estratos e sombra de cada andar).'},
+ PORT300:{n:46,t:'Brasil. Ministério do Meio Ambiente e Mudança do Clima. Portaria GM/MMA nº 300, de 13 de dezembro de 2022: Lista Nacional de Espécies Ameaçadas de Extinção.'},
  MMA:{n:45,t:'Brasil. Ministério do Meio Ambiente e Mudança do Clima. Manual técnico de plantio de árvores urbanas. Brasília: MMA, 2026 (berço, porte, 70% de nativas, poda).'},
  LOC:{n:44,t:'Locatelli, M. M. A Mata Atlântica cabe em um jardim? O papel do paisagismo ecológico para a conservação da biodiversidade. Tese, ESALQ-USP, 2024.',u:'https://www.teses.usp.br/teses/disponiveis/11/11150/tde-05022024-113554/publico/Marcela_Minatel_Locatelli_versao_revisada.pdf'}
 };
@@ -2021,7 +2023,7 @@ let invSel=null;
 function renderInv(){
   $('invList').innerHTML=INV_GRUPOS.map(([g,L])=>`<p class="inv-g">${g}</p><div class="chips">${L.map(x=>`<button type="button" class="chip" data-inv="${x[0]}" aria-pressed="${invSel===x[0]}">${INV_IC}${esc(x[1])}</button>`).join('')}</div>`).join('');
   const x=INV_ALL.find(i=>i[0]===invSel);$('invRes').innerHTML=x?invCard(x):'';
-  $('invFonte').innerHTML=`Fonte: <a href="${REFS.SPINV.u}" target="_blank" rel="noopener">Prefeitura de São Paulo, Portaria Conjunta SVMA/SMSUB nº 1/2025, Anexo I</a>. A Portaria proíbe essas espécies em plantios e compensações da prefeitura; em jardins particulares, é uma recomendação. Potencial de invasão segundo a lista. Origem segundo o <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Plants of the World Online (Kew)</a>.`;
+  $('invFonte').innerHTML=`Fonte: <a href="${REFS.SPINV.u}" target="_blank" rel="noopener">Prefeitura de São Paulo, Portaria Conjunta SVMA/SMSUB nº 1/2025, Anexo I</a><sup class="ref">${REFS.SPINV.n}</sup>. A Portaria proíbe essas espécies em plantios e compensações da prefeitura; em jardins particulares, é uma recomendação. Potencial de invasão segundo a lista. Origem segundo o <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Plants of the World Online (Kew)</a>.`;
 }
 function invBusca(){
   const q=$('busca').value.trim().toLowerCase();const el=$('invBusca');
@@ -2595,7 +2597,7 @@ function nascBox(){return `<details class="nasc"><summary><svg class="nasc-ic" v
 <li><b>Enriqueça onde há pouca planta nativa</b>: mudas, sementes, estacas (cana-do-brejo) ou rizomas (taioba). Se a nascente puder produzir, use hortaliças, medicinais e ornamentais que aguentam solo encharcado, como taioba, inhame e gengibre.</li>
 <li><b>Monte núcleos de fertilidade</b>: mudas de árvores, bananeira, estacas e sementes junto com plantas de comer. Com pouca mão de obra, basta semear as árvores junto com rizomas ou estacas.</li>
 <li><b>Manejo contínuo</b>: capina seletiva, cortando sempre o capim, sobretudo o exótico que pega fogo fácil. Pode as árvores que já existem só o bastante para as novas se firmarem. Deixe o material roçado e podado em leiras ou em volta das mudas. Abra aceiros; se possível, um aceiro vivo com plantas que seguram o fogo.</li></ol>
-<details class="ind-d nasc-d"><summary>Plantas citadas e fonte</summary><p>Plantas citadas para nascentes, todas no grupo “Beira d’água e nascentes”: ingá, juçara, jenipapo, buriti, capororoca, pinha-do-brejo, landim (guanandi), sangra-d’água, quaresmeira e pau-pombo (peito-de-pombo), além de bananeira, taioba, inhame, gengibre e cana-do-brejo (cana-de-macaco). A quaresmeira do app é a da Mata Atlântica; a fonte não diz qual espécie usou. A experiência é do Cerrado, com solo encharcado, pouco aerado e às vezes muito ácido. Fonte: <a href="${REFS.ID38.u}" target="_blank" rel="noopener">Embrapa Cerrados, a partir de Miccolis et al., 2016</a>.</p></details></details>`;}
+<details class="ind-d nasc-d"><summary>Plantas citadas e fonte</summary><p>Plantas citadas para nascentes, todas no grupo “Beira d’água e nascentes”: ingá, juçara, jenipapo, buriti, capororoca, pinha-do-brejo, landim (guanandi), sangra-d’água, quaresmeira e pau-pombo (peito-de-pombo), além de bananeira, taioba, inhame, gengibre e cana-do-brejo (cana-de-macaco). A quaresmeira do app é a da Mata Atlântica; a fonte não diz qual espécie usou. A experiência é do Cerrado, com solo encharcado, pouco aerado e às vezes muito ácido. Fonte: <a href="${REFS.ID38.u}" target="_blank" rel="noopener">Embrapa Cerrados, a partir de Miccolis et al., 2016</a><sup class="ref">${REFS.ID38.n}</sup>.</p></details></details>`;}
 // árvores que podem passar o começo da vida em vaso: tempo de muda no viveiro segundo as fontes das fichas
 const VASO_TEMP={"pequi": "cerca de 8 meses", "mangaba": "4 a 6 meses", "jatobacerrado": "cerca de 3 meses", "mamacadela": "5 a 7 meses", "barbatimao": "até 12 meses", "faveira": "até 12 meses", "pauterra": "cerca de 10 meses", "pimentamacaco": "9 a 11 meses", "lobeira": "cerca de 1 ano"};const VT_L=20;
 const potSel=sel=>sel.map(s=>!s.v&&VASO_TEMP[s.id]?Object.assign({},s,{v:VT_L,arv:0,e:'M',h:1,_temp:1}):s);
@@ -4900,6 +4902,25 @@ $('out').addEventListener('click',e=>{
   new MutationObserver(()=>{if(cur){const id=cur;cur=null;set(id);}}).observe(O,{childList:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;S.mtab=b.dataset.mt;save();mtabSync();window.scrollTo(0,0);update();});
 try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
+
+// referências: todas as fontes do app numa lista no fim da página; cada sobrescrito leva à sua referência
+{const L=Object.values(REFS).filter(v=>v.n>0).sort((a,b)=>a.n-b.n);
+ $('refsAll').innerHTML=L.map(v=>`<li id="ref-${v.n}" value="${v.n}">${esc(v.t)}${v.u?` <a href="${v.u}" target="_blank" rel="noopener">Abrir</a>`:''}</li>`).join('');$('refsN').textContent=`(${L.length})`;
+ // citações escritas no texto viram sobrescrito
+ const CIT=[['(Rebello e Sakamoto, 2021; Locatelli, 2024)',['RS21','LOC'],''],['(Rebello e Sakamoto, 2021)',['RS21'],''],['(MMA, 2026)',['MMA'],''],['(Prefeitura de SP, 2025)',['SPINV'],''],['(Prefeitura, 2025)',['SPINV'],''],['(Acta Bot. Bras., 2015)',['ABB'],''],['(Pinheiro, 2017)',['MBP'],''],['Pinheiro (2017)',['MBP'],'Pinheiro'],['Portaria MMA nº 300/2022',['PORT300'],'Portaria MMA nº 300/2022']];
+ const supA=ns=>ns.map(n=>`<a href="#ref-${n}" aria-label="Referência ${n}">${n}</a>`).join(',');
+ const fora=el=>el.closest('a,button,summary,script,style,svg,textarea,title,sup,#refsAll');
+ function citaTexto(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.length>8&&n.parentElement&&!fora(n.parentElement)&&CIT.some(c=>n.data.includes(c[0]))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+   const nos=[];while(w.nextNode())nos.push(w.currentNode);
+   nos.forEach(n=>{let html=esc(n.data);CIT.forEach(([t,ks,keep])=>{const tt=esc(t);if(html.includes(tt))html=html.split(tt).join(`${keep?esc(keep):''}<sup class="ref">${supA(ks.map(k=>REFS[k].n))}</sup>`).replace(/ <sup class="ref">/g,'<sup class="ref">');});
+     const sp=document.createElement('span');sp.innerHTML=html;n.replaceWith(...sp.childNodes);});}
+ function ligaSup(root){(root.matches&&root.matches('sup.ref')?[root]:[...root.querySelectorAll('sup.ref')]).forEach(sp=>{if(sp.dataset.lk||sp.closest('a,button,summary'))return;sp.dataset.lk='1';if(sp.querySelector('a'))return;
+   const ns=sp.textContent.split(/[,\s]+/).filter(x=>/^\d+$/.test(x));if(ns.length)sp.innerHTML=supA(ns);});}
+ const varre=r=>{if(r.nodeType!==1)return;citaTexto(r);ligaSup(r);};
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(varre))).observe(document.body,{childList:true,subtree:true});
+ setTimeout(()=>varre(document.body),0);
+ document.addEventListener('click',e=>{const a=e.target.closest('sup.ref a[href^="#ref-"]');if(!a)return;e.preventDefault();const li=document.getElementById(a.getAttribute('href').slice(1));if(!li)return;
+   const d=$('referencias');d.open=true;li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('ref-hl');void li.offsetWidth;li.classList.add('ref-hl');});}
 update();
 })();
 </script>
@@ -4936,6 +4957,14 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .calc-l{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}.calc-l li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .calc-l button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline dotted var(--leaf) 2px;text-underline-offset:3px;min-height:32px}
 .calc-c{margin:4px 0;padding-left:20px}.calc-c li{margin:4px 0}
+.refs-all{margin:18px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.refs-all>summary{cursor:pointer;font-family:var(--f-display,Georgia,serif);font-size:20px;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+.refs-all>summary::-webkit-details-marker{display:none}.refs-all>summary::before{content:'›';font-size:20px;transition:transform .15s;color:var(--leaf)}.refs-all[open]>summary::before{transform:rotate(90deg)}
+.refs-all>summary span{font-family:var(--f-body,system-ui);font-size:14px;color:var(--muted)}
+.refs-all .refs{margin-top:8px}.refs-all li{scroll-margin:80px}
+.ref-hl{animation:refhl 2.4s ease-out}@keyframes refhl{0%,40%{background:var(--pc-bg)}100%{background:transparent}}
+sup.ref a{color:var(--leaf);text-decoration:none;font-weight:700;padding:0 1px}sup.ref a:hover{text-decoration:underline}
+
 
 </style>
 <script>
