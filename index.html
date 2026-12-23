@@ -4420,7 +4420,7 @@ const POTH={inhame:[60,120],gengibre:[50,100],canademacaco:[40,80],marantacinza:
  alface:[15,30],rucula:[20,40],cenoura:[20,40],beterraba:[25,40],couve:[50,100],tomate:[100,180],berinjela:[60,120],pimenta:[40,80],quiabo:[100,180],batatadoce:[20,40],taioba:[60,120],orapronobis:[100,200],majorgomes:[30,60],cariru:[30,60],jambu:[20,40],mangarito:[30,50],araruta:[60,120],coentropara:[15,30],physalis:[50,100],jurubeba:[100,200],mandioca:[150,250],caruru:[40,100],
  begonia:[40,80],begoniaprateada:[30,60],samambaia:[30,60],canaindia:[80,150],heliconia:[80,150],dyckia:[20,40],amendoim:[10,20],maravilha:[50,100],assapeixe:[100,200],
  acerola:[150,250],limao:[150,250],mexerica:[150,250],pitanga:[150,250],araca:[150,250],jabuticaba:[150,250],goiaba:[150,250],cafe:[100,200],cereja:[150,250],cabeludinha:[150,200],nespera:[150,250],caqui:[150,250],abacaxi:[60,100]};
-function potRange(s){if(POTH[s.id])return POTH[s.id];if(s.arv)return [100,Math.min(250,Math.round((s.pt||4)*40))];const h=Math.round((s.h||DEF_SP[s.e].h)*100);return [Math.max(10,Math.round(h*.5)),h];}
+function potRange(s){if(s._temp)return [20,40];if(POTH[s.id])return POTH[s.id];if(s.arv)return [100,Math.min(250,Math.round((s.pt||4)*40))];const h=Math.round((s.h||DEF_SP[s.e].h)*100);return [Math.max(10,Math.round(h*.5)),h];}
 const cmTxt=r=>`${r[0]}–${r[1]} cm`;
 function potPlantH(s){return potRange(s)[1]/100;}
 // trepadeiras: tutor, tripé de bambu ou espaldeira, com a rama enrolada
