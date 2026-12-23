@@ -459,6 +459,7 @@ a.sm-i:hover{border-color:var(--leaf)}
 .e-can{fill:none;stroke:var(--soil);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .e-drop circle{fill:var(--leaf);opacity:.6}
 .und{font-weight:400;color:var(--leaf)}
+.sp-n{font-weight:700;color:var(--leaf)}
 .und-lab{fill:var(--leaf)}
 .sun-ico circle{fill:var(--sun)}.sun-ico line{stroke:var(--sun);stroke-width:2;stroke-linecap:round}
 .sun-ray{fill:none;stroke:var(--sun);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -4594,7 +4595,7 @@ function linhaColheitas(sel){
 // verificação do plano: cada item conferido com os dados do app
 function verif(p){
   const sel=p.sel;if(!sel.length||S.modo==='chuva')return '';
-  const names=a=>a.map(s=>s.n).join(', ');const it=[];const cm=new Date().getMonth()+1;
+  const names=SPN;const it=[];const cm=new Date().getMonth()+1;
   const sombra=S.sol==='P'?sel.filter(s=>!s.sol.includes('P')):[];const fracos=sel.filter(s=>!s.sol.includes(S.sol)&&!sombra.includes(s));
   it.push(fracos.length?['warn','Luz',`${names(fracos)}: ${fracos.length>1?'pedem':'pede'} mais sol do que o espaço recebe.`]:sombra.length?['obs','Luz',`${names(sombra)}: ${sombra.length>1?'preferem':'prefere'} meia-sombra; plante à sombra das maiores.`]:['ok','Luz','Todas combinam com o sol do espaço.']);
   if(S.modo==='chao'){const nc=(p.naoCoube||[]).concat(p.dropped||[]);const grandes=sel.filter(s=>(s.pt||0)>=8&&!(p.dropped||[]).includes(s));
@@ -4611,7 +4612,7 @@ function verif(p){
   if(S.modo==='chao'&&p.lines&&p.lines.length)it.push(sel.some(s=>s.adubo)?['ok','Adubação verde','Tem adubadeira para podar e cobrir o solo.']:['obs','Adubação verde','Falta uma adubadeira, como guandu ou crotalária.']);
   {const tx=sel.filter(s=>s.tox||s.id==='mastruz');if(tx.length)it.push(['obs','Cuidado',`${names(tx)}: tóxica em parte ou em dose alta; longe de crianças e animais.`]);}
   const ico={ok:'✓',warn:'!',obs:'i'};
-  return `<ul class="verif" aria-label="Verificação do plano">${it.map(([k,l,x])=>`<li class="${k}"><span class="vi" aria-hidden="true">${ico[k]}</span><div><b>${l}</b><span>${esc(x)}</span></div></li>`).join('')}</ul>`;
+  return `<ul class="verif" aria-label="Verificação do plano">${it.map(([k,l,x])=>`<li class="${k}"><span class="vi" aria-hidden="true">${ico[k]}</span><div><b>${l}</b><span>${spHtml(x)}</span></div></li>`).join('')}</ul>`;
 }
 // ano 1, 3 e 10 na vista de cima: o que ainda está no sistema e o que já produz
 // ícones do Ano 1/3/10, desenhados numa caixa de 24 centrada em 0: já produz (fruto), ainda sem colheita (ampulheta), replantar (seta circular)
@@ -4623,21 +4624,24 @@ function anoIco(k){
 }
 const anoIcoSvg=(k,t)=>`<svg class="ai-ic" viewBox="-12 -12 24 24" aria-hidden="true">${anoIco(k)}</svg>`;
 const anoIcoG=(k,x,y,r,t)=>`<g class="ai-g" transform="translate(${x} ${y}) scale(${(r/11).toFixed(3)})">${anoIco(k)}<title>${t}</title></g>`;
+// nomes de espécies em destaque nos textos do plano
+function SPN(a){return a.map(s=>'\u0001'+s.n+'\u0002').join(', ');}
+function spHtml(x){return esc(x).replace(/\u0001/g,'<span class="sp-n">').replace(/\u0002/g,'</span>');}
 function anoNota(p,ano){
-  const sel=p.sel,names=a=>a.map(s=>s.n).join(', ');
+  const sel=p.sel,names=SPN;
   const fora=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;});
   const lenhosas=sel.filter(s=>isTree(s)||isMed(s));
   const prod=lenhosas.filter(s=>s.d>0&&s.d<=ano*365&&!fora.includes(s)),ainda=lenhosas.filter(s=>s.d>ano*365);
   const t=[];
   if(ano<10)t.push(sel.some(isTree)?'Árvores ainda jovens: o círculo tracejado mostra o tamanho aproximado da copa adulta.':'');
   else if(sel.some(isTree))t.push('Copas adultas, no tamanho aproximado usado na vista 3D. Onde elas cobrem os canteiros, leve a horta de sol para onde ainda bate luz.');
-  if(prod.length)t.push(`${anoIcoSvg('prod')}<b>Já produzem:</b> ${esc(names(prod))}.`);
-  if(ainda.length)t.push(`${anoIcoSvg('ainda')}<b>Ainda sem colheita:</b> ${esc(names(ainda))}.`);
+  if(prod.length)t.push(`${anoIcoSvg('prod')}<b>Já produzem:</b> ${spHtml(names(prod))}.`);
+  if(ainda.length)t.push(`${anoIcoSvg('ainda')}<b>Ainda sem colheita:</b> ${spHtml(names(ainda))}.`);
   // plantas que não chegam a 1 ano: mostram a necessidade de replantar
   const curtas=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<12;});
-  const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `<b>${esc(s.n)}</b>: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
+  const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `<span class="sp-n">${esc(s.n)}</span>: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
   if(ano===1&&curtas.length)t.push(`${anoIcoSvg('rep')}<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${rep_(curtas)}. No desenho, elas têm este sinal ${anoIcoSvg('rep')}.`);
-  if(fora.length)t.push(`<b>Ciclo finalizado:</b> ${esc(names(fora))} (aparecem apagadas). Elas são a fase inicial do sistema e ocupam o espaço enquanto as plantas de muitos anos crescem. Replante onde o canteiro ainda recebe sol; onde as árvores já fazem sombra, troque por plantas de meia-sombra.`);
+  if(fora.length)t.push(`<b>Ciclo finalizado:</b> ${spHtml(names(fora))} (aparecem apagadas). Elas são a fase inicial do sistema e ocupam o espaço enquanto as plantas de muitos anos crescem. Replante onde o canteiro ainda recebe sol; onde as árvores já fazem sombra, troque por plantas de meia-sombra.`);
   return `<p class="ano-n">${t.filter(Boolean).join(' ')} O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>`;
 }
 
@@ -4654,7 +4658,7 @@ function calendar(sel){
 
 function manejo(p){
   const sel=p.sel;const has=id=>sel.some(s=>s.id===id);
-  const names=a=>a.map(s=>s.n).join(', ');
+  const names=SPN;
   const ph=[];
   ph.push(['Antes de plantar',S.modo==='vaso'?['Use substrato com 2 partes de terra, 1 de composto e 1 de areia, e confira os furos de drenagem.','Cubra a superfície com uma camada fina de palha ou folhas secas.']:['Nos canteiros, afofe a terra até 20–30 cm e misture composto ou esterco curtido.','Cubra os canteiros com 10 cm de palha, folhas secas ou grama cortada. O solo coberto segura água e alimenta a vida do solo.','Plante tudo junto, no mesmo dia: árvores, adubadeiras e horta.'].concat(S.modo==='chao'&&p.trees.some(t=>(t.pt||0)>=8)?[`Para as árvores maiores (${names(p.trees.filter(t=>(t.pt||0)>=8))}), abra um berço em forma de bacia com pelo menos 60 cm de profundidade e 2 a 3 vezes a largura do torrão, com as paredes arranhadas. Plante com o colo da muda no nível do solo, nunca enterrado (MMA, 2026).`]:[]).concat(S.solo==='umido'?['Se a água ficar parada por muitos dias, faça montinhos (camalhões) de 30–40 cm e plante em cima.']:S.solo==='seco'?['Em solo pobre ou pedregoso, abra covas menores, encha com composto e mantenha palha grossa por cima.']:[])]);
   ph.push(['Primeiras semanas',['Regue todo dia nas duas primeiras semanas, de manhã cedo ou no fim da tarde.'].concat(S.agua==='dificil'?['Com pouca água, regue no pé da planta e reforce a palha.']:[])]);
@@ -4681,7 +4685,7 @@ function manejo(p){
   if(lo.length)d.push(`Fase das árvores maiores: ${names(lo)}.`);
   if(p.trees.length){d.push('Poda na agricultura sintrópica: a poda faz parte do manejo. Ela abre luz para os andares de baixo, renova o crescimento e o material picado volta ao solo como cobertura e adubo (Rebello e Sakamoto, 2021).');d.push('Poda no manual de árvores urbanas do MMA: só poda de formação, quando necessária, e nunca poda drástica, como cortar o topo ou tirar grande parte da copa, porque isso encurta a vida da árvore e favorece pragas (MMA, 2026). Em calçadas e áreas públicas, vale esta regra.');}
   if(d.length)ph.push(['3 anos ou mais',d]);
-  return `<ol class="phases">`+ph.map(([t,l])=>`<li class="phase"><h4>${t}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')+`</ol>`+(S.modo==='chao'&&p.trees.length?guiaMuda():'');
+  return `<ol class="phases">`+ph.map(([t,l])=>`<li class="phase"><h4>${t}</h4><ul>${l.map(x=>`<li>${spHtml(x)}</li>`).join('')}</ul></li>`).join('')+`</ol>`+(S.modo==='chao'&&p.trees.length?guiaMuda():'');
 }
 // passo a passo do plantio de mudas de árvore (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: Figura 7, seções 3.5, 5 e 6, Quadro 14)
 function guiaMuda(){
