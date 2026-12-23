@@ -1730,15 +1730,15 @@ const SECO={
 };
 // cooperação documentada entre plantas (v=1 coopera, v=-1 evitar lado a lado)
 const COOP=[
- ['alface','cenoura',1,'Fileiras alternadas produziram de 1,6 a 2,95 vezes mais que as duas em canteiros separados (UET).','C1'],
- ['couve','alface',1,'Consórcio com UET 1,42: rende 42% a mais que as duas separadas.','C3'],
- ['couve','cebolinha',1,'Parte do consórcio triplo couve + alface + cebolinha, com UET 2,04.','C3'],
- ['alface','cebolinha',1,'Parte do consórcio triplo couve + alface + cebolinha, com UET 2,04.','C3'],
+ ['alface','cenoura',1,'Fileiras alternadas produziram de 1,6 a 2,95 vezes mais que as duas em canteiros separados.','C1'],
+ ['couve','alface',1,'Rende 42% a mais que as duas plantadas separadas.','C3'],
+ ['couve','cebolinha',1,'Parte do consórcio triplo couve + alface + cebolinha, que rende o dobro das três separadas.','C3'],
+ ['alface','cebolinha',1,'Parte do consórcio triplo couve + alface + cebolinha, que rende o dobro das três separadas.','C3'],
  ['alface','manjericao',1,'O manjericão produz mais biomassa ao lado da alface.','C4'],
  ['alface','hortela',1,'Consórcio viável e mais eficiente que o cultivo solteiro.','C2'],
  ['cenoura','hortela',1,'A cenoura teve o maior rendimento entre os consórcios testados.','C2'],
  ['tomate','manjericao',1,'Menos frutos perdidos por pragas e menos mosca-branca. Dê mais espaço ao tomate.','C5'],
- ['milho','feijaocorda',1,'UET de 1,9 a 2,6; o melhor arranjo foi 2 fileiras de milho para 2 de feijão.','C6'],
+ ['milho','feijaocorda',1,'Rende de 1,9 a 2,6 vezes o que as duas renderiam separadas; o melhor arranjo foi 2 fileiras de milho para 2 de feijão.','C6'],
  ['cenoura','manjericao',-1,'Foi o pior consórcio para o manjericão. Evite os dois lado a lado.','C4'],
  ['banana','mandioca',1,'No arranjo agroflorestal da Embrapa, a mandioca é plantada ao longo das linhas de bananeira.','E16'],
  ['banana','jucara',1,'No arranjo da Embrapa, palmeiras como o açaí, parente da juçara, ficam entre as bananeiras, que sombreiam a palmeira jovem.','E16'],
@@ -3793,7 +3793,7 @@ function capAlert(p){
 function consorcios(){
   const list=[];const done=new Set();
   const tri=['couve','alface','cebolinha'];
-  list.push({sp:tri,t:'Consórcio triplo com UET 2,04: rende o dobro das três plantas em canteiros separados. Só couve e alface já dá UET 1,42.',src:'C3'});
+  list.push({sp:tri,t:'Consórcio triplo: rende o dobro das três plantas em canteiros separados. Só couve e alface já rendem 42% a mais.',src:'C3'});
   ['alface|cebolinha','alface|couve','cebolinha|couve'].forEach(k=>done.add(k));
   COOP.forEach(c=>{if(c[2]<=0||c[4]==='L')return;const k=[c[0],c[1]].sort().join('|');if(done.has(k))return;done.add(k);list.push({sp:[c[0],c[1]],t:c[3],src:c[4]});});
   return list;
@@ -3832,7 +3832,7 @@ function coopPanel(p){
     const pairs=[];for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const c=coop(g[i].id,g[j].id);if(c){pairs.push(c);used.add(c.src);}}
     let c=pairs.sort((a,b)=>(a.src==='L')-(b.src==='L'))[0];
     const gid=g.map(x=>x.id).sort().join();
-    if(gid==='alface,cebolinha,couve')c={t:'Consórcio triplo com UET 2,04: rende o dobro das três plantas em canteiros separados.',src:'C3'};
+    if(gid==='alface,cebolinha,couve')c={t:'Consórcio triplo: rende o dobro das três plantas em canteiros separados.',src:'C3'};
     const ic=(p.interc||[]).find(x=>x.g===g);
     const how=ic?`intercaladas na mesma fileira: ${ic.steps.slice(0,g.length===2?1:g.length).map(([a,b2,d])=>`${esc(a.n)} → ${esc(b2.n)} a cada ${cm_(d)}`).join(', ')}; fileiras a ${cm_(ic.rowGap)} uma da outra, desencontradas`:'no mesmo canteiro';
     good+=`<li class="note tip"><span class="tag">Junto</span><div class="body"><span><b>${g.map(s=>esc(s.n)).join(' + ')}</b> ${how}.</span><span class="hint">${esc(c.t)}${refN(c.src)}</span></div></li>`;
@@ -3874,7 +3874,7 @@ function coopPanel(p){
   const CI={ok:'<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/><path d="M10.5 12.2l1.4 1.4 2.6-2.8"/>',bad:'<circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',none:'<circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5" stroke-dasharray="2.4 2.2"/>',sug:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/><circle cx="7.5" cy="7.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>'};
   const sec=(cls,t,d,body)=>body?`<div class="coop-sec ${cls}"><h3><svg class="cs-ic" viewBox="0 0 24 24" aria-hidden="true">${CI[cls]||''}</svg>${t}</h3>${d?`<p class="hint">${d}</p>`:''}<ul class="notes">${body}</ul></div>`:'';
   const refs=[...used].filter(k=>REFS[k]&&REFS[k].n).sort((a,b)=>REFS[a].n-REFS[b].n).map(k=>`<li value="${REFS[k].n}">${esc(REFS[k].t)} <a href="${REFS[k].u}" target="_blank" rel="noopener">Abrir</a></li>`).join('');
-  return `<section class="panel" aria-labelledby="t-coop"><h2 id="t-coop">Consórcios e cooperação <button type="button" class="zinfo" data-ibox="coopinfo" aria-expanded="false" aria-controls="coopinfo" aria-label="Como o app usa os consórcios" title="O que é isso?">i</button></h2><p class="hint ibox" id="coopinfo" hidden>O app intercala, nos canteiros e nas linhas de árvores, as plantas que cooperam entre si. UET (uso eficiente da terra) acima de 1 indica que o consórcio produz mais do que as mesmas plantas em canteiros separados.</p>
+  return `<section class="panel" aria-labelledby="t-coop"><h2 id="t-coop">Consórcios e cooperação <button type="button" class="zinfo" data-ibox="coopinfo" aria-expanded="false" aria-controls="coopinfo" aria-label="Como o app usa os consórcios" title="O que é isso?">i</button></h2><p class="hint ibox" id="coopinfo" hidden>O app intercala, nos canteiros e nas linhas de árvores, as plantas que cooperam entre si. Os ganhos de produção vêm dos estudos indicados pelos números sobrescritos.</p>
   ${sec('ok','Cooperam entre si','',good)}
   ${sec('bad','Não podem ser plantadas juntas','Há estudo mostrando que uma prejudica a outra.',badR)}
   ${sec('none','Sem cooperação conhecida','Não há estudo nem indicação nas suas listas de que se ajudem ou se prejudiquem. Podem ficar lado a lado, mas o ideal é intercalar uma planta que coopere com as duas.',noneR)}
@@ -5028,8 +5028,9 @@ update();
 .guia-muda[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .guia-muda[open]{padding-bottom:12px}
 .gm-ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gm-passos{margin:10px 0 0;padding-left:22px}.gm-passos li{margin:4px 0}.gm-passos b{display:block}
-.gm-h{font-size:15px;margin:14px 0 4px}.gm-l{margin:0;padding-left:20px}.gm-l li{margin:3px 0}
+.gm-passos,.gm-l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:var(--ink)}.gm-passos{margin-top:10px}.gm-passos li,.gm-l li{margin:0}
+.gm-passos b,.gm-l b{font-weight:700}.gm-passos b::after{content:". "}
+.gm-h{margin:14px 0 6px;font-family:var(--f-display);font-weight:400;font-size:15.5px;color:var(--soil)}
 .gm-fonte{font-size:13px;color:var(--muted);margin:10px 0 0}
 button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--leaf) 2px;text-underline-offset:3px;display:inline;min-height:0;min-width:0}
 #glpop{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 24px));background:var(--surface);color:var(--ink,inherit);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:10px 12px;font-size:14px;line-height:1.45}
