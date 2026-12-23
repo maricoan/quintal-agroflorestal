@@ -1174,9 +1174,11 @@ function fotoCard(btn,nome,sub,busca,arqs,extra){
   fotoEl.style.left=left+'px';fotoEl.style.top=top+'px';
   busca.then(f=>{if(fotoAt!==btn||!fotoEl)return;const box=fotoEl.querySelector('.if-img');
     const semFoto=()=>{box.textContent='Foto indisponível aqui. Veja em quintal.marianacoan.com';};
-    const poe=(src,cred)=>{box.innerHTML=`<img alt="Foto de ${esc(nome)}" title="Foto: ${esc(cred||'Wikipédia / Wikimedia Commons')}" src="${esc(src)}">`;return box.querySelector('img');};
+    // a fonte da foto aparece só como sobrescrito, ligado às referências (Wikipédia, Wikimedia Commons ou iNaturalist)
+    const poe=(src,cred,k)=>{const R=REFS[k||(/iNaturalist/.test(cred||'')?'INAT':'WIKI')];box.innerHTML=`<img alt="Foto de ${esc(nome)}" title="Foto: ${esc(cred||R.t.split('.')[0])}" src="${esc(src)}">`;
+      fotoEl.querySelectorAll('.if-c').forEach(x=>x.remove());box.insertAdjacentHTML('afterend',`<span class="if-c">Foto<sup class="ref">${R.n}</sup></span>`);return box.querySelector('img');};
     const L=(arqs||[]).slice();
-    const prox=()=>{if(fotoAt!==btn)return;const n=L.shift();if(!n){f?poe(f.src,f.cred):semFoto();return;}const im=poe(fotoArqUrl(n));im.onerror=()=>{im.onerror=null;prox();};};
+    const prox=()=>{if(fotoAt!==btn)return;const n=L.shift();if(!n){f?poe(f.src,f.cred):semFoto();return;}const im=poe(fotoArqUrl(n),null,'COMMONS');im.onerror=()=>{im.onerror=null;prox();};};
     if(L.length)prox();else if(f)poe(f.src,f.cred);else semFoto();});
 }
 function fotoMostra(btn){
@@ -1300,6 +1302,9 @@ const REFS={
  E16:{n:3,t:'Armando, M. S. et al. Agrofloresta para agricultura familiar. Embrapa, Circular Técnica 16, 2002.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/184803/1/ct016.pdf'},
  E249:{n:4,t:'Bevilaqua, G. A. P. et al. Guandu e labe-labe em sistemas biodiversos e agroecológicos. Embrapa Clima Temperado, Circular Técnica 249, 2024.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1166199/1/CIRCULAR-249-1-Guandu-Cajanus-cajan-e-labe-labe.pdf'},
  IPE:{n:5,t:'IPÊ – Instituto de Pesquisas Ecológicas. Café com Floresta: implantação de sistemas agroflorestais.',u:'https://ipe.org.br/images/implantacao-pdf.pdf'},
+ WIKI:{n:49,t:'Wikipédia, a enciclopédia livre. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://pt.wikipedia.org'},
+ COMMONS:{n:50,t:'Wikimedia Commons. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://commons.wikimedia.org'},
+ INAT:{n:51,t:'iNaturalist. Fotos de observações das espécies; o autor e a licença estão em cada foto.',u:'https://www.inaturalist.org'},
  FOTOMC:{n:48,t:'Coan, Mariana. Fotos enviadas pela autora do app.'},
  PR:{n:47,t:'Prática comum de horticultura (não encontrei estudo específico).'},
  C1:{n:6,t:'Salgado, A. S. et al. Consórcios alface-cenoura e alface-rabanete sob manejo orgânico. Pesquisa Agropecuária Brasileira 41(7), 2006.',u:'https://apct.sede.embrapa.br/pab/article/download/7257/4302/22735'},
