@@ -4684,7 +4684,7 @@ function manejo(p){
 // passo a passo do plantio de mudas de árvore (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: Figura 7, seções 3.5, 5 e 6, Quadro 14)
 function guiaMuda(){
   const passos=[['Confira o lugar e a muda','Ponto certo e espécie certa.'],['Molhe o torrão','Regue ainda no saquinho ou no vaso.'],['Tire o recipiente','Sem quebrar o torrão. Se as raízes estiverem em espiral, desenrole as que der.'],['Coloque no centro do berço','Colo no nível do solo ou um pouco acima, nunca enterrado.'],['Preencha e firme de leve','Sem bolsas de ar e sem socar a terra.'],['Faça a bacia e regue bastante','Logo depois de plantar, mesmo se estiver chovendo.'],['Tutor e proteção','Amarre a muda no tutor em “8” deitado, com fita larga e macia.'],['Cobertura morta','Palha ou folhas em volta, afastadas do tronco.']];
-  return `<details class="hint-d guia-muda"><summary>Como plantar a muda de árvore e cuidar dela por dois anos</summary>
+  return `<details class="hint-d guia-muda"><summary><svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/></svg><span>Como plantar a muda de árvore e cuidar dela por dois anos</span></summary>
 <ol class="gm-passos">${passos.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol>
 <h4 class="gm-h">Ao escolher a muda no viveiro</h4><ul class="gm-l"><li>Para quintal: pelo menos 80 cm de altura e 1 cm de diâmetro no colo. O ideal é 1,50 m de altura e 1,5 cm no colo.</li><li>Recuse muda com raiz enrolada no fundo, torrão desmanchando, caule ferido, praga, invasora no vaso ou nome duvidoso.</li></ul>
 <h4 class="gm-h">Até a árvore se firmar (24 meses)</h4><ul class="gm-l"><li>Regue conforme a umidade da terra, com mais atenção no primeiro mês e na seca.</li><li>Mantenha o coroamento: uma roda limpa em volta da muda, sem enxada nem roçadeira perto do tronco.</li><li>Reponha a cobertura morta, sempre afastada do tronco.</li><li>Tire o tutor quando a muda ficar em pé sozinha.</li></ul>
@@ -5022,7 +5022,12 @@ update();
 })();
 </script>
 <style id="glossario">
-.guia-muda{margin-top:14px}
+.guia-muda{margin-top:14px;border:1.5px solid var(--leaf);border-radius:10px;background:var(--leaf-soft);padding:0 12px}
+.guia-muda>summary{display:flex;align-items:center;gap:10px;padding:11px 0;font-size:15px;line-height:1.3;color:var(--leaf)}
+.guia-muda>summary::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.guia-muda[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.guia-muda[open]{padding-bottom:12px}
+.gm-ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .gm-passos{margin:10px 0 0;padding-left:22px}.gm-passos li{margin:4px 0}.gm-passos b{display:block}
 .gm-h{font-size:15px;margin:14px 0 4px}.gm-l{margin:0;padding-left:20px}.gm-l li{margin:3px 0}
 .gm-fonte{font-size:13px;color:var(--muted);margin:10px 0 0}
