@@ -51,7 +51,8 @@ body:not([data-mexeu]) .mt-b.mt-bad{display:none}
 #chipinfo.chipinfo:has(.ci-top) .ci-d{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
 #chipinfo .ci-fi{display:none}
 #out .hint+.tl{border-top:1px solid var(--line);padding-top:16px}
-#out section.panel.card:has(#vista)>.share{margin-top:-8px!important}#out section.panel.card:has(#vista)>.share~*{margin-top:-8px!important}}
+#out section.panel.card:has(#vista)>.share{margin-top:-8px!important}#out section.panel.card:has(#vista)>.share~*{margin-top:-8px!important}
+#out #anoSeg button{min-height:34px!important;height:auto!important;padding:2px 10px!important;font-size:12.5px!important;position:relative}#out #anoSeg button::after{content:'';position:absolute;inset:-5px 0}}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{
@@ -60,6 +61,15 @@ addEventListener('DOMContentLoaded',()=>{
   const curto={'Vista de cima':'De cima','Espaço de cada planta':'Espaço','Vista 3D':'3D'};
   const enc=()=>{if(document.body.clientWidth>640)return;document.querySelectorAll('#vista button').forEach(b=>{const t=b.textContent.trim();if(curto[t]){b.title=t;b.setAttribute('aria-label',t);b.textContent=curto[t];}});};
   new MutationObserver(enc).observe(document.body,{childList:true,subtree:true});enc();
+  // "Ver o plano" e a aba Plano sempre abrem em Desenho, no topo
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mt="plano"]');if(!b)return;
+    setTimeout(()=>{const a=document.querySelector('#out > nav a');const had='mexeu' in document.body.dataset;
+      if(a&&a.getAttribute('aria-current')!=='true')a.click();if(!had)delete document.body.dataset.mexeu;
+      setTimeout(deCima,60);
+      requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));},60);});
+  // Desenho sempre começa pela vista De cima
+  function deCima(){const v=document.querySelector('#vista button');if(!v||v.getAttribute('aria-pressed')==='true'||v.getAttribute('aria-selected')==='true')return;const had='mexeu' in document.body.dataset;v.click();if(!had)delete document.body.dataset.mexeu;}
+  document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('#out > nav a');if(!l||l!==document.querySelector('#out > nav a'))return;setTimeout(deCima,60);});
 });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -681,10 +691,11 @@ td.h{font-family:var(--f-body);font-size:12px;color:var(--muted);white-space:now
   body[data-mtab="plantas"] #sec-espaco,body[data-mtab="plantas"] #sec-solo,body[data-mtab="plano"] #sec-solo,body[data-mtab="plantas"] #out,body[data-mtab="plantas"] .hero{display:none}
   body[data-mtab="plano"] .grid>.col:first-child,body[data-mtab="plano"] .hero{display:none}
   .mt-next{display:flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:16px;min-height:48px;border:none;border-radius:12px;background:var(--leaf);color:var(--surface);cursor:pointer;margin-top:4px;position:sticky;bottom:calc(80px + env(safe-area-inset-bottom, 0px));z-index:4;box-shadow:0 6px 18px rgba(20,40,25,.22)}
-  .mtabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(20,40,25,.10);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px,env(safe-area-inset-right,0px))}
-  .mtabs button{position:relative;font:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:none;background:transparent;color:var(--muted);border-radius:12px;cursor:pointer}
+  .mtabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:2px solid var(--leaf);box-shadow:0 -8px 24px rgba(20,40,25,.22);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px,env(safe-area-inset-right,0px))}
+  .mtabs button{position:relative;font:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:none;background:transparent;color:var(--ink);border-radius:12px;cursor:pointer}
   .mtabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mtabs button[aria-current="page"]{color:var(--leaf);background:var(--leaf-soft)}
+  .mtabs button[aria-current="page"]{color:var(--surface);background:var(--leaf)}
+  .mt-b{box-shadow:0 0 0 2px var(--surface)}
   .mt-b{position:absolute;top:4px;left:calc(50% + 8px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--leaf);color:var(--surface);font-size:12px;line-height:20px;text-align:center}
   .mt-b:empty{display:none}
   .mt-bad{background:var(--warn)}
