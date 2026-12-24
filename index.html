@@ -2796,7 +2796,10 @@ function planManchas(sel){
     keep.push(q);const k=Math.floor(q.x/cell)+','+Math.floor(q.y/cell);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);});
   pts.length=0;keep.forEach(q=>pts.push(q));
   // quantas mudas ficaram em cada mancha depois de tirar as sobreposições
-  seeds.forEach(m=>{m.n=pts.filter(q=>q.kind==='bed'&&q.s===m.s&&Math.hypot(q.x-m.x,q.y-m.y)<=(m.r||0)+1e-6).length;});
+  // o contorno de cada mancha se ajusta às mudas que ficaram nela (centro e raio)
+  seeds.forEach(m=>{const Q=pts.filter(q=>q.kind==='bed'&&q.s===m.s&&Math.hypot(q.x-m.x,q.y-m.y)<=(m.r||0)+1e-6);m.n=Q.length;
+    if(Q.length){const cx=Q.reduce((a,q)=>a+q.x,0)/Q.length,cy=Q.reduce((a,q)=>a+q.y,0)/Q.length,f=Q[0].cell||Math.min(m.s.el||.3,m.s.ep||.3);
+      m.x=cx;m.y=cy;m.r=Math.max(...Q.map(q=>Math.hypot(q.x-cx,q.y-cy)))+f/2;}});
   const placed=new Set(pts.map(q=>q.s.id));
   const naoCoube=sel.filter(s=>!placed.has(s.id)&&!dropped.includes(s));
   const adj=new Map();const note=(a,b,where)=>{if(!a||!b||a.id===b.id)return;const k=[a.id,b.id].sort().join('|');if(!adj.has(k))adj.set(k,{a,b,where,c:coop(a.id,b.id)});};
@@ -5040,7 +5043,7 @@ function update(fromInput){
       <div class="sm-i"><b>${vaso?'—':nCons}</b><span>${nCons===1?'consórcio formado':'consórcios formados'}</span></div>
       ${natBox}${nc&&!vaso?`<a class="sm-i sm-bad" href="#" data-go="cap"><b>${nc}</b><span>${nc===1?'planta não cabe':'plantas não cabem'}</span></a>`:`<a class="sm-i${nWarn?' sm-warn':' sm-ok'}" href="#" data-go="t-av"><b>${nWarn}</b><span>${nWarn===1?'aviso':'avisos'}</span></a>`}
     </section>`;}}
-  if(S.modo==='chao'&&!aguaGeo())h+=estratoMeter(p);
+
   if(S.exemplo&&S.modo!=='chuva')h+=`<div class="banner">Exemplo: quintal de 6 × 3 m com sol pleno. Troque pelas medidas do seu espaço e escolha as plantas.</div>`;
   if(S.modo==='chuva'){h+=jcPanel(p);}
   else if(S.modo==='chao'){
@@ -5053,6 +5056,7 @@ function update(fromInput){
       ${capAlert(p)}
       ${legend(p,p.sel.length?comprasPanel(p):'')}${p.sel.length?shareBar():''}
       ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Anéis de árvores com palha grossa; canteiros de 1,2 m com ruas de 40 cm.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Canteiros de 1,2 m com corredores de 40 cm. Linhas de árvores (faixa escura) com palha grossa. Se puder, deixe as linhas no sentido norte–sul para os dois lados receberem sol.')+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha de árvores mistura os estratos (alto e médio se repetem em todas as linhas) e os pares com cooperação documentada ficam juntos. As emergentes vão primeiro para as linhas do lado sul, embaixo no desenho: com as linhas no sentido leste–oeste, a sombra delas cai menos sobre os canteiros.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details></section>`;
+    if(!aguaGeo())h+=estratoMeter(p);
     h+=coopPanel(p);
   }else{
     POT_CARDS='';if(S.potmode==='meu'){h+=myPotPanel(potSel(p.sel));}else{
@@ -5334,7 +5338,7 @@ svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .mv-cuid{margin:4px 0 14px}.mv-sin{margin:6px 0;padding-left:20px}.mv-sin li{margin:3px 0}
 .cal .vt-tag{font-size:10.5px}
 /* medidor de estratos (resumo do plano) */
-.s-mancha{fill:rgba(47,138,59,.10);stroke:#2F8A3B;stroke-width:1.2;stroke-dasharray:4 3}
+.s-mancha{fill:rgba(47,138,59,.12);stroke:rgba(47,138,59,.55);stroke-width:1}
 .em{margin:6px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .em-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.em-h b{font-size:14px}
 .em-r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:4px 0;font-size:13px}
