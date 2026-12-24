@@ -2759,17 +2759,31 @@ function planManchas(sel){
         if(!ok)continue;for(const o of Mp){const d=Math.hypot(o.x-x,o.y-y);if(d<Math.max(m.ep||1,o.s.ep||1)-1e-6){ok=false;break;}md=Math.min(md,d);}
         if(!ok)continue;const v=Math.min(md,3)+(-Math.abs(y-W/2)*.02);if(v>bv){bv=v;best=[x,y];}}
       if(best){Mp.push({s:m,x:best[0],y:best[1]});add(m,best[0],best[1],'med');cov[m.e]+=Math.PI*copaR(m)**2;any=true;}}}
-  // manchas das plantas baixas: sementes no coroamento de cada árvore e espalhadas a cada ~1,5 m; cada ponto do chão fica com a mancha mais perto
-  const seeds=[];let bi=0;
+  // manchas das plantas baixas e rasteiras, de tamanho fixo (50 × 50 cm, um círculo de 0,25 m²); entre elas, chão coberto com palhada
+  // - o espaçamento da ficha é o mínimo entre duas plantas e nunca diminui
+  // - planta de sol pleno não fica onde a copa adulta de uma árvore ou planta média vai fazer sombra (cada grupo precisa da sua luz: Embrapa, KESAF)
+  // - herbáceas de meia-sombra no coroamento das mudas de árvore (Prefeitura de SP, Corredores Verdes)
+  const MR=Math.sqrt(.25/Math.PI),seeds=[];let bi=0;
+  const copas=T.concat(Mp).map(q=>({x:q.x,y:q.y,r:copaR(q.s)}));
+  const sombra=(x,y)=>copas.some(c=>Math.hypot(c.x-x,c.y-y)<c.r);
+  const solPleno=s=>(s.sol||'P')==='P';
   if(bedSp.length){
-    const shade=bedSp.filter(o=>(o.sol||'').includes('M')||(o.sol||'').includes('S')),low=shade.length?shade:bedSp;
-    T.forEach((q,i)=>seeds.push({x:q.x,y:q.y,s:low[i%low.length]}));
-    const sp=1.5;let k=0;for(let y=sp/2;y<W;y+=sp)for(let x=sp/2+(k++%2)*sp/2;x<L;x+=sp){if(!inside(x,y,.2))continue;if(seeds.some(o=>Math.hypot(o.x-x,o.y-y)<sp*.7))continue;seeds.push({x,y,s:bedSp[bi++%bedSp.length]});}
-    bedSp.forEach(s=>{if(!seeds.some(o=>o.s===s)&&seeds.length)seeds[(bi++)%seeds.length].s=s;});
-    const near=(x,y)=>{let b=null,bd=1e9;for(const o of seeds){const d=(o.x-x)**2+(o.y-y)**2;if(d<bd){bd=d;b=o;}}return b;};
-    bedSp.forEach((s,si)=>{const f=Math.max(.1,Math.min(s.el||.3,s.ep||.3)),dy=f*Math.sqrt(3)/2;let row=0;
-      for(let y=f/2+(si%3)*.03;y<W;y+=dy,row++)for(let x=f/2+(row%2)*f/2;x<L;x+=f){
-        if(!inside(x,y,f/2*.9))continue;if(near(x,y).s!==s)continue;add(s,x,y,'bed',f);}});
+    const shade=bedSp.filter(o=>!solPleno(o)),sun=bedSp.filter(solPleno);
+    // coroamento: uma mancha de meia-sombra em volta de cada árvore
+    if(shade.length)T.forEach((q,i)=>seeds.push({x:q.x,y:q.y,s:shade[i%shade.length],coroa:1}));
+    // as outras manchas a cada 1,5 m; a de cada ponto é escolhida pela luz que o ponto vai ter
+    const sp=1.1;let k=0;for(let y=sp/2;y<W;y+=sp)for(let x=sp/2+(k++%2)*sp/2;x<L;x+=sp){
+      if(!inside(x,y,MR*.6))continue;if(seeds.some(o=>Math.hypot(o.x-x,o.y-y)<sp*.7))continue;if(T.concat(Mp).some(q=>Math.hypot(q.x-x,q.y-y)<MR+.3))continue;
+      const pool=sombra(x,y)?shade:(sun.length?sun.concat(shade):shade);if(!pool.length)continue;
+      seeds.push({x,y,s:pool[bi++%pool.length]});}
+    // cada espécie escolhida ganha pelo menos uma mancha onde tenha a luz certa
+    bedSp.forEach(s=>{if(seeds.some(o=>o.s===s))return;const c=seeds.find(o=>!o.coroa&&(solPleno(s)?!sombra(o.x,o.y):true)&&seeds.filter(z=>z.s===o.s).length>1);if(c)c.s=s;});
+    seeds.forEach((m,mi)=>{const s=m.s,f=Math.max(.1,Math.min(s.el||.3,s.ep||.3));m.r=MR;m.n=0;
+      // treliça no espaçamento da ficha dentro do círculo da mancha; se a planta for maior que a mancha, uma só no centro
+      const P=[];if(f>=MR*2)P.push([m.x,m.y]);else{const dy=f*Math.sqrt(3)/2;let row=0;
+        for(let y=m.y-MR;y<=m.y+MR+1e-9;y+=dy,row++)for(let x=m.x-MR+(row%2)*f/2;x<=m.x+MR+1e-9;x+=f)if(Math.hypot(x-m.x,y-m.y)<=MR-f/2*.5+1e-9)P.push([x,y]);
+        if(!P.length)P.push([m.x,m.y]);}
+      P.forEach(([x,y])=>{if(!inside(x,y,f/2*.9))return;if(solPleno(s)&&sombra(x,y))return;add(s,x,y,'bed',f);m.n++;});});
   }
   // ninguém se sobrepõe: árvores e médias pelo tronco/caule; as baixas pelo seu espaçamento (herbáceas podem ficar no coroamento)
   const foot=q=>q.kind==='tree'?.25:q.kind==='med'?.2:Math.max(.025,Math.min(q.s.el,q.s.ep)/2*.98);
@@ -2781,13 +2795,15 @@ function planManchas(sel){
     if(hit){removed[q.s.id]=(removed[q.s.id]||0)+1;count[q.s.id]--;if(!count[q.s.id])delete count[q.s.id];return;}
     keep.push(q);const k=Math.floor(q.x/cell)+','+Math.floor(q.y/cell);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);});
   pts.length=0;keep.forEach(q=>pts.push(q));
+  // quantas mudas ficaram em cada mancha depois de tirar as sobreposições
+  seeds.forEach(m=>{m.n=pts.filter(q=>q.kind==='bed'&&q.s===m.s&&Math.hypot(q.x-m.x,q.y-m.y)<=(m.r||0)+1e-6).length;});
   const placed=new Set(pts.map(q=>q.s.id));
   const naoCoube=sel.filter(s=>!placed.has(s.id)&&!dropped.includes(s));
   const adj=new Map();const note=(a,b,where)=>{if(!a||!b||a.id===b.id)return;const k=[a.id,b.id].sort().join('|');if(!adj.has(k))adj.set(k,{a,b,where,c:coop(a.id,b.id)});};
   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];if(a.s.id!==b.s.id&&Math.hypot(a.x-b.x,a.y-b.y)<1.2)note(a.s,b.s,'mesma mancha');}
   // chão coberto: o terreno todo fica com palhada; o desenho mostra as manchas sobre ela
   const strips=[{t:'bed',y:0,h:W}];
-  return {sel,strips,manchas:seeds,beds:[],lines:[],pts,count,dropped,trees,meds,bedSp,groups:[],interc:[],under:[],nearTree:[],lineFill:[],naoCoube,longeAgua:[],tri:null,removed,adj:[...adj.values()]};
+  return {sel,strips,manchas:seeds.filter(m=>m.n),beds:[],lines:[],pts,count,dropped,trees,meds,bedSp,groups:[],interc:[],under:[],nearTree:[],lineFill:[],naoCoube,longeAgua:[],tri:null,removed,adj:[...adj.values()]};
 }
 // medidor do resumo: soma das copas adultas de cada estrato, como porcentagem do terreno (Götsch); rasteiro = chão sempre coberto
 function estratoMeter(p){
@@ -3296,6 +3312,7 @@ function drawPlan(p){
   g+=`<rect class="s-ground" x="0" y="0" width="${L*K}" height="${W*K}"/>`;
   if(p.rings)g+=ringsPlan(p,K,L,W);
   else p.strips.forEach(s=>{if(s.t==='bed')g+=`<rect class="s-bed" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="4"/><rect fill="url(#tx-soil)" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="4"/>`;if(s.t==='line')g+=`<rect fill="url(#tx-mulch)" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="${s.h*K/2}"/>`;if(s.t==='line')g+=`<rect class="s-line" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="${s.h*K/2}"/>`;});
+  if(p.manchas)p.manchas.forEach(m=>{g+=`<circle class="s-mancha" cx="${(m.x*K).toFixed(1)}" cy="${(m.y*K).toFixed(1)}" r="${(m.r*K).toFixed(1)}"><title>${esc(m.s.n)} · ${m.n} ${m.n===1?'muda':'mudas'}</title></circle>`;});
   for(let x=1;x<L;x++)g+=`<line class="s-grid" x1="${x*K}" y1="0" x2="${x*K}" y2="${W*K}"/>`;
   for(let y=1;y<W;y++)g+=`<line class="s-grid" x1="0" y1="${y*K}" x2="${L*K}" y2="${y*K}"/>`;
   // cada símbolo fica menor que a metade da distância até a planta mais próxima: nenhum se sobrepõe
@@ -3382,7 +3399,7 @@ function dims(p,K){
     }
   });
   const trees=p.pts.filter(q=>q.kind==='tree');
-  if(trees.length){
+  if(trees.length&&!p.manchas){
     const t0=trees[0];
     const t1=trees.find(q=>Math.abs(q.y-t0.y)<1e-6&&q.x>t0.x+1e-6);
     const m1=p.pts.find(q=>q.kind==='med'&&Math.abs(q.y-t0.y)<1e-6&&q.x>t0.x);
@@ -5317,6 +5334,7 @@ svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .mv-cuid{margin:4px 0 14px}.mv-sin{margin:6px 0;padding-left:20px}.mv-sin li{margin:3px 0}
 .cal .vt-tag{font-size:10.5px}
 /* medidor de estratos (resumo do plano) */
+.s-mancha{fill:rgba(47,138,59,.10);stroke:#2F8A3B;stroke-width:1.2;stroke-dasharray:4 3}
 .em{margin:6px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .em-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.em-h b{font-size:14px}
 .em-r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:4px 0;font-size:13px}
