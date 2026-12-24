@@ -4071,7 +4071,7 @@ const footA=s=>{const d=Math.cbrt(s.v/.6)/10;return d*d*.785;};
 const SFG={alface:6,rucula:4,cenoura:16,beterraba:9,couve:1,tomate:1,berinjela:1,pimenta:1,quiabo:1,batatadoce:1,manjericao:4,cebolinha:16,salsinha:4,hortela:4,alecrim:1,lavanda:1,perpetua:4,salviavermelha:4,ruelia:4};
 // plantas por m² no plantio mais adensado documentado: amendoim-forrageiro, 8 por metro em sulcos a 50 cm (Perin et al., Embrapa Agrobiologia, Comunicado Técnico 38, 2000)
 const DENS_M2={amendoim:16};
-const prad=s=>{if(s.arv)return .07;if(FORM[s.id]&&FORM[s.id][0]==='groundvine')return .3;const r0=Math.min(.3,Math.max(.06,(s.ep||.3)*.5));
+const prad=s=>{if(s.arv||s._temp)return .07;if(FORM[s.id]&&FORM[s.id][0]==='groundvine')return .3;const r0=Math.min(.3,Math.max(.06,(s.ep||.3)*.5));
   if(SFG[s.id]){const rs=.305/Math.sqrt(SFG[s.id])/2,rc=(s.ep||.3)/2;return Math.max(.03,Math.min(r0,rs,rc));}
   if(DENS_M2[s.id])return Math.min(r0,Math.sqrt(1/DENS_M2[s.id])/2);return r0;};
 function tryPlace(m,placed,s,tight){
@@ -4124,6 +4124,11 @@ function latticePlace(m,placed,s){
   const trees=placed.filter(p=>p.s.arv);
   for(const [x,y] of pts)if(ok(x,y)&&trees.every(t=>Math.hypot(x-t.x,y-t.y)>=treeZone(m,t,r)-1e-9))return {s,x,y,r};
   return null;}
+// menor vaso (diâmetro) ou floreira (comprimento) em que todas as plantas escolhidas que podem ir para vaso cabem
+function minPotSize(sel,m){const round=m.round,k=round?'pD':'pC',cur=S[k]||(round?30:60),lim=round?150:300;
+  const want=S.sel.map(i=>BYID[i]).filter(Boolean);let res=0;
+  for(let v=cur+5;v<=lim;v+=5){S[k]=v;const mm=myPot(potSel(want));if(!mm.out.some(([s,w])=>!/plante no chão|indicada para vaso|de fundo|não deve ficar junto/.test(w))){res=v;break;}}
+  S[k]=cur;return res;}
 function myPot(sel){
   const round=S.pottipo!=='floreira',H=S.pH||25;let V,A,Wd,Dp;
   if(round){const d=S.pD||30;V=Math.PI*Math.pow(d/2,2)*H/1000*.85;A=Math.PI*Math.pow(d/200,2);Wd=d;Dp=d;}
@@ -4142,9 +4147,9 @@ function myPot(sel){
     if(s.arv){const nT=cand.filter(o=>o.arv).length,maxT=maxTrees({round,Wd,Dp,H});
       if(nT>=maxT){out.push([s,maxT>1?`já há duas frutíferas nesta floreira, uma em cada ponta`:`já há ${cand.find(o=>o.arv).n} ${round?'neste vaso':'nesta floreira'}; cada frutífera precisa de um recipiente só dela${!round?' (floreiras a partir de 200 × 50 cm e 50 cm de fundo comportam uma em cada ponta)':''}`]);return;}}
     cand.push(s);});
-  // a frutífera vai primeiro, no centro; depois as outras, na ordem escolhida, cada uma com o seu espaço
-  const sunN=s=>(s.sol||'P')==='P'?1:(s.sol||'').includes('P')?0:-1;
-  const order=cand.filter(isHost).concat(cand.filter(s=>!isHost(s)).sort((a,b)=>sunN(b)-sunN(a)));
+  // no vaso vale a escolha: a frutífera vai primeiro, no centro; depois a muda de árvore; depois as outras, na ordem em que foram escolhidas
+  // (o lado do sol continua decidindo onde cada uma fica, em tryPlace)
+  const order=cand.filter(isHost).concat(cand.filter(s=>!isHost(s)&&s._temp),cand.filter(s=>!isHost(s)&&!s._temp));
   // espécies baixas (estrato baixo ou rasteiro) enchem o recipiente: depois de uma muda de cada, o espaço que sobra
   // é dividido entre elas em rodízio, até não caber mais nenhuma
   const fillable=s=>!s.arv&&(s.e==='B'||s.e==='R')&&!s.espalha&&!(FORM[s.id]&&FORM[s.id][0]==='groundvine');
@@ -4155,7 +4160,9 @@ function myPot(sel){
     const [vv,h]=volOf(s);
     if(uV+vv>V+.01){out.push([s,s.v>V?`precisa de pelo menos ${fmt(s.v,2)} L`:`falta terra (precisa de ${fmt(vv,0)} L; sobram ${fmt(Math.max(0,V-uV),0)} L)`]);return;}
     const nTsel=order.filter(o=>o.arv).length;
-    const p=s.arv&&!m.round&&nTsel>1?(()=>{const k=placed.filter(q=>q.s.arv).length;return {s,x:(k?1:-1)*(m.Wd/200-TEND),y:0,r:prad(s)};})():tryPlace(m,placed,s,tight&&!isHost(s));
+    // a muda de árvore vai para a borda do lado do sol, para deixar o resto do vaso às plantas que ficam
+    const p=s.arv&&!m.round&&nTsel>1?(()=>{const k=placed.filter(q=>q.s.arv).length;return {s,x:(k?1:-1)*(m.Wd/200-TEND),y:0,r:prad(s)};})()
+      :s._temp&&!placed.length?(()=>{const r=prad(s);return {s,x:-(m.Wd/200-Math.max(.04,r*.85)),y:0,r};})():tryPlace(m,placed,s,tight&&!isHost(s));
     if(!p){out.push([s,`falta espaço na superfície: precisa de um círculo de ${Math.round(prad(s)*200)} cm só para ela`]);return;}
     placed.push(p);uV+=vv;if(h&&!under.includes(s))under.push(s);});
   const base=placed.slice();
@@ -4345,7 +4352,7 @@ function myPotPanel(sel){
   ${m.placed&&m.placed.length?`<div class="pot-top-w${S.potview==='cima'?' big':''}"><div class="drawing plain">${drawPotTop(m)}</div>${abLegend(m.placed.map(p=>p.s))}<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">Cada círculo tracejado é o espaço mínimo da planta: o adensamento máximo documentado para vaso (método square foot gardening) ou, sem esse dado, cerca de 80% do espaçamento usado no canteiro. Os círculos não se sobrepõem, e o centro de cada planta fica afastado da parede do vaso; só a folhagem pode passar da borda: ${m.fit.map(s=>`${esc(s.n.replace(/ \(.*\)$/,''))} ${Math.round(prad(s)*200)} cm${m.count[s.id]>1?` (${m.count[s.id]} mudas)`:''}`).join(' · ')}.${m.placed.some(p=>p.s.arv)?' Na frutífera, o círculo marca só a zona do tronco; as plantas de raiz rasa ficam em volta, a pelo menos '+Math.round(Math.min(...m.placed.filter(p=>!p.s.arv).map(p=>nearT(m.placed.filter(q=>q.s.arv),p.x,p.y).d).concat([9]))*100)+' cm do tronco; a terra em volta do tronco fica só com palha, para as raízes da árvore.':''}</p></details></div>`:''}`;
   h+=capacityBox(m,sel);
   if(m.placed&&m.placed.length){const cnt={};m.placed.forEach(q=>{cnt[q.s.id]=(cnt[q.s.id]||0)+1;});h+=potExtras(m.placed.map(q=>q.s),cnt);}
-  if(m.out.length)h+=`<div class="cap-alert" role="alert"><div class="cap-h"><span class="cap-ico" aria-hidden="true">!</span><b>${m.out.length===1?'1 planta não cabe':`${m.out.length} plantas não cabem`} ${m.round?'neste vaso':'nesta floreira'}</b></div><p>A primeira planta escolhida tem prioridade. Tire plantas da lista ou use um recipiente maior.</p><div class="cap-list">${m.out.map(([s,why])=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da lista">${sig(s.e)}${esc(s.n)} <span class="hint" style="font-weight:400">· ${esc(why)}</span><span class="cap-x" aria-hidden="true">×</span></button>`).join('')}</div>${otherList(m.fit,null)}</div>`;
+  if(m.out.length)h+=`<div class="cap-alert" role="alert"><div class="cap-h"><span class="cap-ico" aria-hidden="true">!</span><b>${m.out.length===1?'1 planta não cabe':`${m.out.length} plantas não cabem`} ${m.round?'neste vaso':'nesta floreira'}</b></div><p>A primeira planta escolhida tem prioridade${m.fit.some(s=>s._temp)?', e a muda de árvore vem antes das outras':''}. Tire plantas da lista ou use um recipiente maior.${(()=>{const mn=minPotSize(sel,m);return mn?` <button type="button" class="mv-chao" data-setpot="${mn}">Ver com ${m.round?`vaso de ${mn} cm`:`floreira de ${mn} cm`} →</button>`:'';})()}</p><div class="cap-list">${m.out.map(([s,why])=>`<button type="button" data-rmsel="${s.id}" title="Tirar ${esc(s.n)} da lista">${sig(s.e)}${esc(s.n)} <span class="hint" style="font-weight:400">· ${esc(why)}</span><span class="cap-x" aria-hidden="true">×</span></button>`).join('')}</div>${otherList(m.fit,null)}</div>`;
   {const hst=m.fit.find(s=>s.arv);const nts=potNotes(hst,m.fit.filter(s=>s!==hst));if(hst&&nts.length)h+=`<ul class="notes">${nts.map(t=>`<li class="note tip"><span class="tag">${t.startsWith('Rega')?'Rega':'Tempo'}</span><div class="body"><span>${esc((x=>x.charAt(0).toUpperCase()+x.slice(1))(t.replace(/^(Rega|Com o tempo): /,'')))}</span></div></li>`).join('')}</ul>`;}
   {const tr=m.fit.filter(s=>s.arv);if(tr.length>1){const wet=tr.filter(s=>DRYP.has(s.id)).length;const kg=Math.round(m.V*1.3/10)*10;
     h+=`<ul class="notes"><li class="note tip"><span class="tag">Duas árvores</span><div class="body"><span>Uma frutífera em cada ponta, a ${Math.round(TEND*100)} cm da borda e ${fmt(m.Wd/100-2*TEND,1)} m uma da outra; o meio fica com as plantas baixas. Com o tempo as raízes se encontram: pode as copas e faça poda de raízes e troca de parte do substrato a cada 2–3 anos, ou coloque uma divisória no meio da floreira.</span></div></li>`
@@ -5063,6 +5070,7 @@ $('out').addEventListener('click',e=>{
   const v=e.target.closest('#vista button');if(v){S.vista=v.dataset.v;update();return;}
   const an=e.target.closest('#anoSeg button');if(an){S.ano=+an.dataset.ano;update();return;}
   const pa=e.target.closest('[data-pano]');if(pa){S.potAno=+pa.dataset.pano;update();return;}
+  const sp=e.target.closest('[data-setpot]');if(sp){const v=+sp.dataset.setpot;if(S.pottipo!=='floreira')S.pD=v;else S.pC=v;update();return;}
   const gc=e.target.closest('[data-gochao]');if(gc){S.modo='chao';S.exemplo=false;S.mtab='espaco';update();try{window.scrollTo(0,0);}catch(_){}return;}
   const jv=e.target.closest('#jcvista button');if(jv){S.jcv=jv.dataset.v;update();return;}
   const pv=e.target.closest('#potvista button');if(pv){S.potview=pv.dataset.v;update();return;}
