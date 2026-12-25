@@ -259,6 +259,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 #indicBox summary .cat-ico{width:25px;height:25px}
 .cat .cat-n{font-family:var(--f-body);font-size:12px;font-weight:400;color:var(--muted)}
 .cat .chips{padding:0 12px 12px}
+.cat .cat-nat{display:inline-flex;align-items:center;gap:4px}.cat .cat-nat .ico{width:18px;height:13px}
 .cats{gap:8px}
 .cats-w{position:relative}.cats-arr{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:44px;height:26px;border-radius:13px;border:1px solid var(--leaf);background:var(--surface);color:var(--leaf);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(30,40,20,.18)}
 .cats-arr svg{width:16px;height:10px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.cats-arr.up{top:-6px}.cats-arr.down{bottom:-6px}.cats-arr:hover{background:var(--leaf);color:var(--surface)}
@@ -2195,9 +2196,9 @@ function renderCats(){
     const chip=s=>{
       const on=S.sel.includes(s.id);
       const off=!s.sol.includes(S.sol);
-      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}${s.o==="E"?endBd()+" ":s.o?`<span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span> `:''}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${S.modo==='vaso'&&mudaVaso(s)?` <span class="vt-tag" title="Árvore de chão: começa no vaso e vai para o solo com a ${esc(mudaTempo(s))}">pode começar em vaso</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${AMEACA[s.id]?" "+amBd(s.id):''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
+      return `<button type="button" class="chip${off?' off':''}" data-id="${s.id}" aria-pressed="${on}"${off?` title="${esc(luzMotivo(s))}"`:''}><img class="ch-f" loading="lazy" src="${fotoMini(s)}" alt="Foto de ${esc(s.n)}" onerror="this.onerror=null;this.src=FOTO_VAZIA"><span class="ch-t">${sig(s.e)}${s.o==="E"?endBd()+" ":s.o?`<span class="ico-w" role="img" aria-label="${ORIG_TXT[s.o]}">${ICON[s.o]}</span> `:''}<span class="ch-n">${esc(nomeChip(s.n))}</span>${S.tenho&&S.tenho[s.id]?` <span class="tem-tag">já tenho</span>`:''}${S.modo==='vaso'&&mudaVaso(s)?` <span class="vt-tag" title="Árvore de chão: começa no vaso e vai para o solo com a ${esc(mudaTempo(s))}">pode começar em vaso</span>`:''}${S.modo==='chao'&&isCobre(s)?` <span class="cob-tag" title="No jardim sintrópico (desenho Manchas), cobre o chão livre entre as manchas">cobre o chão</span>`:''}${INVASORA[s.id]?` <span class="inv-tag" title="${esc(INVASORA[s.id])}">invasora</span>`:''}${CERRADO.has(s.id)?` <span class="cer-tag" role="img" aria-label="Cerrado paulista" title="Espécie do cerrado paulista"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>`:''}${AMEACA[s.id]?" "+amBd(s.id):''}${s.sci?`<span class="ch-s">${esc(s.sci)}</span>`:''}</span><span class="ch-a" aria-hidden="true"></span>${s.custom?` <span class="x" data-rm="${s.id}" role="button" aria-label="Remover ${esc(s.n)}">×</span>`:''}</button>`;
     };
-    const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n"><span>${nOn?`${nOn} de ${items.length}`:items.length}</span>${nNat?`<span class="cat-nat">${nNat} ${nNat===1?'nativa':'nativas'}</span>`:''}</span></summary>`;
+    const head=`<details class="cat${k==='w'?' cat-w':''}" data-k="${k}"${open?' open':''}><summary>${catIco(k)}<span class="cat-t">${lab}${k==='w'?` <span class="zinfo" role="button" tabindex="0" data-zinfo aria-label="O que são as zonas de plantio na beira d’água" title="O que são as zonas?">i</span>`:''}${k==='w'&&molhado?` <span class="cat-sub">${S.solo==='umido'?'bom para solo úmido':'bom para perto da água'}</span>`:''}</span><span class="cat-n"><span>${nOn?`${nOn} de ${items.length}`:items.length}</span>${nNat?`<span class="cat-nat"><span class="ico-w" aria-hidden="true">${ICON.N}</span>${nNat} ${nNat===1?'nativa':'nativas'}</span>`:''}</span></summary>`;
     if(k==='w'){
       const R=REFS.MBP;let b='';
       BEIRA.forEach(([z,t,sub,ids])=>{const L=ids.split(' ');const its=items.filter(s=>L.includes(s.id));if(!its.length)return;
@@ -2737,6 +2738,19 @@ const META_EST={E:20,A:40,M:60,B:80};
 const COBRE_Q={amendoim:{m2:8,como:'2 mudas de estolão (20 a 30 cm, com pelo menos 5 nós) por cova, covas a cada 50 cm',ref:'EAC'}};
 const isCobre=s=>!!s&&s.e==='R'&&s.c!=='h'&&!s.custom&&(!!COBRE_Q[s.id]||/forra|se espalha|cobre o solo/i.test((s.nt||'')+' '+(s.col||'')));
 const cobreM2=s=>COBRE_Q.amendoim.m2; // a pedido: a regra da Embrapa vale para todas as forrageiras
+// junta as células vizinhas da mesma forrageira em faixas (menos formas no desenho)
+function cobRuns(p){const C=p.cobre[0].c,rows=new Map();
+  p.cobre.forEach(q=>{const j=Math.round((q.y-C/2)/C);if(!rows.has(j))rows.set(j,[]);rows.get(j).push(q);});
+  const R=[];rows.forEach(a=>{a.sort((u,v)=>u.x-v.x);let cur=null;a.forEach(q=>{if(cur&&cur.k===q.k&&Math.abs(q.x-C/2-cur.x1)<1e-6)cur.x1=q.x+C/2;else{cur={x0:q.x-C/2,x1:q.x+C/2,y0:q.y-C/2,y1:q.y+C/2,k:q.k};R.push(cur);}});});
+  return R;}
+// contorno da área de cada forrageira: lados de célula que não encostam em outra célula da mesma forrageira
+function cobPath(p,f){const C=p.cobre[0].c,key=(i,j)=>i+','+j,M=new Map(),I=q=>[Math.round((q.x-C/2)/C),Math.round((q.y-C/2)/C)];
+  p.cobre.forEach(q=>{const [i,j]=I(q);M.set(key(i,j),q.k);});
+  const D={};p.cobre.forEach(q=>{const [i,j]=I(q),x0=q.x-C/2,y0=q.y-C/2,x1=x0+C,y1=y0+C,s=[];
+    if(M.get(key(i,j-1))!==q.k)s.push([x0,y0,x1,y0]);if(M.get(key(i,j+1))!==q.k)s.push([x0,y1,x1,y1]);
+    if(M.get(key(i-1,j))!==q.k)s.push([x0,y0,x0,y1]);if(M.get(key(i+1,j))!==q.k)s.push([x1,y0,x1,y1]);
+    s.forEach(([a,b,c,d])=>{const u=f(a,b),v=f(c,d);D[q.k]=(D[q.k]||'')+`M${u[0].toFixed(1)},${u[1].toFixed(1)}L${v[0].toFixed(1)},${v[1].toFixed(1)}`;});});
+  return Object.keys(D).map(k=>`<path class="s-cobre-l c${k%3}" d="${D[k]}"/>`).join('');}
 const cobreComo=s=>COBRE_Q.amendoim.como+(s.id==='amendoim'?'':', a mesma regra do amendoim-forrageiro')+(REFS.EAC?`<sup class="ref">${REFS.EAC.n}</sup>`:'');
 const copaR=s=>isTree(s)?Math.max(s.ep||2,1)/2:isMed(s)?Math.max(s.ep||1,.5)/2:Math.min(s.el||.3,s.ep||.3)/2;
 function planManchas(sel){
@@ -2817,7 +2831,17 @@ function planManchas(sel){
       const sh=sombra(x,y),ok=cobreSp.filter(s=>!(solPleno(s)&&sh));if(!ok.length)continue;
       let b=null,bd=1e9;cs.forEach(c=>{if(!ok.includes(c.s))return;const d=(c.x-x)**2+(c.y-y)**2;if(d<bd){bd=d;b=c;}});
       cobre.push({x,y,c:C,s:(b||{s:ok[0]}).s,k:cobreSp.indexOf((b||{s:ok[0]}).s)});}
-    cobreSp.forEach(s=>{const n=cobre.filter(q=>q.s===s).length;if(n){const a=n*C*C;count[s.id]=Math.ceil(a*cobreM2(s));}});}
+    // quem já tem um número de mudas ("O que você já tem?") cobre só a área que essas mudas plantam (8 por m²),
+    // no trecho mais junto da área dela; o resto vai para outra forrageira que caiba ali ou fica com palhada
+    const capN=s=>S.tenho&&S.tenho[s.id]&&S.tenho[s.id].n!=null?S.tenho[s.id].n:null;
+    cobreSp.forEach(s=>{const n=capN(s);if(n==null)return;const mx=Math.floor(n/cobreM2(s)/(C*C)+1e-9);const Q=cobre.filter(q=>q.s===s);if(Q.length<=mx)return;
+      // centro: a célula com mais células dela em volta (um trecho cheio, não o meio de duas áreas separadas)
+      const rr=Math.sqrt(mx*C*C/Math.PI)+.1;let c0=Q[0],bn=-1;(Q.length>400?Q.filter((q,i)=>i%2===0):Q).forEach(q=>{let k=0;for(const o of Q)if(Math.hypot(o.x-q.x,o.y-q.y)<=rr)k++;if(k>bn){bn=k;c0=q;}});
+      const cx=c0.x,cy=c0.y;Q.sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy));
+      Q.slice(mx).forEach(q=>{const sh=sombra(q.x,q.y),alt=cobreSp.filter(o=>o!==s&&capN(o)==null&&!(solPleno(o)&&sh));
+        if(alt.length){let b=null,bd=1e9;cs.forEach(c=>{if(!alt.includes(c.s))return;const d=(c.x-q.x)**2+(c.y-q.y)**2;if(d<bd){bd=d;b=c;}});q.s=(b||{s:alt[0]}).s;q.k=cobreSp.indexOf(q.s);}else q.s=null;});});
+    for(let i=cobre.length-1;i>=0;i--)if(!cobre[i].s)cobre.splice(i,1);
+    cobreSp.forEach(s=>{const n=cobre.filter(q=>q.s===s).length;if(n){const a=n*C*C,cap=capN(s);count[s.id]=cap!=null?Math.min(cap,Math.ceil(a*cobreM2(s)-1e-9)):Math.ceil(a*cobreM2(s));}});}
   const placed=new Set(pts.map(q=>q.s.id).concat(cobre.map(q=>q.s.id)));
   const naoCoube=sel.filter(s=>!placed.has(s.id)&&!dropped.includes(s));
   const adj=new Map();const note=(a,b,where)=>{if(!a||!b||a.id===b.id)return;const k=[a.id,b.id].sort().join('|');if(!adj.has(k))adj.set(k,{a,b,where,c:coop(a.id,b.id)});};
@@ -3186,7 +3210,7 @@ function advice(p){
 
 // ---------- planta baixa ----------
 // texturas: grãos de terra nos canteiros e palha nas linhas de árvores
-const TEX=`<pattern id="tx-soil" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" class="tx-g"/><circle cx="6.5" cy="7" r=".7" class="tx-g"/><circle cx="7" cy="1.5" r=".5" class="tx-g"/></pattern><pattern id="tx-mulch" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M1 3 l5 -1.5 M8 8 l5 1 M3 8 l3 -2.5 M9 2 l4 2" class="tx-m"/></pattern>`;
+const TEX=`<pattern id="tx-soil" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" class="tx-g"/><circle cx="6.5" cy="7" r=".7" class="tx-g"/><circle cx="7" cy="1.5" r=".5" class="tx-g"/></pattern><pattern id="tx-folha" width="10" height="8" patternUnits="userSpaceOnUse"><ellipse cx="2.5" cy="2" rx="1.6" ry=".8" transform="rotate(-30 2.5 2)" class="tx-f"/><ellipse cx="7.5" cy="6" rx="1.6" ry=".8" transform="rotate(25 7.5 6)" class="tx-f"/></pattern><pattern id="tx-mulch" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M1 3 l5 -1.5 M8 8 l5 1 M3 8 l3 -2.5 M9 2 l4 2" class="tx-m"/></pattern>`;
 function rose(x,y){return `<g class="rose" transform="translate(${x} ${y})"><circle r="13" class="rose-c"/><path d="M0 -11 L3 0 L0 11 L-3 0 Z" class="rose-s"/><path d="M0 -11 L3 0 L-3 0 Z" class="rose-n"/><text y="-15" text-anchor="middle">N</text></g>`;}
 const EMPTY_ILL=`<svg class="empty-ill" viewBox="0 0 240 120" aria-hidden="true"><rect x="20" y="70" width="200" height="34" rx="8" class="h-soil"/><rect x="20" y="70" width="200" height="34" rx="8" fill="url(#tx-soil-e)"/><defs><pattern id="tx-soil-e" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" class="tx-g"/><circle cx="6.5" cy="7" r=".7" class="tx-g"/></pattern></defs><g class="e-sprout"><path d="M70 72 V60 M70 63 q-7 0 -9 -7 q7 0 9 7 M70 61 q6 -1 8 -7 q-6 0 -8 7"/></g><g class="e-sprout"><path d="M120 72 V56 M120 60 q-8 0 -10 -8 q8 0 10 8 M120 58 q7 -1 9 -8 q-7 0 -9 8"/></g><g class="e-sprout"><path d="M170 72 V62 M170 65 q-6 0 -8 -6 q6 0 8 6"/></g><path d="M196 34 h-22 l-4 12 h30 z M200 38 q14 0 16 12 M174 40 l-14 -10" class="e-can"/><g class="e-drop"><circle cx="154" cy="40" r="1.6"/><circle cx="150" cy="47" r="1.6"/><circle cx="157" cy="49" r="1.6"/></g></svg>`;
 const HERO_ILL=`<svg class="empty-hero" viewBox="0 0 360 172" role="img" aria-label="Corte de um plantio sintrópico com os cinco estratos: abóbora no rasteiro, couve e alface no baixo, bananeira no médio, frutífera no alto e uma árvore de copa larga no emergente">
@@ -3335,7 +3359,7 @@ function drawPlan(p){
   if(p.rings)g+=ringsPlan(p,K,L,W);
   else p.strips.forEach(s=>{if(s.t==='bed')g+=`<rect class="s-bed" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="4"/><rect fill="url(#tx-soil)" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="4"/>`;if(s.t==='line')g+=`<rect fill="url(#tx-mulch)" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="${s.h*K/2}"/>`;if(s.t==='line')g+=`<rect class="s-line" x="2" y="${s.y*K+1}" width="${L*K-4}" height="${s.h*K-2}" rx="${s.h*K/2}"/>`;});
   let cobLab='';
-  if(p.cobre&&p.cobre.length){g+=p.cobre.map(q=>`<rect class="s-cobre c${q.k%3}" x="${((q.x-q.c/2)*K).toFixed(1)}" y="${((q.y-q.c/2)*K).toFixed(1)}" width="${(q.c*K+.6).toFixed(1)}" height="${(q.c*K+.6).toFixed(1)}"/>`).join('');
+  if(p.cobre&&p.cobre.length){g+=cobRuns(p).map(r=>{const a=`x="${(r.x0*K).toFixed(1)}" y="${(r.y0*K).toFixed(1)}" width="${((r.x1-r.x0)*K+.6).toFixed(1)}" height="${((r.y1-r.y0)*K+.6).toFixed(1)}"`;return `<rect class="s-cobre c${r.k%3}" ${a}/><rect fill="url(#tx-folha)" ${a}/>`;}).join('')+cobPath(p,(x,y)=>[x*K,y*K]);
     // um rótulo por forrageira, dentro do terreno, no trecho dela com menos plantas por cima (desenhado depois das plantas)
     const usados=[];[...new Set(p.cobre.map(q=>q.s))].forEach(s=>{const Q=p.cobre.filter(q=>q.s===s);
       const t=`${s.n.replace(/ \(.*\)$/,'')} · ${fmt(Q.length*Q[0].c*Q[0].c)} m² · ${p.count[s.id]||0} mudas`,hw=t.length*3.3/K,hh=8/K;
@@ -3708,6 +3732,9 @@ function draw3D(p,raio){
     g+=`<polygon class="${cls}" points="${P([iso(.05,s.y+.03,z),iso(L-.05,s.y+.03,z),iso(L-.05,s.y+s.h-.03,z),iso(.05,s.y+s.h-.03,z)])}"/>`;
     g+=`<polygon fill="url(#${s.t==='bed'?'tx-soil':'tx-mulch'})" points="${P([iso(.05,s.y+.03,z),iso(L-.05,s.y+.03,z),iso(L-.05,s.y+s.h-.03,z),iso(.05,s.y+s.h-.03,z)])}"/>`;});
   }
+  if(p.cobre&&p.cobre.length){const z=.12;// tapete de forrageira (10 a 20 cm de altura) no chão livre, por baixo das plantas
+    cobRuns(p).forEach(r=>{const pp=P([iso(r.x0,r.y0,z),iso(r.x1,r.y0,z),iso(r.x1,r.y1,z),iso(r.x0,r.y1,z)]);g+=`<polygon class="s-cobre s-cobre3 c${r.k%3}" points="${pp}"/><polygon fill="url(#tx-folha)" points="${pp}"/>`;});
+    g+=cobPath(p,(x,y)=>iso(x,y,z));}
   if(p.rings){// anéis em volta do lago, recortados no limite do terreno
     const L2=p.lago,ringPts=(r,z)=>{const a=[];for(let i=0;i<72;i++){const t=i/72*Math.PI*2;a.push(iso(L2.cx+Math.cos(t)*r,L2.cy+Math.sin(t)*r,z));}return a;};
     const dP=a=>'M'+a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L')+'Z';
@@ -3866,7 +3893,7 @@ function draw3D(p,raio){
       g+=`</g>`;});
     if(DM){
       // largura de cada faixa (canteiro, rua, linha de árvores), com setas, ao longo da borda direita do terreno
-      const nm={bed:'canteiro',path:'rua',line:'árvores'};const X=n=>n.toFixed(1);
+      const nm={bed:p.manchas?'chão coberto':'canteiro',path:'rua',line:'árvores'};const X=n=>n.toFixed(1);
       g+=`<defs><marker id="dm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9Z" class="dm-hd"/></marker></defs>`;
       const [ex0,ey0]=iso(L,0,0),[ex1,ey1]=iso(L+DM+.12,0,0);g+=`<line class="dm-ext" x1="${X(ex0)}" y1="${X(ey0)}" x2="${X(ex1)}" y2="${X(ey1)}"/>`;
       p.strips.forEach(st=>{const y0=st.y,y1=st.y+st.h;
@@ -4112,12 +4139,12 @@ function legend(p,extra){
   ids.sort((a,b)=>order.indexOf(BYID[a].e)-order.indexOf(BYID[b].e)||BYID[a].n.localeCompare(BYID[b].n));
   const kindOf=id=>{const q=p.pts.find(x=>x.s.id===id);return q?q.kind:'bed';};
   const fnt=s=>{const R=REFS[s.src];const R2=R&&R.n?R:REFS.PR;return `<span class="fn" title="${esc(R2.t)}"><sup class="ref">${R2.n}</sup></span>`;};
-  const spTxt=s=>{const k=kindOf(s.id);if(k==='tree')return `${cm_(s.ep)} entre árvores na linha`+fnt(s);if(k==='med')return '1 m entre plantas na linha'+fnt(s);const d=1/(s.el*s.ep);return `${cm_(s.ep)} na fileira · ${cm_(s.el)} entre fileiras`+fnt(s)+` · ${d>=1?fmt(d,0):fmt(d,2)} por m²`;};
+  const spTxt=s=>{const cq=p.cobre&&p.cobre.filter(q=>q.s.id===s.id);if(cq&&cq.length)return `<span class="cob-sw c${cq[0].k%3}" aria-hidden="true"></span>forrageira: cobre ${fmt(cq.reduce((a,q)=>a+q.c*q.c,0))} m² do chão livre · ${p.count[s.id]||0} mudas, ${cobreComo(s)}`;const k=kindOf(s.id);if(k==='tree')return `${cm_(s.ep)} entre árvores na linha`+fnt(s);if(k==='med')return '1 m entre plantas na linha'+fnt(s);const d=1/(s.el*s.ep);return `${cm_(s.ep)} na fileira · ${cm_(s.el)} entre fileiras`+fnt(s)+` · ${d>=1?fmt(d,0):fmt(d,2)} por m²`;};
   const cmpTxt=()=>'';
   const strips=p.strips||[];const ruas=strips.filter(x=>x.t==='path'),cant=strips.filter(x=>x.t==='bed'),lin=strips.filter(x=>x.t==='line');
   const ruaTxt=[ruas.length?`ruas de ${[...new Set(ruas.map(r=>cm_(r.h)))].join(' e ')}`:'',cant.length?`canteiros de ${[...new Set(cant.map(r=>cm_(r.h)))].join(' e ')}`:'',lin.length?`linhas de árvores de ${cm_(lin[0].h)}`:''].filter(Boolean).join(' · ');
   const ic=(p.interc||[]).map(x=>`${x.steps.slice(0,x.g.length===2?1:x.g.length).map(([a,b,d])=>`${esc(a.n)} ↔ ${esc(b.n)} ${cm_(d)}`).join(', ')} (fileiras a ${cm_(x.rowGap)})`);
-  const natK=ids.some(i=>BYID[i]&&(BYID[i].o==='N'||BYID[i].o==='E'))?`<p class="hint"><span class="nat-k" aria-hidden="true"></span>Contorno verde no desenho: espécie nativa ou endêmica do Brasil.</p>`:'';
+  const natK=ids.some(i=>BYID[i]&&(BYID[i].o==='N'||BYID[i].o==='E'))?`<p class="hint"><span class="nat-k" aria-hidden="true"></span>Contorno azul no desenho: espécie nativa ou endêmica do Brasil.</p>`:'';
   return natK+`<div class="sp-sum">${ruaTxt?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
    +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm"><span class="nm-r">${oBd(s)}${nmL(s)}</span><small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
 }
@@ -5354,8 +5381,11 @@ button.gl-t{border:0;background:none;padding:0;margin:0;font:inherit;color:inher
 .legend .lg .nm-r{min-height:22px;line-height:1.3;row-gap:2px}
 .legend .lg .nm .o-bd{min-width:18px}
 .legend .lg .q{flex:none;line-height:22px;white-space:nowrap}
-.nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid #2F8A3B;vertical-align:-2px;margin-right:4px}
-svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
+:root{--nat-ring:#2B57D6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nat-ring:#8EAEFF}}
+:root[data-theme="dark"]{--nat-ring:#8EAEFF}
+.nat-k{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.4px solid var(--nat-ring);vertical-align:-2px;margin-right:4px}
+svg .nat-r{fill:none;stroke:var(--nat-ring);pointer-events:none}
 .cat .cat-n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.cat .cat-n .cat-nat{font-size:11.5px;font-weight:600;color:#2F7A38}
 /* muda de árvore no vaso */
 .mv-bg{fill:var(--surface);stroke:#2F8A3B;stroke-width:1.6}.mv-ar{fill:none;stroke:#2F8A3B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mv-gr{fill:none;stroke:var(--trunk,#8a5a2b);stroke-width:2.2;stroke-linecap:round}
@@ -5368,7 +5398,10 @@ svg .nat-r{fill:none;stroke:#2F8A3B;pointer-events:none}
 .mv-cuid{margin:4px 0 14px}.mv-sin{margin:6px 0;padding-left:20px}.mv-sin li{margin:3px 0}
 .cal .vt-tag{font-size:10.5px}
 /* medidor de estratos (resumo do plano) */
-.s-cobre{fill:rgba(47,138,59,.28);shape-rendering:crispEdges}.s-cobre.c1{fill:rgba(196,160,40,.30)}.s-cobre.c2{fill:rgba(120,90,170,.22)}.lab-cobre{font-size:11px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.s-cobre{fill:#A6CB8C;shape-rendering:crispEdges}.s-cobre.c1{fill:#E6D186}.s-cobre.c2{fill:#CDBDE3}.s-cobre3{stroke-width:.9;stroke:#A6CB8C}.s-cobre3.c1{stroke:#E6D186}.s-cobre3.c2{stroke:#CDBDE3}.tx-f{fill:rgba(28,84,36,.45)}
+.s-cobre-l{fill:none;stroke:#2F8A3B;stroke-width:1.2;stroke-linecap:round}.s-cobre-l.c1{stroke:#9C7A12}.s-cobre-l.c2{stroke:#6A4C9C}
+.cob-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;background:#A6CB8C;border:1.5px solid #2F8A3B}.cob-sw.c1{background:#E6D186;border-color:#9C7A12}.cob-sw.c2{background:#CDBDE3;border-color:#6A4C9C}
+.cob-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.3;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap;color:#2F7A38;background:rgba(166,203,140,.35);border:1px solid rgba(47,138,59,.45)}.lab-cobre{font-size:11px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .s-mancha{fill:rgba(47,138,59,.12);stroke:rgba(47,138,59,.55);stroke-width:1}
 .em{margin:6px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .em-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.em-h b{font-size:14px}
