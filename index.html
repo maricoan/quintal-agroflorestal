@@ -2358,7 +2358,9 @@ function plan0(){
       // prioridade para o que você já tem: ocupa lugares de plantas sem limite, do mesmo tipo e de tamanho igual ou maior
       const kind=have.length?have[0].kind:(isTree(s)?'tree':isMed(s)?'med':'bed');
       const cands=p.pts.filter(q=>q.kind===kind&&q.s!==s&&!S.tenho[q.s.id]&&(kind==='tree'?isTree(q.s):foot(q.s)>=foot(s)-1e-6));
-      for(const q of cands){if((p.count[s.id]||0)>=max)break;const o=q.s;
+      // na mata densa, quem você tem em quantidade não toma o lugar das outras: no máximo uma vez e meia a parte igual
+      const naMata=!!(p.mata&&have.length&&have[0].core),mt=naMata?p.pts.filter(q=>q.core&&q.kind===kind):[],teto=naMata?Math.max(have.length,Math.ceil(1.5*mt.length/Math.max(2,new Set(mt.map(q=>q.s.id)).size))):Infinity;
+      for(const q of cands){if((p.count[s.id]||0)>=Math.min(max,teto))break;if(naMata&&!q.core)continue;const o=q.s;
         if((p.count[o.id]||0)<=1)continue; // não some com nenhuma planta escolhida
         p.count[o.id]--;if(!p.count[o.id])delete p.count[o.id];
         const fs=foot(s),c0=q.cell!=null?q.cell:fs;q.s=s;p.count[s.id]=(p.count[s.id]||0)+1;
@@ -2852,11 +2854,13 @@ const rf=k=>REFS[k]&&REFS[k].n?`<sup class="ref">${REFS[k].n}</sup>`:'';
 const nativa=s=>s.o==='N'||s.o==='E';
 // proporção de mudas por estrato: meio das faixas do manual (IVN, 2019); a correspondência com os estratos do app é do próprio app
 const MATA_EST={E:[15,20],A:[40,50],M:[25,30],H:[8,12]},MATA_D=.62;
+// parte da mata que continua plantada quando ela cede lugar a outras plantas escolhidas (ver planManchas)
+let MATA_CEDE=1;
 const mataEst=q=>q.kind==='bed'?'H':q.s.e;
 function mataDensa(sp,ervas,outros,AREA,inside,add){
   const [L,W]=LW(),A=aguaGeo(),rio=A&&A.t==='rio';
   const out={cells:[],n:0,area:0,near:()=>false,longe:[],yc:W,capada:false,sp:0};if(!sp.length)return out;
-  const frac=!outros?1:({33:1/3,50:.5,100:1}[S.mata||50]||.5);
+  const frac=(!outros?1:({33:1/3,50:.5,100:1}[S.mata||50]||.5))*MATA_CEDE;
   const cap=s=>S.tenho&&S.tenho[s.id]&&S.tenho[s.id].n!=null?S.tenho[s.id].n:Infinity;
   // faixa de baixo (sul, ou junto do rio) com a parte pedida do terreno
   const G=.25,cells=[];for(let y=W-G/2;y>0;y-=G)for(let x=G/2;x<L;x+=G)if(inside(x,y,0))cells.push({x,y,c:G,k:0});
@@ -2878,11 +2882,17 @@ function mataDensa(sp,ervas,outros,AREA,inside,add){
   // meta de cada espécie: proporção do estrato dividida entre as espécies dele
   const ls=[...new Set(all.filter(o=>o.cap>0).map(o=>o.l))],mid=l=>(MATA_EST[l][0]+MATA_EST[l][1])/2,sw=ls.reduce((a,l)=>a+mid(l),0);
   all.forEach(o=>{o.t=o.cap>0?Math.min(o.cap,Math.max(.5,P.length*mid(o.l)/sw/all.filter(z=>z.l===o.l&&z.cap>0).length)):0;});
+  // nenhuma árvore toma a mata: com três espécies ou mais, cada uma fica com no máximo uma vez e meia a parte igual; a sobra vai para as outras (escolha do app)
+  {const tr=all.filter(o=>o.l!=='H'&&o.cap>0),tot=tr.reduce((a,o)=>a+o.t,0);
+    if(tr.length>2)for(let k=0;k<8;k++){const mx=1.5*tot/tr.length;let so=0;tr.forEach(o=>{if(o.t>mx+1e-6){so+=o.t-mx;o.t=mx;}});if(so<.01)break;
+      const rec=tr.filter(o=>o.t<Math.min(mx,o.cap)-1e-6),sr=rec.reduce((a,o)=>a+o.t,0);if(!sr)break;rec.forEach(o=>{o.t=Math.min(mx,o.cap,o.t+so*o.t/sr);});}}
   const done=[];
   P.slice().sort((a,b)=>a.o-b.o).forEach(q=>{let b=null,bv=1e9;const viz=done.filter(z=>Math.abs(z.x-q.x)<.8&&Math.abs(z.y-q.y)<.8);
     all.forEach(o=>{if(o.n>=o.cap||!pode(q,o.l==='H'?{_h:1}:o.s))return;if(o.l==='H'&&o.n>=o.t)return;
       const v=(o.n+.5)/o.t+viz.filter(z=>z.o===o).length*.6+viz.filter(z=>z.o.l===o.l).length*.05;if(v<bv){bv=v;b=o;}});
     if(!b)return;b.n++;done.push({x:q.x,y:q.y,o:b});});
+  // toda espécie escolhida entra: quem ficou de fora toma o lugar de uma muda da espécie que tem mais
+  all.filter(o=>!o.n).forEach(o=>{const h=o.l==='H'?{_h:1}:o.s;let q=null;done.forEach(z=>{if(z.o.n>1&&pode(z,h)&&(!q||z.o.n>q.o.n))q=z;});if(q){q.o.n--;q.o=o;o.n=1;}});
   done.forEach(q=>add(q.o.s,q.x,q.y,q.o.l==='H'?'bed':'tree',.4,1));
   out.n=done.length;out.sp=all.filter(o=>o.n&&o.l!=='H').length;out.yc=yc;
   // área ocupada, em quadrados de 25 cm
@@ -2893,7 +2903,18 @@ function mataDensa(sp,ervas,outros,AREA,inside,add){
   out.near=(x,y,rr)=>{if(!M.size)return false;if(hit(x,y))return true;if(!rr)return false;for(let k=0;k<8;k++){const t=k*Math.PI/4;for(let d=G;d<rr+G;d+=G){const e=Math.min(d,rr);if(hit(x+Math.cos(t)*e,y+Math.sin(t)*e))return true;}}return false;};
   return out;
 }
+// planta nova sem lugar: a mata cede espaço aos poucos (as espécies com mais mudas perdem mais) até a planta caber
 function planManchas(sel){
+  const fora=p=>p.naoCoube.concat(p.dropped).filter(s=>!p.longeAgua.includes(s)).length;
+  const nM=p=>p.pts.filter(q=>q.core&&q.kind==='tree').length,nE=p=>new Set(p.pts.filter(q=>q.core).map(q=>q.s.id)).size;
+  MATA_CEDE=1;const p0=planManchas1(sel);let best=p0,bf=fora(p0);
+  if(!bf||!p0.mata)return p0;
+  try{for(const c of [.9,.8,.7,.6,.5,.4,.3]){MATA_CEDE=c;const p=planManchas1(sel);if(!p.mata||nE(p)<nE(p0))break;const f=fora(p);if(f<bf){best=p;bf=f;}if(!f)break;}}
+  finally{MATA_CEDE=1;}
+  if(best!==p0)best.mata.cedeu=nM(p0)-nM(best);
+  return best;
+}
+function planManchas1(sel){
   const [L,W]=LW();const circ=isCirc();const AREA=areaM2();
   const inside=(x,y,m)=>circ?Math.hypot(x-L/2,y-L/2)<=L/2-m:(x>=m&&x<=L-m&&y>=m&&y<=W-m);
   const trees=sel.filter(isTree),meds=sel.filter(s=>isMed(s)),cobreSp=sel.filter(isCobre),bedSp=sel.filter(s=>isBed(s)&&!isTree(s)&&!isMed(s)&&!isCobre(s));
@@ -5373,7 +5394,7 @@ function update(fromInput){
       <div class="seg" id="vista"${p.sel.length?'':' hidden'}><button type="button" data-v="planta" aria-pressed="${!v3&&!vr}">Vista de cima</button><button type="button" data-v="raio" aria-pressed="${vr}">Espaço de cada planta</button><button type="button" data-v="3d" aria-pressed="${v3}">Vista 3D</button></div></div>
       ${p.sel.length&&!p.manchas?`<div class="stats"><div class="stat"><b>${p.beds.length}</b><span>${p.beds.length===1?'canteiro':'canteiros'}</span></div><div class="stat"><b>${p.lines.length}</b><span>${isMob()?(p.lines.length===1?'linha':'linhas'):p.lines.length===1?'linha de árvores':'linhas de árvores'}</span></div></div>`:''}
       ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button>${isMob()&&!v3&&!vr?`<button type="button" class="bt-cota" data-cotas aria-pressed="${!!S.cotas}">Medidas</button>`:''}</div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Terreno:</b> escolha forma, medidas e quanto sol recebe.</li><li><b>Solo:</b> marque o mato que já nasce ali (opcional).</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias entre cada planta.</li></ol><p hidden>`)}
-      ${capAlert(p)}
+      ${capAlert(p)}${p.mata&&p.mata.cedeu>0?`<p class="hint">Para caber tudo o que você escolheu, a mata densa ficou com ${p.mata.cedeu} ${p.mata.cedeu===1?'muda':'mudas'} a menos.</p>`:''}
       ${legend(p,p.sel.length?comprasPanel(p):'')}${p.sel.length?shareBar():''}
       ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.mata?'O trecho verde-escuro é a mata densa: árvores nativas a cerca de 60 cm umas das outras, com as espécies misturadas. Os círculos pequenos no trecho claro são as manchas de plantas baixas e as plantas médias. ':''}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Só entram plantas nativas. As árvores ficam a 4, 6 ou 10 m umas das outras, conforme o porte, e as de solo encharcado ficam no anel mais perto da água.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Linhas de árvores (faixa escura) com palha grossa.'+(p.lines.length?' As linhas ficam no sentido norte–sul, para todas as ruas receberem sol direto em alguma hora do dia. Gire o projeto no seu terreno até a rosa dos ventos bater com o norte.':''))+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha mistura os estratos, e os pares que cooperam ficam perto. As do mesmo estrato ficam o mais longe possível umas das outras.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details>${p.sel.length&&!v3&&!vr?'<p class="hint" style="font-size:12px;border-top:1px solid var(--line);padding-top:8px">* O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>':''}</section>`;
     if(!aguaGeo()||p.mata||miya())h+=estratoMeter(p);
