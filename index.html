@@ -979,7 +979,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
           <li><span class="ico-w" data-ico="N"></span>Nativa: ocorre naturalmente no Brasil</li>
           <li><span class="ico-w" data-ico="Z"></span>Naturalizada: veio de fora e se reproduz sozinha aqui</li>
           <li><span class="obd obd-e">Endêmica do <svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect x=".5" y=".5" width="19" height="13" rx="1.5" fill="#3FCB6B" stroke="#F3F2E5" stroke-width="1"/><path d="M10 2 L17.8 7 L10 12 L2.2 7 Z" fill="#FFE94D"/><circle cx="10" cy="7" r="3" fill="#2F5FD0"/><path d="M7.2 6.6 Q10 5.6 12.8 7.2" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Endêmica: só ocorre naturalmente no Brasil</li>
-          <li><span class="obd obd-am">Ameaçada VU</span>Ameaçada de extinção na lista oficial (Portaria MMA nº 300/2022): VU vulnerável, EN em perigo, CR criticamente em perigo</li>
+          <li><span class="obd obd-am">Ameaçada VU</span>Ameaçada de extinção: VU vulnerável, EN em perigo, CR criticamente em perigo</li>
           <li><span class="ico-w" data-ico="X"></span>Exótica cultivada: veio de fora e depende de cultivo</li>
           <li><span class="cer-tag"><svg class="cer-ic" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 17h16" class="cer-g"/><path d="M10 17c0-3-1.4-4.4-.6-6.6M9.4 10.4c-1.6-.4-2.6-1.4-3-2.6M9.6 10.6c1.4-.8 2.6-.8 3.6-2"/><path d="M2.6 7.4c1.2-2.6 4.4-3.6 7-3.2 2.8-.6 6 .6 7.6 3.4-2.4.8-5 1-7.6.6-2.6.4-4.8.2-7-.8z" class="cer-c"/></svg></span>Cerrado paulista: espécie do cerrado de São Paulo</li>
         </ul>
@@ -994,7 +994,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
           <li><span class="chip off leg-off">Planta</span>Botão mais apagado: a planta não combina com o sol do seu espaço. Pede mais sol do que ele recebe ou prefere sombra. Dá para escolher mesmo assim; passe o mouse para ver o motivo.</li>
         </ul>
         </details>
-        <details class="tenho" id="tenhoBox"><summary><svg class="cat-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 12.2h2.4l2.5-1h3.1c.7 0 1.2.5 1.2 1.1s-.5 1.1-1.2 1.1H7.4"/><path d="M1.5 15.6h2.8l3 1.1c.6.2 1.3.2 1.9-.1l6.1-3c.6-.3.7-1.1.2-1.5-.4-.3-1-.3-1.4 0l-3.4 1.8"/><path d="M10 10.4V5.2M10 7.6c-1.9 0-3-1.1-3.2-2.9 1.9 0 3 1.1 3.2 2.9zM10 6.4c.2-1.8 1.3-2.8 3.1-2.8-.2 1.8-1.3 2.8-3.1 2.8z"/></svg><span>Já tem mudas, sementes ou estacas? <span class="cat-sub">Escolha aqui o que já tem disponível antes de começar seu projeto.</span></span></summary>
+        <details class="tenho" id="tenhoBox"><summary><svg class="cat-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 12.2h2.4l2.5-1h3.1c.7 0 1.2.5 1.2 1.1s-.5 1.1-1.2 1.1H7.4"/><path d="M1.5 15.6h2.8l3 1.1c.6.2 1.3.2 1.9-.1l6.1-3c.6-.3.7-1.1.2-1.5-.4-.3-1-.3-1.4 0l-3.4 1.8"/><path d="M10 10.4V5.2M10 7.6c-1.9 0-3-1.1-3.2-2.9 1.9 0 3 1.1 3.2 2.9zM10 6.4c.2-1.8 1.3-2.8 3.1-2.8-.2 1.8-1.3 2.8-3.1 2.8z"/></svg><span>Já tem mudas, sementes ou estacas? <span class="cat-sub">Escolha o que já tem antes de começar.</span></span></summary>
           <div class="tenho-f">
             <label class="sr" for="tnPlanta">Planta</label><input id="tnPlanta" list="tnLista" type="text" placeholder="Planta (ex.: helicônia)" autocomplete="off">
             <datalist id="tnLista"></datalist>
@@ -2309,12 +2309,13 @@ function plan(){
       });
       if(!p.count[s.id])delete p.count[s.id];
       info.no=max;
-    }else if(max!=null&&have.length<max){
+    }else if(max!=null&&have.length<max&&!(p.cobre&&p.cobre.some(q=>q.s===s))){
       // prioridade para o que você já tem: ocupa lugares de plantas sem limite, do mesmo tipo e de tamanho igual ou maior
       const kind=have.length?have[0].kind:(isTree(s)?'tree':isMed(s)?'med':'bed');
       const cands=p.pts.filter(q=>q.kind===kind&&q.s!==s&&!S.tenho[q.s.id]&&(kind==='tree'?isTree(q.s):foot(q.s)>=foot(s)-1e-6));
       for(const q of cands){if((p.count[s.id]||0)>=max)break;const o=q.s;
-        if((p.count[o.id]||0)<=1)continue; // não some com nenhuma planta escolhidap.count[o.id]--;if(!p.count[o.id])delete p.count[o.id];
+        if((p.count[o.id]||0)<=1)continue; // não some com nenhuma planta escolhida
+        p.count[o.id]--;if(!p.count[o.id])delete p.count[o.id];
         const fs=foot(s),c0=q.cell!=null?q.cell:fs;q.s=s;p.count[s.id]=(p.count[s.id]||0)+1;
         // no lugar de uma planta maior cabem várias menores: preenche o quadrado dela no espaçamento certo
         const k=kind==='bed'&&fs>0?Math.max(1,Math.floor(c0/fs+1e-6)):1;
@@ -2329,6 +2330,11 @@ function plan(){
       if(kind==='med'||kind==='bed'||(kind==='tree'&&pequena(s)))noCanteiro(p,s,max,kind);
       info.no=p.count[s.id]||0;
     }
+    // trava final: nunca mais plantas do que as que você tem (as forrageiras já vêm limitadas pela área)
+    if(max!=null&&!(p.cobre&&p.cobre.some(q=>q.s===s))){const mine=p.pts.filter(q=>q.s===s);
+      if(mine.length>max){mine.slice(max).forEach(q=>{const i=p.pts.indexOf(q);if(i>=0)p.pts.splice(i,1);});}
+      if(p.count[s.id]>max)p.count[s.id]=max;if(!p.count[s.id])delete p.count[s.id];
+      info.no=p.count[s.id]||0;}
     p.tenho.push(info);
   });
   return p;
@@ -4322,7 +4328,9 @@ function myPot(sel){
   const tight=order.some(fillable);
   const placed=[],under=[];let uV=0;
   const volOf=s=>{const h=!isHost(s)&&placed.find(p=>isHost(p.s)&&underOk(p.s,s));return [h?s.v*.5:s.v,h];};
+  const tenN=s=>S.tenho&&S.tenho[s.id]&&S.tenho[s.id].n!=null?S.tenho[s.id].n:null,nOf=s=>placed.filter(q=>q.s===s).length;
   order.forEach(s=>{
+    if(tenN(s)===0)return;
     const [vv,h]=volOf(s);
     if(uV+vv>V+.01){out.push([s,s.v>V?`precisa de pelo menos ${fmt(s.v,2)} L`:`falta terra (precisa de ${fmt(vv,0)} L; sobram ${fmt(Math.max(0,V-uV),0)} L)`]);return;}
     const nTsel=order.filter(o=>o.arv).length;
@@ -4334,7 +4342,7 @@ function myPot(sel){
   const base=placed.slice();
   let queue=order.filter(s=>fillable(s)&&placed.some(p=>p.s===s));
   for(let guard=0;queue.length&&guard<200;guard++){const next=[];
-    queue.forEach(s=>{const [v0]=volOf(s);const vv=Math.min(v0,Math.PI*prad(s)*prad(s)*(H/100)*1000*.85);if(uV+vv>V+.01)return;const p=latticePlace(m,placed,s);if(!p)return;placed.push(p);uV+=vv;next.push(s);});
+    queue.forEach(s=>{if(tenN(s)!=null&&nOf(s)>=tenN(s))return;const [v0]=volOf(s);const vv=Math.min(v0,Math.PI*prad(s)*prad(s)*(H/100)*1000*.85);if(uV+vv>V+.01)return;const p=latticePlace(m,placed,s);if(!p)return;placed.push(p);uV+=vv;next.push(s);});
     queue=next;}
   const fit=sel.filter(s=>placed.some(p=>p.s===s));
   const count={};placed.forEach(p=>{count[p.s.id]=(count[p.s.id]||0)+1;});
