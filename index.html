@@ -895,6 +895,15 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
             <button type="button" data-v="manchas">Manchas (jardim sintrópico)</button>
           </div>
         </div>
+        <div class="field" id="mataF" hidden>
+          <span class="lbl">Quanto do terreno vira mata densa?</span>
+          <div class="seg" id="mata">
+            <button type="button" data-v="33">Um terço</button>
+            <button type="button" data-v="50">Metade</button>
+            <button type="button" data-v="100">Tudo</button>
+          </div>
+          <p class="hint" id="mataHint"></p>
+        </div>
         <div class="field" id="medD" hidden><label class="lbl" for="inD">Diâmetro</label><div class="unit"><input id="inD" type="number" min="1" max="40" step="0.1"><span>m</span></div></div>
         <div class="field" id="potF" hidden>
           <span class="lbl">Vasos</span>
@@ -1334,7 +1343,7 @@ const REFS={
  IPE:{n:5,t:'IPÊ – Instituto de Pesquisas Ecológicas. Café com Floresta: implantação de sistemas agroflorestais.',u:'https://ipe.org.br/images/implantacao-pdf.pdf'},
  WIKI:{n:49,t:'Wikipédia, a enciclopédia livre. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://pt.wikipedia.org'},
  COMMONS:{n:50,t:'Wikimedia Commons. Fotos das espécies; o autor e a licença estão na página de cada arquivo.',u:'https://commons.wikimedia.org'},
- INAT:{n:51,t:'iNaturalist. Fotos de observações das espécies; o autor e a licença estão em cada foto.',u:'https://www.inaturalist.org'},ABR:{n:53,t:'Abreu, A. H. M. de et al. Produção de mudas e crescimento inicial em campo de Enterolobium contortisiliquum produzidas em diferentes recipientes. Floresta, v. 45, n. 1, p. 141-150, 2015. Mudas de árvore nativa em sacos plásticos de 14 × 20 cm (1.248 cm³) ou tubetes de 280 cm³.',u:'https://core.ac.uk/download/328062691.pdf'},GOT:{n:54,t:'Rebello, J. F. S.; Sakamoto, D. G. Agricultura sintrópica segundo Ernst Götsch. Reviver, 2021. Cada estrato gera sombra igual à soma das copas (20, 40, 60 e 80%); placenta: ciclo de até 2 anos. Ocupação por estrato também em Andrade, D. O que é Agricultura Sintrópica (Wikifarmer).',u:'https://crabgrass.riseup.net/assets/793860/Agricultura+Sintropica+segundo+Ernst.pdf'},KES:{n:55,t:'Embrapa; FAU USP; SIMA. Kit Elaborador de Sistemas Agroflorestais: Mata Atlântica e Cerrado – SP. Árvores espaçadas pelo porte: frutíferas médias a cerca de 4 m; altas mais longe.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1151778/1/Queiroga-Kit-elaborador-2022.pdf'},CVSP:{n:56,t:'Prefeitura de São Paulo. Guia de Corredores Verdes, 2025, seção 6.2.1: árvores só nativas do município (Portaria 26/SVMA/2024), faixa livre de 1,20 m, herbáceas no coroamento das mudas, jardins de polinizadores.',u:'https://prefeitura.sp.gov.br/documents/d/meio_ambiente/guia-corredores-verdes-2025_paginas-pdf'},EAC:{n:57,t:'Embrapa Acre. Amendoim forrageiro: plantio manual de alto rendimento para pequenas áreas. 2021. Covas a cada 50 cm, com duas mudas de estolão (20 a 30 cm, com pelo menos 5 nós) por cova.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1138003/1/27244.pdf'},ECV:{n:52,t:'Oliveira, M. C. de. Viveiro e produção de mudas de algumas espécies arbóreas nativas do Cerrado. Embrapa Cerrados, Documentos 147, 2005. Muda pronta para o campo com 30 a 40 cm; em geral cerca de 6 meses no viveiro, até 12; 30 dias de rustificação; mudas velhas ficam com raízes enoveladas; plantio no início das chuvas.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/859972/1/doc147.pdf'},
+ INAT:{n:51,t:'iNaturalist. Fotos de observações das espécies; o autor e a licença estão em cada foto.',u:'https://www.inaturalist.org'},ABR:{n:53,t:'Abreu, A. H. M. de et al. Produção de mudas e crescimento inicial em campo de Enterolobium contortisiliquum produzidas em diferentes recipientes. Floresta, v. 45, n. 1, p. 141-150, 2015. Mudas de árvore nativa em sacos plásticos de 14 × 20 cm (1.248 cm³) ou tubetes de 280 cm³.',u:'https://core.ac.uk/download/328062691.pdf'},GOT:{n:54,t:'Rebello, J. F. S.; Sakamoto, D. G. Agricultura sintrópica segundo Ernst Götsch. Reviver, 2021. Cada estrato gera sombra igual à soma das copas (20, 40, 60 e 80%); placenta: ciclo de até 2 anos. Ocupação por estrato também em Andrade, D. O que é Agricultura Sintrópica (Wikifarmer).',u:'https://crabgrass.riseup.net/assets/793860/Agricultura+Sintropica+segundo+Ernst.pdf'},KES:{n:55,t:'Embrapa; FAU USP; SIMA. Kit Elaborador de Sistemas Agroflorestais: Mata Atlântica e Cerrado – SP. Árvores espaçadas pelo porte: frutíferas médias a cerca de 4 m; altas mais longe.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1151778/1/Queiroga-Kit-elaborador-2022.pdf'},CVSP:{n:56,t:'Prefeitura de São Paulo. Guia de Corredores Verdes, 2025, seção 6.2.1: árvores só nativas do município (Portaria 26/SVMA/2024), faixa livre de 1,20 m, herbáceas no coroamento das mudas, jardins de polinizadores.',u:'https://prefeitura.sp.gov.br/documents/d/meio_ambiente/guia-corredores-verdes-2025_paginas-pdf'},IVN:{n:58,t:'Bruns, M. et al. Tiny Forest Planting Method: Handbook. IVN Natuureducatie, 2019. Método Miyawaki: 3 mudas por m², 30 cm ou mais entre mudas, espécies e estratos misturados sem fileiras; copa alta 15–20%, árvores 40–50%, arbustos 25–30%, herbáceas 8–12%; faixa de 4 m ou mais de largura; pelo menos 25 espécies nativas; cobertura morta de 15 cm.',u:'https://www.greenflagaward.org/media/2136/tf_handbook_2019_english_0.pdf'},ICL:{n:59,t:'ICLEI South Asia. Guidelines for Development of Miyawaki Forests in India. 2022. Depois de estabilizar, a mata fica com 0,5 a 2,5 árvores por m².',u:'https://southasia.iclei.org/wp-content/uploads/2025/12/Guidelines-for-Miyawaki-Forest.pdf'},MOR:{n:60,t:'Morales, N. S.; Fernández, I. C.; Durán, L.; Craven, D. Tiny forests, huge claims: the evidence gap behind the Miyawaki method for forest restoration. Journal of Applied Ecology, 63(1), e70242, 2026. Revisão de 51 publicações: faltam provas para várias das vantagens atribuídas ao método.',u:'https://doi.org/10.1111/1365-2664.70242'},EAC:{n:57,t:'Embrapa Acre. Amendoim forrageiro: plantio manual de alto rendimento para pequenas áreas. 2021. Covas a cada 50 cm, com duas mudas de estolão (20 a 30 cm, com pelo menos 5 nós) por cova.',u:'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1138003/1/27244.pdf'},ECV:{n:52,t:'Oliveira, M. C. de. Viveiro e produção de mudas de algumas espécies arbóreas nativas do Cerrado. Embrapa Cerrados, Documentos 147, 2005. Muda pronta para o campo com 30 a 40 cm; em geral cerca de 6 meses no viveiro, até 12; 30 dias de rustificação; mudas velhas ficam com raízes enoveladas; plantio no início das chuvas.',u:'https://www.infoteca.cnptia.embrapa.br/bitstream/doc/859972/1/doc147.pdf'},
  FOTOMC:{n:48,t:'Coan, Mariana. Fotos enviadas pela autora do app.'},
  PR:{n:47,t:'Prática comum de horticultura (não encontrei estudo específico).'},
  C1:{n:6,t:'Salgado, A. S. et al. Consórcios alface-cenoura e alface-rabanete sob manejo orgânico. Pesquisa Agropecuária Brasileira 41(7), 2006.',u:'https://apct.sede.embrapa.br/pab/article/download/7257/4302/22735'},
@@ -1953,7 +1962,7 @@ function bindSeg(id,key){$(id).addEventListener('click',e=>{const b=e.target.clo
   // ao trocar de modo, nenhuma planta vem escolhida de antemão: some o exemplo e, em Calçada ou Jardim de chuva, as plantas que não são desse modo
   if(key==='modo'){if(S.exemplo)S.sel=[];else if(S.modo==='calcada'||S.modo==='chuva'){const ok=new Set(plantasDoModo().map(s=>s.id));S.sel=S.sel.filter(i=>ok.has(i));Object.keys(S.tenho||{}).forEach(i=>{if(!ok.has(i))delete S.tenho[i];});}}
   if(key!=='vista')S.exemplo=false;update();});}
-bindSeg('modo','modo');bindSeg('desenho','desenho');bindSeg('calcRede','calcRede');bindSeg('calcCan','calcCan');
+bindSeg('modo','modo');bindSeg('desenho','desenho');bindSeg('mata','mata');bindSeg('calcRede','calcRede');bindSeg('calcCan','calcCan');
 $('inCaW').addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(!isFinite(v))return;S.calcW=Math.min(10,Math.max(.5,v));update(true);});bindSeg('jcOrig','jcOrig');bindSeg('jcForma','jcForma');bindSeg('jcSolo','jcSolo');
 [['inJcA','jcA',1,5000],['inJcW','jcW',.6,4]].forEach(([id,k,mn,mx])=>{$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;S[k]=Math.min(mx,Math.max(mn,v));S.exemplo=false;update(true);});});bindSeg('curso','curso');bindSeg('potmode','potmode');bindSeg('pottipo','pottipo');
 [['pD','pD'],['pC','pC'],['pW','pW'],['pH','pH']].forEach(([id,k])=>{$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v)||v<=0)return;S[k]=v;S.exemplo=false;update(true);});});bindSeg('forma','forma');bindSeg('sol','sol');bindSeg('agua','agua');bindSeg('solo','solo');
@@ -2241,7 +2250,7 @@ function renderCats(){
 let WMUL=null;
 function planPeso(){
   const lim=S.modo==='chao'&&S.tenho?Object.entries(S.tenho).filter(([id,t])=>t.n!=null&&BYID[id]&&S.sel.includes(id)):[];
-  WMUL=null;if(!lim.length)return planBase();
+  WMUL=null;if(!lim.length||miya())return planBase();
   WMUL={};let p;
   try{for(let it=0;it<10;it++){p=planBase();let ok=true;
     lim.forEach(([id,t])=>{const all=p.pts.filter(q=>q.s.id===id),bed=all.filter(q=>q.kind==='bed').length,target=t.n-(all.length-bed);
@@ -2281,7 +2290,19 @@ function noCanteiro(p,s,max,kind){
   if(p.count[s.id]){if(p.naoCoube)p.naoCoube=p.naoCoube.filter(o=>o!==s);if(p.dropped)p.dropped=p.dropped.filter(o=>o!==s);
     (p.noCant=p.noCant||[]).includes(s)||p.noCant.push(s);}
 }
+// forrageiras: nas faixas e nos anéis cada ponto do canteiro é uma cova (a cada 50 cm) com 2 mudas, a mesma regra das manchas
 function plan(){
+  const cb=S.modo==='chao'&&!miya()?S.sel.map(i=>BYID[i]).filter(s=>s&&isCobre(s)):[];
+  if(!cb.length)return plan0();
+  const old=cb.map(s=>[s,s.el,s.ep]),T0=S.tenho;let p;
+  cb.forEach(s=>{s.el=.5;s.ep=.5;});
+  if(T0){S.tenho=Object.assign({},T0);cb.forEach(s=>{const t=T0[s.id];if(t&&t.n!=null)S.tenho[s.id]=Object.assign({},t,{n:Math.ceil(t.n/2)});});}
+  try{p=plan0();}finally{old.forEach(([s,a,b])=>{s.el=a;s.ep=b;});S.tenho=T0;}
+  p.covas={};cb.forEach(s=>{const c=p.count[s.id];if(!c)return;const t=T0&&T0[s.id];p.covas[s.id]=c;p.count[s.id]=t&&t.n!=null?Math.min(t.n,c*2):c*2;});
+  (p.tenho||[]).forEach(x=>{if(cb.includes(x.s)){x.t=T0[x.s.id];x.no=p.count[x.s.id]||0;}});
+  return p;
+}
+function plan0(){
   const p=planPeso();
   if(S.modo==='chao'&&p.beds&&p.beds.length&&!p.lago)
     p.sel.filter(s=>pequena(s)&&!p.count[s.id]&&!(S.tenho&&S.tenho[s.id]&&S.tenho[s.id].n===0))
@@ -2343,7 +2364,7 @@ function plan(){
 function planBase(){
   const sel=S.sel.map(i=>BYID[i]).filter(Boolean);
   {const A=aguaGeo();if(A&&A.t==='lago')return planLago(sel,A);}
-  if(S.modo==='chao'&&S.desenho==='manchas'&&!aguaGeo())return planManchas(sel);
+  if(miya())return planManchas(sel);
   const [L,W]=LW();
   const trees=sel.filter(isTree),meds=sel.filter(isMed);
   const hasTreeStuff=trees.length+meds.length>0;
@@ -2760,31 +2781,84 @@ function cobPath(p,f){const C=p.cobre[0].c,key=(i,j)=>i+','+j,M=new Map(),I=q=>[
   return Object.keys(D).map(k=>`<path class="s-cobre-l c${k%3}" d="${D[k]}"/>`).join('');}
 const cobreComo=s=>COBRE_Q.amendoim.como+(s.id==='amendoim'?'':', a mesma regra do amendoim-forrageiro')+(REFS.EAC?`<sup class="ref">${REFS.EAC.n}</sup>`:'');
 const copaR=s=>isTree(s)?Math.max(s.ep||2,1)/2:isMed(s)?Math.max(s.ep||1,.5)/2:Math.min(s.el||.3,s.ep||.3)/2;
+// mata densa (método Miyawaki): no jardim sintrópico (manchas) e na beira de rio
+function miya(){if(S.modo!=='chao')return false;const A=aguaGeo();return A?A.t==='rio':S.desenho==='manchas';}
+const rf=k=>REFS[k]&&REFS[k].n?`<sup class="ref">${REFS[k].n}</sup>`:'';
+const nativa=s=>s.o==='N'||s.o==='E';
+// proporção de mudas por estrato: meio das faixas do manual (IVN, 2019); a correspondência com os estratos do app é do próprio app
+const MATA_EST={E:[15,20],A:[40,50],M:[25,30],H:[8,12]},MATA_D=.62;
+const mataEst=q=>q.kind==='bed'?'H':q.s.e;
+function mataDensa(sp,ervas,outros,AREA,inside,add){
+  const [L,W]=LW(),A=aguaGeo(),rio=A&&A.t==='rio';
+  const out={cells:[],n:0,area:0,near:()=>false,longe:[],yc:W,capada:false,sp:0};if(!sp.length)return out;
+  const frac=!outros?1:({33:1/3,50:.5,100:1}[S.mata||50]||.5);
+  const cap=s=>S.tenho&&S.tenho[s.id]&&S.tenho[s.id].n!=null?S.tenho[s.id].n:Infinity;
+  // faixa de baixo (sul, ou junto do rio) com a parte pedida do terreno
+  const G=.25,cells=[];for(let y=W-G/2;y>0;y-=G)for(let x=G/2;x<L;x+=G)if(inside(x,y,0))cells.push({x,y,c:G,k:0});
+  const lim=Math.round(cells.length*frac);let yc=0;if(frac<1&&cells.length)yc=cells[Math.min(cells.length-1,lim)].y+G/2;
+  // malha de cerca de 3 mudas por m², com cada ponto um pouco deslocado: não forma fileira e mantém mais de 30 cm entre mudas
+  const rnd=i=>{const v=Math.sin(i*12.9898+4.1)*43758.5453;return v-Math.floor(v);};
+  let P=[],i=0;const hF=W-yc,nR=Math.max(1,Math.round(hF/(MATA_D*Math.sqrt(3)/2))),nC=Math.max(1,Math.round(3*hF*L/nR)),sx=L/nC,sy=hF/nR,jt=Math.min(.18,(Math.min(sx,sy)-.32)*.7);
+  for(let r=0;r<nR;r++)for(let c=0;c<nC;c++){i++;const px=(c+.5+(r%2?.22:-.22))*sx+(rnd(i)-.5)*Math.max(0,jt),py=W-(r+.5)*sy+(rnd(i+999)-.5)*Math.max(0,jt);if(inside(px,py,.08))P.push({x:px,y:py,o:rnd(i+5000)});}
+  if(!P.length&&inside(L/2,Math.max(yc+.1,W-.3),.1))P.push({x:L/2,y:Math.max(yc+.1,W-.3),o:0});
+  // beira de rio: na terça parte mais perto da água, só árvores de solo encharcado
+  const z1=sp.filter(s=>BEIRA_Z1.has(s.id)),secas=sp.filter(s=>!BEIRA_Z1.has(s.id));const yb=W-(W-yc)/3;
+  if(rio&&!z1.length){out.longe=secas;P=P.filter(q=>q.y<yb);}
+  const pode=(q,s)=>!rio||s._h||q.y<yb||BEIRA_Z1.has(s.id);
+  const all=sp.map(s=>({s,l:MATA_EST[s.e]?s.e:'M'})).concat(ervas.map(s=>({s,l:'H'}))).map(o=>Object.assign(o,{cap:cap(o.s),n:0,t:0})).filter(o=>o.cap>0);
+  if(!all.length)return out;
+  const totTree=all.reduce((a,o)=>a+(o.l==='H'?0:o.cap),0);
+  // menos mudas do que o lugar pede: a mata encolhe e fica num trecho só
+  if(totTree<P.length){out.capada=true;const cy=Math.max(yc,W-Math.sqrt(totTree/3));P.sort((a,b)=>Math.hypot(a.x-L/2,(a.y-W))-Math.hypot(b.x-L/2,(b.y-W)));P=P.slice(0,totTree);all.forEach(o=>{if(o.l==='H')o.cap=0;});}
+  // meta de cada espécie: proporção do estrato dividida entre as espécies dele
+  const ls=[...new Set(all.filter(o=>o.cap>0).map(o=>o.l))],mid=l=>(MATA_EST[l][0]+MATA_EST[l][1])/2,sw=ls.reduce((a,l)=>a+mid(l),0);
+  all.forEach(o=>{o.t=o.cap>0?Math.min(o.cap,Math.max(.5,P.length*mid(o.l)/sw/all.filter(z=>z.l===o.l&&z.cap>0).length)):0;});
+  const done=[];
+  P.slice().sort((a,b)=>a.o-b.o).forEach(q=>{let b=null,bv=1e9;const viz=done.filter(z=>Math.abs(z.x-q.x)<.8&&Math.abs(z.y-q.y)<.8);
+    all.forEach(o=>{if(o.n>=o.cap||!pode(q,o.l==='H'?{_h:1}:o.s))return;if(o.l==='H'&&o.n>=o.t)return;
+      const v=(o.n+.5)/o.t+viz.filter(z=>z.o===o).length*.6+viz.filter(z=>z.o.l===o.l).length*.05;if(v<bv){bv=v;b=o;}});
+    if(!b)return;b.n++;done.push({x:q.x,y:q.y,o:b});});
+  done.forEach(q=>add(q.o.s,q.x,q.y,q.o.l==='H'?'bed':'tree',.4,1));
+  out.n=done.length;out.sp=all.filter(o=>o.n&&o.l!=='H').length;out.yc=yc;
+  // área ocupada, em quadrados de 25 cm
+  const ok=c=>out.capada?done.some(q=>Math.hypot(q.x-c.x,q.y-c.y)<.42):c.y>=yc&&!(out.longe.length&&c.y>=yb);
+  out.cells=done.length?cells.filter(ok):[];out.area=out.cells.length*G*G;
+  const M=new Set(out.cells.map(c=>Math.floor(c.x/G)+','+Math.floor(c.y/G)));const hit=(x,y)=>M.has(Math.floor(x/G)+','+Math.floor(y/G));
+  // perto da mata: o ponto, ou algum ponto a até r dele, cai dentro dela
+  out.near=(x,y,rr)=>{if(!M.size)return false;if(hit(x,y))return true;if(!rr)return false;for(let k=0;k<8;k++){const t=k*Math.PI/4;for(let d=G;d<rr+G;d+=G){const e=Math.min(d,rr);if(hit(x+Math.cos(t)*e,y+Math.sin(t)*e))return true;}}return false;};
+  return out;
+}
 function planManchas(sel){
   const [L,W]=LW();const circ=isCirc();const AREA=areaM2();
   const inside=(x,y,m)=>circ?Math.hypot(x-L/2,y-L/2)<=L/2-m:(x>=m&&x<=L-m&&y>=m&&y<=W-m);
   const trees=sel.filter(isTree),meds=sel.filter(s=>isMed(s)),cobreSp=sel.filter(isCobre),bedSp=sel.filter(s=>isBed(s)&&!isTree(s)&&!isMed(s)&&!isCobre(s));
-  const pts=[],count={};const add=(s,x,y,kind,cell)=>{pts.push({s,x,y,kind,cell});count[s.id]=(count[s.id]||0)+1;};
+  const pts=[],count={};const add=(s,x,y,kind,cell,core)=>{pts.push({s,x,y,kind,cell,core});count[s.id]=(count[s.id]||0)+1;};
+  // árvores nativas: mata densa; as outras árvores ficam fora dela, no espaçamento de antes
+  const mataSp=trees.filter(t=>nativa(t)&&!INVASORA[t.id]),foraT=trees.filter(t=>!mataSp.includes(t));
+  const ervas=bedSp.filter(s=>nativa(s)&&(s.sol||'P')!=='P'&&Math.min(s.el||.3,s.ep||.3)<=.6);
+  const mata=mataDensa(mataSp,ervas,foraT.length+meds.length+cobreSp.length+bedSp.length,AREA,inside,add);
   const cov={E:0,A:0,M:0,B:0,R:0};const cheio=s=>META_EST[s.e]!=null&&cov[s.e]>=META_EST[s.e]/100*AREA;
   const G=.25,cand=[];for(let x=G/2;x<L;x+=G)for(let y=G/2;y<W;y+=G)cand.push([x,y]);
   const tsp=t=>t.e==='M'||t.e==='A'||t.e==='E'?Math.max(t.ep||4,4):Math.max(t.ep||2,1.5);
   // árvores: rodízio entre as espécies; cada uma vai para o ponto livre mais longe das outras
-  const RK={E:0,A:1,M:2,B:3,R:4};const tOrd=trees.slice().sort((a,b)=>RK[a.e]-RK[b.e]||(b.pt||0)-(a.pt||0));
+  const RK={E:0,A:1,M:2,B:3,R:4};const tOrd=foraT.slice().sort((a,b)=>RK[a.e]-RK[b.e]||(b.pt||0)-(a.pt||0));
   const T=[];
   for(let round=0,any=true;any&&round<60;round++){any=false;
     for(const t of tOrd){if(cheio(t))continue;let best=null,bv=-1e9;
-      for(const [x,y] of cand){if(!inside(x,y,Math.min(.6,tsp(t)/4)))continue;let ok=true,md=9;
+      for(const [x,y] of cand){if(!inside(x,y,Math.min(.6,tsp(t)/4))||mata.near(x,y,Math.min(2,tsp(t)/2)))continue;let ok=true,md=9;
         for(const o of T){const d=Math.hypot(o.x-x,o.y-y);if(d<Math.max(tsp(t),tsp(o.s))-1e-6){ok=false;break;}md=Math.min(md,d);}
         if(!ok)continue;const v=md+(t.e==='E'?y*.8:0)+(t.e==='E'?0:-Math.abs(y-W/2)*.05);if(v>bv){bv=v;best=[x,y];}}
       if(best){T.push({s:t,x:best[0],y:best[1]});add(t,best[0],best[1],'tree');cov[t.e]+=Math.PI*copaR(t)**2;any=true;}}}
   const dropped=trees.filter(t=>!count[t.id]);
   // plantas médias (adubadeiras, bananeira, mandioca…): entre as árvores, cada uma no seu espaçamento
+  // cada planta média ocupa no máximo a sua parte do espaço livre (dividido por igual com as manchas e a forrageira), para nenhuma tomar o jardim
+  const msp=m=>Math.max(m.el||1,m.ep||1,1),cota=Math.max(1,Math.ceil(Math.max(0,AREA-mata.area)/1.21/Math.max(1,meds.length+bedSp.length+(cobreSp.length?1:0))));
   const Mp=[];
   for(let round=0,any=true;any&&round<80;round++){any=false;
-    for(const m of meds){if(cheio(m))continue;let best=null,bv=-1e9;
-      for(const [x,y] of cand){if(!inside(x,y,.3))continue;let ok=true,md=9;
+    for(const m of meds){if(cheio(m)||(count[m.id]||0)>=cota)continue;let best=null,bv=-1e9;
+      for(const [x,y] of cand){if(!inside(x,y,.3)||mata.near(x,y,.4))continue;let ok=true,md=9;
         for(const o of T){const d=Math.hypot(o.x-x,o.y-y);if(d<Math.max(.8,(m.ep||1)/2+.3)){ok=false;break;}}
-        if(!ok)continue;for(const o of Mp){const d=Math.hypot(o.x-x,o.y-y);if(d<Math.max(m.ep||1,o.s.ep||1)-1e-6){ok=false;break;}md=Math.min(md,d);}
+        if(!ok)continue;for(const o of Mp){const d=Math.hypot(o.x-x,o.y-y);if(d<Math.max(msp(m),msp(o.s))-1e-6){ok=false;break;}md=Math.min(md,d);}
         if(!ok)continue;const v=Math.min(md,3)+(-Math.abs(y-W/2)*.02);if(v>bv){bv=v;best=[x,y];}}
       if(best){Mp.push({s:m,x:best[0],y:best[1]});add(m,best[0],best[1],'med');cov[m.e]+=Math.PI*copaR(m)**2;any=true;}}}
   // manchas das plantas baixas e rasteiras, de tamanho fixo (50 × 50 cm, um círculo de 0,25 m²); entre elas, chão coberto com palhada
@@ -2793,7 +2867,7 @@ function planManchas(sel){
   // - herbáceas de meia-sombra no coroamento das mudas de árvore (Prefeitura de SP, Corredores Verdes)
   const MR=Math.sqrt(.25/Math.PI),seeds=[];let bi=0;
   const copas=T.concat(Mp).map(q=>({x:q.x,y:q.y,r:copaR(q.s)}));
-  const sombra=(x,y)=>copas.some(c=>Math.hypot(c.x-x,c.y-y)<c.r);
+  const sombra=(x,y)=>copas.some(c=>Math.hypot(c.x-x,c.y-y)<c.r)||mata.near(x,y,1);
   const solPleno=s=>(s.sol||'P')==='P';
   if(bedSp.length){
     const shade=bedSp.filter(o=>!solPleno(o)),sun=bedSp.filter(solPleno);
@@ -2801,7 +2875,7 @@ function planManchas(sel){
     if(shade.length)T.forEach((q,i)=>seeds.push({x:q.x,y:q.y,s:shade[i%shade.length],coroa:1}));
     // as outras manchas a cada 1,5 m; a de cada ponto é escolhida pela luz que o ponto vai ter
     const sp=1.1;let k=0;for(let y=sp/2;y<W;y+=sp)for(let x=sp/2+(k++%2)*sp/2;x<L;x+=sp){
-      if(!inside(x,y,MR*.6))continue;if(seeds.some(o=>Math.hypot(o.x-x,o.y-y)<sp*.7))continue;if(T.concat(Mp).some(q=>Math.hypot(q.x-x,q.y-y)<MR+.3))continue;
+      if(!inside(x,y,MR*.6)||mata.near(x,y,MR+.1))continue;if(seeds.some(o=>Math.hypot(o.x-x,o.y-y)<sp*.7))continue;if(T.concat(Mp).some(q=>Math.hypot(q.x-x,q.y-y)<MR+.3))continue;
       const pool=sombra(x,y)?shade:(sun.length?sun.concat(shade):shade);if(!pool.length)continue;
       seeds.push({x,y,s:pool[bi++%pool.length]});}
     // cada espécie escolhida ganha pelo menos uma mancha onde tenha a luz certa
@@ -2817,15 +2891,16 @@ function planManchas(sel){
   const foot=q=>q.kind==='tree'?.25:q.kind==='med'?.2:Math.max(.025,Math.min(q.s.el,q.s.ep)/2*.98);
   const pri={tree:0,med:1,bed:2};const order=pts.map((q,i)=>i).sort((a,b)=>pri[pts[a].kind]-pri[pts[b].kind]||a-b);
   const keep=[],cell=.5,grid=new Map(),removed={};
-  order.forEach(i=>{const q=pts[i],r=foot(q);let hit=false;const gx=Math.floor(q.x/cell),gy=Math.floor(q.y/cell),span=Math.ceil((r+.5)/cell);
+  order.sort((a,b)=>(pts[b].core?1:0)-(pts[a].core?1:0));
+  order.forEach(i=>{const q=pts[i],r=q.core?.15:foot(q);let hit=false;const gx=Math.floor(q.x/cell),gy=Math.floor(q.y/cell),span=Math.ceil((r+.5)/cell);
     for(let dx=-span;dx<=span&&!hit;dx++)for(let dy=-span;dy<=span&&!hit;dy++){const arr=grid.get((gx+dx)+','+(gy+dy));if(!arr)continue;
-      for(const o of arr){if(Math.hypot(o.x-q.x,o.y-q.y)<r+foot(o)-1e-6){hit=true;break;}}}
+      for(const o of arr){if(!q.core&&Math.hypot(o.x-q.x,o.y-q.y)<r+(o.core?.15:foot(o))-1e-6){hit=true;break;}}}
     if(hit){removed[q.s.id]=(removed[q.s.id]||0)+1;count[q.s.id]--;if(!count[q.s.id])delete count[q.s.id];return;}
     keep.push(q);const k=Math.floor(q.x/cell)+','+Math.floor(q.y/cell);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);});
   pts.length=0;keep.forEach(q=>pts.push(q));
   // quantas mudas ficaram em cada mancha depois de tirar as sobreposições
   // o contorno de cada mancha se ajusta às mudas que ficaram nela (centro e raio)
-  seeds.forEach(m=>{const Q=pts.filter(q=>q.kind==='bed'&&q.s===m.s&&Math.hypot(q.x-m.x,q.y-m.y)<=(m.r||0)+1e-6);m.n=Q.length;
+  seeds.forEach(m=>{const Q=pts.filter(q=>q.kind==='bed'&&!q.core&&q.s===m.s&&Math.hypot(q.x-m.x,q.y-m.y)<=(m.r||0)+1e-6);m.n=Q.length;
     if(Q.length){const cx=Q.reduce((a,q)=>a+q.x,0)/Q.length,cy=Q.reduce((a,q)=>a+q.y,0)/Q.length,f=Q[0].cell||Math.min(m.s.el||.3,m.s.ep||.3);
       m.x=cx;m.y=cy;m.r=Math.max(...Q.map(q=>Math.hypot(q.x-cx,q.y-cy)))+f/2;}});
   // cobertura: cada pedaço de 25 × 25 cm de chão livre (fora das manchas e longe dos troncos) fica com uma forrageira;
@@ -2833,7 +2908,7 @@ function planManchas(sel){
   const cobre=[];
   if(cobreSp.length){const C=.125,ms=seeds.filter(m=>m.n),tr=T.concat(Mp);
     const cs=[];const sp2=2.5;let k2=0;for(let y=sp2/2;y<W+sp2/2;y+=sp2)for(let x=sp2/2;x<L+sp2/2;x+=sp2)cs.push({x,y,s:cobreSp[k2++%cobreSp.length]});
-    for(let x=C/2;x<L;x+=C)for(let y=C/2;y<W;y+=C){if(!inside(x,y,C/2))continue;
+    for(let x=C/2;x<L;x+=C)for(let y=C/2;y<W;y+=C){if(!inside(x,y,C/2)||mata.near(x,y,0))continue;
       if(ms.some(m=>Math.hypot(m.x-x,m.y-y)<m.r+.05))continue;if(tr.some(q=>Math.hypot(q.x-x,q.y-y)<.4))continue;
       const sh=sombra(x,y),ok=cobreSp.filter(s=>!(solPleno(s)&&sh));if(!ok.length)continue;
       let b=null,bd=1e9;cs.forEach(c=>{if(!ok.includes(c.s))return;const d=(c.x-x)**2+(c.y-y)**2;if(d<bd){bd=d;b=c;}});
@@ -2854,30 +2929,52 @@ function planManchas(sel){
   const adj=new Map();const note=(a,b,where)=>{if(!a||!b||a.id===b.id)return;const k=[a.id,b.id].sort().join('|');if(!adj.has(k))adj.set(k,{a,b,where,c:coop(a.id,b.id)});};
   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];if(a.s.id!==b.s.id&&Math.hypot(a.x-b.x,a.y-b.y)<1.2)note(a.s,b.s,'mesma mancha');}
   // chão coberto: o terreno todo fica com palhada; o desenho mostra as manchas sobre ela
-  const strips=[{t:'bed',y:0,h:W}];
-  return {sel,strips,cobre,manchas:seeds.filter(m=>m.n),beds:[],lines:[],pts,count,dropped,trees,meds,bedSp,groups:[],interc:[],under:[],nearTree:[],lineFill:[],naoCoube,longeAgua:[],tri:null,removed,adj:[...adj.values()]};
+  const strips=mata.n&&!mata.capada?(mata.yc>.05?[{t:'bed',y:0,h:mata.yc}]:[]).concat([{t:'mata',y:mata.yc,h:W-mata.yc}]):[{t:'bed',y:0,h:W}];
+  return {sel,strips,mata:mata.n?mata:null,cobre,manchas:seeds.filter(m=>m.n),beds:[],lines:[],pts,count,dropped,trees,meds,bedSp,groups:[],interc:[],under:[],nearTree:[],lineFill:[],naoCoube,longeAgua:mata.longe,tri:null,removed,adj:[...adj.values()]};
+}
+// sugestões de nativas: primeiro ameaçadas e endêmicas; em terreno pequeno, as de porte menor antes; na beira de rio, só as da lista de beira d'água
+function sugNativas(p,ok,n=3){
+  const ids=new Set(p.sel.map(s=>s.id)),L=S.sol||'P',A=aguaGeo(),rio=A&&A.t==='rio';
+  const bs=rio?new Set(BEIRA.flatMap(b=>b[3].split(' '))):null,peq=areaM2()<60;
+  const popN=s=>String(s.n||'').replace(/\s*\(.*\)\s*$/,'').trim().toLocaleLowerCase('pt');
+  const vistos=p._v||(p._v=new Set(p.sel.map(popN)));
+  const nota=s=>(AMEACA[s.id]?4:0)+(s.o==='E'?3:0)+(peq&&s.arv?((s.pt||0)<8?4:0):0)+(p.sel.some(o=>{const c=coop(o.id,s.id);return c&&c.v>0;})?2:0);
+  return DATA.filter(s=>nativa(s)&&!s.custom&&!ids.has(s.id)&&!INVASORA[s.id]&&(s.sol||'').includes(L)&&(!bs||bs.has(s.id))&&ok(s))
+    .sort((a,b)=>nota(b)-nota(a)||a.n.localeCompare(b.n,'pt')).filter(s=>{const k=popN(s);if(vistos.has(k))return false;vistos.add(k);return true;}).slice(0,n);
+}
+const sugBt=a=>a.length?a.map(s=>`<button type="button" class="mv-add" data-addsp="${s.id}">+ <i class="tdot d-${s.e}" aria-hidden="true"></i>${esc(s.n)}</button>`).join(' '):'<span class="hint">nenhuma nativa da lista para esta luz</span>';
+const cobreTxt=p=>p.cobre&&p.cobre.length?[...new Set(p.cobre.map(q=>q.s))].map(s=>`<b>${esc(s.n)}</b>: cobre ${fmt(p.cobre.filter(q=>q.s===s).reduce((a,q)=>a+q.c*q.c,0))} m² do chão livre; plante ${p.count[s.id]||0} mudas (${cobreComo(s)}). `).join(''):'';
+// medidor da mata densa: parte das mudas em cada estrato, comparada com o manual do método
+function mataMeter(p){
+  const nome={E:'Emergente',A:'Alto',M:'Médio',H:'Ervas'},C=p.pts.filter(q=>q.core),n={E:0,A:0,M:0,H:0};C.forEach(q=>{const e=mataEst(q);n[n[e]!=null?e:'M']++;});
+  const tot=C.length||1,falta=[],rows=['E','A','M','H'].map(e=>{const v=Math.round(n[e]/tot*100),[a,b]=MATA_EST[e],st=!v?'lo':v<a-4?'lo':v>b+4?'hi':'ok',w=!v?'falta':v<a-4?'pouco':v>b+4?'bastante':'no ponto';if(!v)falta.push(e);
+    return `<div class="em-r"><span>${nome[e]}</span><div class="em-b" role="img" aria-label="${v}% das mudas; o manual indica de ${a} a ${b}%"><i style="width:${v}%"></i><u style="left:${(a+b)/2}%"></u></div><span class="em-v ${st}">${w}</span></div>`;}).join('');
+  const fam={E:'emergente',A:'alto',M:'médio',H:'de ervas de sombra'};
+  const ok={E:s=>s.arv&&s.e==='E',A:s=>s.arv&&s.e==='A',M:s=>s.arv&&s.e==='M',H:s=>isBed(s)&&(s.sol||'P')!=='P'&&!isCobre(s)&&Math.min(s.el||.3,s.ep||.3)<=.6};
+  return `<section class="em" aria-label="Estratos da mata densa"><div class="em-h"><b>Estratos da mata densa</b><span class="hint">parte das mudas em cada altura; o traço é a proporção do manual${rf('IVN')}</span></div>${C.length?rows:'<p class="hint">Escolha árvores nativas para formar a mata densa.</p>'}
+    ${falta.map(e=>`<p class="em-f"><b>Falta estrato ${fam[e]}.</b> Acrescente: ${sugBt(sugNativas(p,ok[e]))}</p>`).join('')}
+    ${!falta.length?`<p class="em-f">Todos os estratos estão presentes. Para aumentar a diversidade: ${sugBt(sugNativas(p,s=>s.arv,4))}</p>`:''}
+    <p class="hint em-n">${cobreTxt(p)}No resto do terreno, cubra com palhada o chão que ficar sem planta. Antes de comprar a muda, confirme se a espécie é nativa da sua região.</p></section>`;
 }
 // medidor do resumo: soma das copas adultas de cada estrato, como porcentagem do terreno (Götsch); rasteiro = chão sempre coberto
 function estratoMeter(p){
-  if(!p.pts||!p.pts.length)return '';const A=areaM2(),occ={E:0,A:0,M:0,B:0,R:0};
+  if(!p.pts||!p.pts.length)return '';
+  if(miya())return mataMeter(p);
+  const A=areaM2(),occ={E:0,A:0,M:0,B:0,R:0};
   p.pts.forEach(q=>{if(occ[q.s.e]!=null)occ[q.s.e]+=Math.PI*copaR(q.s)**2;});
-  const nome={E:'Emergente',A:'Alto',M:'Médio',B:'Baixo'};const pc=e=>Math.round(occ[e]/A*100);
-  const rows=['E','A','M','B'].map(e=>{const v=pc(e),m=META_EST[e],st=v<m*.8?'lo':v>m*1.25?'hi':'ok';
-    return `<div class="em-r"><span>${nome[e]}</span><div class="em-b" role="img" aria-label="${v}% do terreno; meta ${m}%"><i style="width:${Math.min(100,v)}%"></i><u style="left:${m}%"></u></div><span class="em-v ${st}">${v}% de ${m}%</span></div>`;}).join('');
-  const cobA=p.cobre&&p.cobre.length?p.cobre.reduce((a,q)=>a+q.c*q.c,0):0;
-  const rv=Math.min(100,pc('R')+Math.round(cobA/A*100));
+  const nome={E:'Emergente',A:'Alto',M:'Médio',B:'Baixo'},pc=e=>Math.round(occ[e]/A*100);
+  const rows=['E','A','M','B'].map(e=>{const v=pc(e),m=META_EST[e],st=v<m*.8?'lo':v>m*1.25?'hi':'ok',w=!v?'falta':v<m*.8?'pouco':v>m*1.25?'demais':'no ponto';
+    return `<div class="em-r"><span>${nome[e]}</span><div class="em-b" role="img" aria-label="${v}% do terreno; meta ${m}%"><i style="width:${Math.min(100,v)}%"></i><u style="left:${m}%"></u></div><span class="em-v ${st}">${w}</span></div>`;}).join('');
+  const rv=Math.min(100,pc('R'));
   const falta=['E','A','M','B'].filter(e=>pc(e)<META_EST[e]*.8),sobra=['E','A','M','B'].filter(e=>pc(e)>META_EST[e]*1.25);
-  const ids=new Set(p.sel.map(s=>s.id)),L=S.sol||'P';
   const semLugar=(p.dropped||[]).length||(p.naoCoube||[]).some(isTree);
-  // todos os estratos abaixo da meta; sem lugar para árvores, o médio sugere só plantas que não são árvore e o emergente e o alto ficam sem sugestão
-  // um nome popular só aparece uma vez nas sugestões, e não repete o de uma planta já escolhida
-  const popN=s=>String(s.n||'').replace(/\s*\(.*\)\s*$/,'').trim().toLocaleLowerCase('pt');
-  const vistos=new Set(p.sel.map(popN));
-  const sug=falta.filter(e=>!(semLugar&&(e==='E'||e==='A'))).map(e=>{const c=DATA.filter(s=>s.e===e&&(s.o==='N'||s.o==='E')&&!ids.has(s.id)&&!INVASORA[s.id]&&(s.sol||'').includes(L)&&(e==='B'?isBed(s):true)&&!(semLugar&&s.arv)).sort((a,b)=>(+!!b.arv)-(+!!a.arv)||a.n.localeCompare(b.n,'pt')).filter(s=>{const k=popN(s);if(vistos.has(k))return false;vistos.add(k);return true;}).slice(0,3);
-    return `<span class="em-sug">${nome[e]}: ${c.length?c.map(s=>`<button type="button" class="mv-add" data-addsp="${s.id}">+ <i class="tdot d-${s.e}" aria-hidden="true"></i>${esc(s.n)}</button>`).join(' '):'<span class="hint">nenhuma nativa da lista para esta luz</span>'}</span>`;}).join('');
-  return `<section class="em" aria-label="Ocupação por estrato"><div class="em-h"><b>Ocupação por estrato</b><span class="hint">soma das copas adultas; o traço é a meta (Götsch)${REFS.GOT?`<sup class="ref">${REFS.GOT.n}</sup>`:''}</span></div>${rows}
-    <div class="em-r"><span>Rasteiro</span><div class="em-b"><i style="width:${rv}%"></i></div><span class="em-v ok">chão sempre coberto</span></div>
-    <p class="hint em-n">${cobA?[...new Set(p.cobre.map(q=>q.s))].map(s=>`<b>${esc(s.n)}</b>: cobre ${fmt(p.cobre.filter(q=>q.s===s).reduce((a,q)=>a+q.c*q.c,0))} m² do chão livre; plante ${p.count[s.id]||0} mudas (${cobreComo(s)}). `).join(''):''}${rv<100?`O chão sem planta rasteira (${100-rv}%) fica coberto com palhada.`:'O chão está todo coberto por plantas rasteiras.'}${sobra.length?` ${sobra.map(e=>nome[e]).join(' e ')} ${sobra.length>1?'passam':'passa'} da meta: troque por uma espécie menor ou preveja poda.`:''}${falta.length?` Abaixo da meta: estrato ${falta.map(e=>nome[e].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' e $1')}.${semLugar&&falta.some(e=>e!=='B')?' Não cabem mais árvores neste terreno.':''}${sug?' Nativas para completar:':''}`:''}</p>${sug?`<div class="em-s">${sug}</div>`:''}</section>`;
+  const lin=falta.map(e=>{const alto=e==='E'||e==='A',t=`<b>${pc(e)?'Há pouco':'Falta'} estrato ${nome[e].toLowerCase()}.</b> `;
+    if(semLugar&&alto)return `<p class="em-f">${t}Não cabem mais árvores neste terreno.</p>`;
+    return `<p class="em-f">${t}Acrescente: ${sugBt(sugNativas(p,s=>s.e===e&&(e==='B'?isBed(s):true)&&!(semLugar&&s.arv)))}</p>`;}).join('');
+  return `<section class="em" aria-label="Ocupação por estrato"><div class="em-h"><b>Ocupação por estrato</b><span class="hint">soma das copas de cada altura; o traço é a meta (Götsch)${rf('GOT')}</span></div>${rows}
+    <div class="em-r"><span>Rasteiro</span><div class="em-b"><i style="width:${rv}%"></i></div><span class="em-v ok">chão coberto</span></div>
+    ${sobra.length?`<p class="em-f"><b>Há estrato ${sobra.map(e=>nome[e].toLowerCase()).join(' e ')} demais.</b> Troque por uma espécie menor ou preveja poda.</p>`:''}${lin}
+    <p class="hint em-n">${rv<100?`O chão sem planta rasteira (${100-rv}%) fica coberto com palhada.`:'O chão está todo coberto por plantas rasteiras.'}</p></section>`;
 }
 const potSel=sel=>{const V=potVol();return sel.map(s=>mudaVaso(s)||(s.arv&&s.v&&!s.custom&&!INVASORA[s.id]&&V<s.v)?Object.assign({},s,{v:MUDA_L,arv:0,e:'M',h:.4,ep:.175,el:.175,_temp:1}):s);};
 // ===== Jardim de chuva =====
@@ -3180,14 +3277,14 @@ function advice(p){
       const faixa=A.t==='rio'?`${app} m de cada margem para rios de ${A.real<10?'até 10 m':'mais de '+(A.real<50?10:A.real<200?50:A.real<600?200:600)+' m'} de largura`:'50 m em volta de nascentes e 30 m em volta de lagos naturais em área urbana';
       const dentro=A.t==='rio'?A.dist<app:A.dist<50;
       out.push({k:'',t:`Margem de curso d’água é Área de Preservação Permanente (APP) pelo Código Florestal: ${faixa}. Em cidades, o município pode definir outra faixa. ${dentro?`A ${fmt(A.dist)} m da água, seu terreno provavelmente está dentro dessa faixa: ali vale recompor a vegetação com nativas, sem cortar a mata existente nem fazer canteiros que deixem o solo exposto na beira.`:'Seu terreno parece estar fora dessa faixa, mas a parte mais perto da água continua sendo a mais importante para a proteção.'}`});
-      if((p.longeAgua||[]).length){const la=p.longeAgua;out.push({k:'warn',t:`${names(la)} ${la.length>1?'são árvores':'é árvore'} de solo sem excesso de água e não ${la.length>1?'vão':'vai'} para a linha mais perto da água, onde o solo encharca. Neste terreno só cabe essa linha: aumente a área para abrir outra linha mais longe da água, ou troque por árvores de solo encharcado.`,add:['inga','salgueiro','embauba','guapuruvu'].filter(i=>!S.sel.includes(i))});}
+      if((p.longeAgua||[]).length){const la=p.longeAgua;out.push({k:'warn',t:`${names(la)} ${la.length>1?'são árvores':'é árvore'} de solo sem excesso de água e não ${la.length>1?'vão':'vai'} para ${A.t==='rio'?'a faixa da mata mais perto da água, onde o solo encharca. Essa faixa ficou sem árvores: acrescente espécies de solo encharcado.':'a linha mais perto da água, onde o solo encharca. Neste terreno só cabe essa linha: aumente a área para abrir outra linha mais longe da água, ou troque por árvores de solo encharcado.'}`,add:['inga','salgueiro','embauba','guapuruvu'].filter(i=>!S.sel.includes(i))});}
       if(A.t==='rio'){const JC=BEIRA.find(b=>b[0]==='jc')[3].split(' ');const bj=sel.filter(s=>JC.includes(s.id));
         if(bj.length&&p.strips.some(x=>x.borda))out.push({k:'tip',t:`${names(bj)} ${bj.length>1?'ficam':'fica'} no canteiro mais perto do rio: são plantas de jardim de chuva e bordas úmidas.`});
         else if(!bj.length)out.push({k:'tip',t:'Para a faixa mais perto do rio, escolha plantas de jardim de chuva e bordas úmidas: elas seguram o barranco e filtram a enxurrada.',add:['canademacaco','falsairis','marantacinza','taioba'].filter(i=>!S.sel.includes(i))});}
       if(A.t==='lago'){const JC=BEIRA.find(b=>b[0]==='jc')[3].split(' ');const bj=sel.filter(s=>JC.includes(s.id));
         out.push({k:'tip',t:bj.length?`${names(bj)} ${bj.length>1?'ficam':'fica'} na borda do lago, o anel mais perto da água: são plantas de jardim de chuva e bordas úmidas, que seguram a margem e filtram a enxurrada.`:'Para a borda do lago, o anel mais perto da água, escolha plantas de jardim de chuva e bordas úmidas: elas seguram a margem e filtram a enxurrada antes de chegar à água.',add:bj.length?[]:['canademacaco','falsairis','marantacinza','taioba'].filter(i=>!S.sel.includes(i))});}
       const z1=sel.filter(s=>BEIRA_Z1.has(s.id));
-      out.push({k:'tip',t:z1.length?`${names(z1)} ${z1.length>1?'ficam':'fica'} na linha de árvores mais perto da água, onde o solo é mais úmido. Na beira, deixe o capim e as ervas nativas crescerem: eles freiam a enxurrada e seguram o barranco.`:'Perto da água, a linha de árvores mais próxima deve ter espécies que aguentam solo encharcado. Veja o grupo “Beira d’água e nascentes”.',add:z1.length?[]:['inga','salgueiro','embauba','guapuruvu'].filter(i=>!S.sel.includes(i))});
+      out.push({k:'tip',t:z1.length?`${names(z1)} ${z1.length>1?'ficam':'fica'} ${A.t==='rio'?'na faixa da mata':'na linha de árvores'} mais perto da água, onde o solo é mais úmido. Na beira, deixe o capim e as ervas nativas crescerem: eles freiam a enxurrada e seguram o barranco.`:'Perto da água, as árvores mais próximas devem ser espécies que aguentam solo encharcado. Veja o grupo “Beira d’água e nascentes”.',add:z1.length?[]:['inga','salgueiro','embauba','guapuruvu'].filter(i=>!S.sel.includes(i))});
     }
     if(p.dropped.length)out.push({k:'warn',t:`${names(p.dropped)} ${p.dropped.length>1?'precisam':'precisa'} de uma linha própria de árvores, e isso pede pelo menos 2,4 m de largura. Neste espaço, prefira plantas menores ou plante em vaso grande.`});
     const grandes=sel.filter(s=>(s.pt||0)>=8&&!p.dropped.includes(s));
@@ -3359,7 +3456,7 @@ function waterPlan(A,K){
 function drawPlan(p){
   const [L,W]=LW();const circ=isCirc();const mob=isMob();const rot=planRot();
   const K=Math.max(14,Math.min(90,680/Math.max(L,W*.8)));
-  const pl=34,pt=mob?58:46,pr=mob?16:74,A=aguaGeo(),pb=10+(A&&A.t==='rio'?(A.y0+A.h-W)*K+14:0);
+  const pl=34,pt=mob?58:46,pr=mob?16:p.manchas?96:74,A=aguaGeo(),pb=10+(A&&A.t==='rio'?(A.y0+A.h-W)*K+14:0);
   const vw=L*K+pl+pr,vh=W*K+pt+pb;
   if(mob){const o=$('out');const avail=Math.max(240,Math.min((o&&o.clientWidth)||9999,window.innerWidth-32)-58);FZ=Math.min(2.6,Math.max(1,(rot?vh:vw)/(avail*(S.zoom||1))));}else FZ=1;
   const open=`<svg viewBox="0 0 ${(rot?vh:vw).toFixed(1)} ${(rot?vw:vh).toFixed(1)}" data-fz style="--fz:${FZ.toFixed(2)}" role="img" aria-label="Planta baixa do plantio em ${fmt(L)} por ${fmt(W)} metros">`;
@@ -3379,6 +3476,7 @@ function drawPlan(p){
         let n=0;for(const o of Q)if(Math.abs(o.x-q.x)<hw&&Math.abs(o.y-q.y)<hh)n++;let b=0;for(const o of p.pts)if(Math.abs(o.x-q.x)<hw+.15&&Math.abs(o.y-q.y)<hh+.15)b++;
         const v=n-b*6;if(v>bv){bv=v;c=q;}});
       if(c&&!rot&&!mob){usados.push({x:c.x,y:c.y,hw});cobLab+=`<text class="lab-cobre" x="${(c.x*K).toFixed(1)}" y="${(c.y*K+4).toFixed(1)}">${esc(t)}</text>`;}});}
+  if(p.mata){const mp={cobre:p.mata.cells};g+=cobRuns(mp).map(r=>`<rect class="s-mata a${S.ano||1}" x="${(r.x0*K).toFixed(1)}" y="${(r.y0*K).toFixed(1)}" width="${((r.x1-r.x0)*K+.5).toFixed(1)}" height="${((r.y1-r.y0)*K+.5).toFixed(1)}"/>`).join('')+cobPath(mp,(x,y)=>[x*K,y*K]).replace(/s-cobre-l c0/g,'s-mata-l');}
   if(p.manchas)p.manchas.forEach(m=>{g+=`<circle class="s-mancha" cx="${(m.x*K).toFixed(1)}" cy="${(m.y*K).toFixed(1)}" r="${(m.r*K).toFixed(1)}"><title>${esc(m.s.n)} · ${m.n} ${m.n===1?'muda':'mudas'}</title></circle>`;});
   for(let x=1;x<L;x++)g+=`<line class="s-grid" x1="${x*K}" y1="0" x2="${x*K}" y2="${W*K}"/>`;
   for(let y=1;y<W;y++)g+=`<line class="s-grid" x1="0" y1="${y*K}" x2="${L*K}" y2="${y*K}"/>`;
@@ -3388,7 +3486,7 @@ function drawPlan(p){
   const ano=S.ano||1,foraA=new Set(p.sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;}).map(s=>s.id));
   // copas: tracejadas (tamanho adulto) nos anos 1 e 3, cheias no ano 10
   g+=`<defs><clipPath id="pclip"><rect x="0" y="0" width="${L*K}" height="${W*K}"/></clipPath></defs><g clip-path="url(#pclip)">`;
-  p.pts.forEach(q=>{if(q.kind!=='tree'||foraA.has(q.s.id))return;const R=copaD(q.s)/2*K;
+  p.pts.forEach(q=>{if(q.kind!=='tree'||q.core||foraA.has(q.s.id))return;const R=copaD(q.s)/2*K;
     g+=`<circle class="${ano>=10?'crown-f':'crown-d'}" cx="${(q.x*K).toFixed(1)}" cy="${(q.y*K).toFixed(1)}" r="${R.toFixed(1)}"/>`;});
   g+=`</g>`;
   p.pts.forEach(q=>{
@@ -3406,13 +3504,13 @@ function drawPlan(p){
      g+=`<text class="lab ${darkLab(q.s.e)}" data-sp="${q.s.id}"${fs<f0?` style="font-size:${fs.toFixed(1)}px"`:''} x="${(q.x*K).toFixed(1)}" y="${(q.y*K).toFixed(1)}">${esc(q.s.a)}</text>`;}
     if(gone)g+=`</g>`;
     else if(ano===1&&rr>2.5&&(()=>{const m=cicloMeses(q.s);return m!=null&&m<12;})()){const pr=Math.max(2.6,rr*.3),bx=(q.x*K+rr*.8).toFixed(1),by=(q.y*K+rr*.8).toFixed(1);g+=anoIcoG('rep',bx,by,Math.max(3,rr*.34),`${esc(q.s.n)}: não chega a 1 ano, replante`);}
-    else if((q.kind==='tree'||q.kind==='med')&&q.s.d>0&&rr>5){const pr=Math.max(3.4,rr*.36),pd=q.s.d<=ano*365;g+=anoIcoG(pd?'prod':'ainda',(q.x*K+rr*.72).toFixed(1),(q.y*K-rr*.72).toFixed(1),pr,`${esc(q.s.n)}: ${pd?'já produz':'ainda sem colheita'}`);}
+    else if(!q.core&&(q.kind==='tree'||q.kind==='med')&&q.s.d>0&&rr>5){const pr=Math.max(3.4,rr*.36),pd=q.s.d<=ano*365;g+=anoIcoG(pd?'prod':'ainda',(q.x*K+rr*.72).toFixed(1),(q.y*K-rr*.72).toFixed(1),pr,`${esc(q.s.n)}: ${pd?'já produz':'ainda sem colheita'}`);}
   });
   if(circ)g+=`</g>`;
   g+=cobLab;
-  g+=dims(p,K);
+  if(!mob||S.cotas)g+=dims(p,K);
   // régua de faixas: canteiros, ruas e linhas de árvores (no celular vira lista abaixo do desenho)
-  if(!mob&&!p.rings){const rx=L*K+12;const nm={bed:p.manchas?'chão coberto':'canteiro',path:'rua',line:'árvores'};
+  if(!mob&&!p.rings){const rx=L*K+12;const nm={bed:p.manchas?'chão coberto':'canteiro',path:'rua',line:'árvores',mata:'mata densa'};
     p.strips.forEach((st,i)=>{const a=st.y*K,b=(st.y+st.h)*K,mid=(a+b)/2;
       g+=`<path class="dim" d="M${rx.toFixed(1)},${a.toFixed(1)}V${b.toFixed(1)}M${(rx-3).toFixed(1)},${a.toFixed(1)}h6M${(rx-3).toFixed(1)},${b.toFixed(1)}h6"/>`;
       const cls=`dimt ${st.t==='path'?'dim-rua':''}`;
@@ -3766,6 +3864,7 @@ function draw3D(p,raio){
     const [tx,ty]=iso(A.x0+A.w/2,A.y0+A.h/2,z);
     g+=`<text class="s-water-t" x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle">${A.t==='rio'?'rio':'lago'}</text>`;
   }
+  if(!raio&&p.mata&&p.mata.n>500){const st=Math.ceil(p.mata.n/500);let k=0;p=Object.assign({},p,{pts:p.pts.filter(q=>!q.core||k++%st===0)});}
   const trs=p.pts.filter(q=>q.kind==='tree');const nearT=q=>trs.reduce((m,o)=>o===q?m:Math.min(m,Math.hypot(o.x-q.x,o.y-q.y)),99);
   const treeSVG=(s,bx,by,h,dmax)=>{
     const X=n=>n.toFixed(1),U=m=>m*K*ZF,cr=crownOf(s);
@@ -3896,7 +3995,7 @@ function draw3D(p,raio){
       r=Math.max(.04,Math.min(r,nn(q)*.46,circ?9:Math.min(q.x,L-q.x,q.y,W-q.y)*.95));
       const [bx,by]=iso(q.x,q.y,gz),rx=r*K*c*Math.SQRT2,ry=r*K*sn*Math.SQRT2;
       g+=`<g data-sp="${s.id}"><title>${esc(s.n)} · raio de ${cm_(r)} no desenho</title>`;
-      if(q.kind==='tree'){const rt=Math.max(s.ep,1)/2;rings+=`<ellipse class="r-tree" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="${(rt*K*c*Math.SQRT2).toFixed(1)}" ry="${(rt*K*sn*Math.SQRT2).toFixed(1)}"/>`;}
+      if(q.kind==='tree'){const rt=q.core?MATA_D/2:Math.max(s.ep,p.manchas?4:1)/2;rings+=`<ellipse class="r-tree" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="${(rt*K*c*Math.SQRT2).toFixed(1)}" ry="${(rt*K*sn*Math.SQRT2).toFixed(1)}"/>`;}
       g+=`<ellipse class="p-${s.e} r-pl" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/>`;
       // sigla sempre visível: nas plantas pequenas, a letra diminui até 6,5 px
       const fs=Math.max(2.4,Math.min(9.5,rx*.62,ry*1.25));
@@ -3904,7 +4003,7 @@ function draw3D(p,raio){
       g+=`</g>`;});
     if(DM){
       // largura de cada faixa (canteiro, rua, linha de árvores), com setas, ao longo da borda direita do terreno
-      const nm={bed:p.manchas?'chão coberto':'canteiro',path:'rua',line:'árvores'};const X=n=>n.toFixed(1);
+      const nm={bed:p.manchas?'chão coberto':'canteiro',path:'rua',line:'árvores',mata:'mata densa'};const X=n=>n.toFixed(1);
       g+=`<defs><marker id="dm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9Z" class="dm-hd"/></marker></defs>`;
       const [ex0,ey0]=iso(L,0,0),[ex1,ey1]=iso(L+DM+.12,0,0);g+=`<line class="dm-ext" x1="${X(ex0)}" y1="${X(ey0)}" x2="${X(ex1)}" y2="${X(ey1)}"/>`;
       p.strips.forEach(st=>{const y0=st.y,y1=st.y+st.h;
@@ -4151,14 +4250,23 @@ function legend(p,extra){
   ids.sort((a,b)=>order.indexOf(BYID[a].e)-order.indexOf(BYID[b].e)||BYID[a].n.localeCompare(BYID[b].n));
   const kindOf=id=>{const q=p.pts.find(x=>x.s.id===id);return q?q.kind:'bed';};
   const fnt=s=>{const R=REFS[s.src];const R2=R&&R.n?R:REFS.PR;return `<span class="fn" title="${esc(R2.t)}"><sup class="ref">${R2.n}</sup></span>`;};
-  const spTxt=s=>{const cq=p.cobre&&p.cobre.filter(q=>q.s.id===s.id);if(cq&&cq.length)return `<span class="cob-sw c${cq[0].k%3}" aria-hidden="true"></span>forrageira · ${fmt(cq.reduce((a,q)=>a+q.c*q.c,0))} m² · ${p.count[s.id]||0} mudas, 2 por cova a cada 50 cm${REFS.EAC?`<sup class="ref">${REFS.EAC.n}</sup>`:''}`;const k=kindOf(s.id);if(k==='tree')return `${cm_(s.ep)} entre árvores na linha`+fnt(s);if(k==='med')return '1 m entre plantas na linha'+fnt(s);const d=1/(s.el*s.ep);return `${cm_(s.ep)} na fileira · ${cm_(s.el)} entre fileiras`+fnt(s)+` · ${d>=1?fmt(d,0):fmt(d,2)} por m²`;};
+  const spTxt=s=>{const cq=p.cobre&&p.cobre.filter(q=>q.s.id===s.id);if(cq&&cq.length)return `<span class="cob-sw c${cq[0].k%3}" aria-hidden="true"></span>forrageira · ${fmt(cq.reduce((a,q)=>a+q.c*q.c,0))} m² · ${p.count[s.id]||0} mudas, 2 por cova a cada 50 cm${REFS.EAC?`<sup class="ref">${REFS.EAC.n}</sup>`:''}`;const k=kindOf(s.id);
+    if(p.covas&&p.covas[s.id])return `forrageira · ${p.covas[s.id]} covas a cada 50 cm, 2 mudas em cada${rf('EAC')}`;
+    const adulta=s.arv&&s.pt?`</small><small class="sp">Adulta: ${(t=>t[0].toLowerCase()+t.slice(1))(CA_ALT[s.pt>12?'G':s.pt>=8?'M':'P'])}${rf('MMA')}`:'';
+    if(k==='tree'){const q=p.pts.find(x=>x.s.id===s.id);
+      if(q.core)return `<span class="mata-sw" aria-hidden="true"></span>mata densa: 3 mudas por m², cerca de 60 cm entre elas${rf('IVN')}${adulta}`;
+      if(p.manchas)return `fora da mata densa, a ${cm_(Math.max(s.ep||4,4))} ou mais de outra árvore${rf('KES')}${adulta}`;
+      return `${cm_(s.ep)} entre árvores na linha`+fnt(s)+(s.pt>=8?': plantio adensado, conta com poda':'')+adulta;}
+    if(k==='med')return p.manchas?`${cm_(Math.max(s.el||1,s.ep||1,1))} ou mais entre plantas`+fnt(s):'1 m entre plantas na linha'+fnt(s);
+    if(p.manchas){const m=p.manchas.some(z=>z.s.id===s.id),c=p.pts.some(z=>z.core&&z.s.id===s.id);return [m?`manchas de 50 × 50 cm, ${cm_(Math.max(.1,Math.min(s.el||.3,s.ep||.3)))} entre plantas`+fnt(s):'',c?`${m?'e ':''}entre as árvores da mata densa${rf('IVN')}`:''].filter(Boolean).join(' ');}
+    const d=1/(s.el*s.ep);return `${cm_(s.ep)} na fileira · ${cm_(s.el)} entre fileiras`+fnt(s)+` · ${d>=1?fmt(d,0):fmt(d,2)} por m²`;};
   const cmpTxt=()=>'';
   const strips=p.strips||[];const ruas=strips.filter(x=>x.t==='path'),cant=strips.filter(x=>x.t==='bed'),lin=strips.filter(x=>x.t==='line');
   const ruaTxt=[ruas.length?`ruas de ${[...new Set(ruas.map(r=>cm_(r.h)))].join(' e ')}`:'',cant.length?`canteiros de ${[...new Set(cant.map(r=>cm_(r.h)))].join(' e ')}`:'',lin.length?`linhas de árvores de ${cm_(lin[0].h)}`:''].filter(Boolean).join(' · ');
   const ic=(p.interc||[]).map(x=>`${x.steps.slice(0,x.g.length===2?1:x.g.length).map(([a,b,d])=>`${esc(a.n)} ↔ ${esc(b.n)} ${cm_(d)}`).join(', ')} (fileiras a ${cm_(x.rowGap)})`);
   const natK='';
-  return natK+`<div class="sp-sum">${ruaTxt&&!(S.modo==='chao'&&S.desenho==='manchas'&&!aguaGeo())?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
-   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm"><span class="nm-r">${oBd(s)}${nmL(s)}</span><small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
+  return natK+`<div class="sp-sum">${ruaTxt&&!p.manchas?`<p><b>Espaçamento entre ruas e faixas:</b> ${ruaTxt}.</p>`:''}${ic.length?`<p><b>Intercaladas na mesma fileira:</b> ${ic.join(' · ')}.</p>`:''}</div>`
+   +`<div class="legend">`+ids.map(i=>{const s=BYID[i];return `<div class="lg" data-sp="${s.id}"><span class="ab d-${s.e} ${darkLab(s.e)}">${esc(s.a)}</span><span class="nm"><span class="nm-r">${oBd(s)}${nmL(s)}</span><small class="sp">${spTxt(s)}</small></span><span class="q">${p.count[i]} ${isCobre(s)&&S.modo==='chao'?(p.count[i]>1?'mudas':'muda'):p.count[i]>1?'plantas':'planta'}</span></div>`}).join('')+`</div>`+(extra||'');
 }
 
 // ---------- vasos e floreiras em vista isométrica ----------
@@ -4900,7 +5008,14 @@ function verif(p){
   const sombra=S.sol==='P'?sel.filter(s=>!s.sol.includes('P')):[];const fracos=sel.filter(s=>!s.sol.includes(S.sol)&&!sombra.includes(s));
   it.push(fracos.length?['warn','Luz',`${names(fracos)}: ${fracos.length>1?'pedem':'pede'} mais sol do que o espaço recebe.`]:sombra.length?['obs','Luz',`${names(sombra)}: ${sombra.length>1?'preferem':'prefere'} meia-sombra; plante à sombra das maiores.`]:['ok','Luz','Todas combinam com o sol do espaço.']);
   if(S.modo==='chao'){const nc=(p.naoCoube||[]).concat(p.dropped||[]);const grandes=sel.filter(s=>(s.pt||0)>=8&&!(p.dropped||[]).includes(s));
-    it.push(nc.length?['warn','Espaço',`${names(nc)}: não ${nc.length>1?'cabem':'cabe'} no terreno.`]:grandes.length&&areaM2()<60?['obs','Espaço',`${names(grandes)}: ${grandes.length>1?'ficam grandes':'fica grande'} para ${fmt(areaM2())} m²; pede poda anual.`]:['ok','Espaço','Tudo cabe, com as distâncias das fontes.']);}
+    it.push(nc.length?['warn','Espaço',`${names(nc)}: não ${nc.length>1?'cabem':'cabe'} no terreno.`]:grandes.length&&areaM2()<60?['obs','Espaço',`${names(grandes)}: ${grandes.length>1?'ficam grandes':'fica grande'} para ${fmt(areaM2())} m²; pede poda anual.`]:['ok','Espaço','Tudo cabe no terreno.']);
+    const tr=(p.pts||[]).filter(q=>q.kind==='tree'&&!q.core);
+    if(p.mata){const w=p.mata.capada?0:Math.min(LW()[0],LW()[1]-p.mata.yc);
+      it.push([w&&w<4?'warn':'ok','Mata densa',`${p.mata.n} mudas nativas em ${fmt(p.mata.area)} m², no método Miyawaki.${w&&w<4?` A faixa tem ${fmt(w)} m de largura e o manual pede pelo menos 4 m: aumente a parte do terreno com mata, se puder.`:''}`]);
+      it.push([p.mata.sp<25?'obs':'ok','Diversidade',`${p.mata.sp} ${p.mata.sp>1?'espécies':'espécie'} de árvore na mata. O manual pede pelo menos 25, numa mata de cerca de 200 m²; misture quantas nativas puder.`]);
+      if(tr.length)it.push(['obs','Árvores fora da mata',`${names([...new Set(tr.map(q=>q.s))])}: a mata densa só leva nativas.`]);}
+    else if(tr.length>1&&p.lines&&p.lines.length&&!p.rings){const ep=Math.min(...p.trees.map(t=>Math.max(t.ep,1))),el=Math.max(...p.trees.map(t=>t.el||0)),ys=[...new Set(p.lines.map(l=>+(l.y+l.h/2).toFixed(2)))].sort((a,b)=>a-b),gl=ys.length>1?Math.min(...ys.slice(1).map((y,i)=>y-ys[i])):0;
+      it.push([gl&&gl<el-.01?'warn':'obs','Distância entre árvores',`Plantio adensado: ${cm_(ep)} entre árvores na linha${gl?` e ${cm_(gl)} entre linhas`:''}.${gl&&gl<el-.01?` As fontes usam ${cm_(el)} entre linhas, então aqui fica mais apertado do que nelas.`:''} Conte com poda desde o começo.`]);}}
   const ag=sel.filter(s=>s.pl.includes(cm));
   it.push(ag.length===sel.length?['ok','Época de plantio',`Todas podem ser plantadas em ${MESES_L[cm-1]}.`]:['obs','Época de plantio',`${ag.length} de ${sel.length} podem ser plantadas em ${MESES_L[cm-1]}. Veja o calendário.`]);
   {const w=[];if(S.solo==='umido')w.push(...sel.filter(s=>(SECO[s.id]&&!UMIDO[s.id])||s.id==='dyckia'));if(S.solo==='seco')w.push(...sel.filter(s=>(UMIDO[s.id]&&!SECO[s.id])||(BEIRA_Z1.has(s.id)&&!UMIDO[s.id])));if(S.agua==='dificil')w.push(...sel.filter(s=>['alface','rucula','couve','salsinha','hortela'].includes(s.id)));
@@ -4928,14 +5043,30 @@ const anoIcoG=(k,x,y,r,t)=>`<g class="ai-g" transform="translate(${x} ${y}) scal
 // nomes de espécies em destaque nos textos do plano
 function SPN(a){return a.map(s=>'\u0001'+s.n+'\u0002').join(', ');}
 function spHtml(x){return esc(x).replace(/\u0001/g,'<span class="sp-n">').replace(/\u0002/g,'</span>');}
+// ordem de plantio: o que fazer primeiro, com as quantidades deste plano
+function ordemPlantio(p){
+  if(!p.pts||!p.pts.length)return '';
+  const N=f=>p.pts.filter(f).length,mud=(n,a='muda',b='mudas')=>`${n} ${n>1?b:a}`,nomes=f=>SPN([...new Set(p.pts.filter(f).map(q=>q.s))]);
+  const st=[],ad=(t,x)=>st.push(`<li><b>${t}</b> ${x}</li>`);
+  const fT=q=>q.kind==='tree'&&!q.core,fM=q=>q.kind==='med',fB=q=>q.kind==='bed'&&!q.core&&!isCobre(q.s),cb=p.sel.filter(s=>isCobre(s)&&p.count[s.id]);
+  ad('Prepare o solo.',(p.mata?`Na mata densa, solte a terra do trecho inteiro, não só das covas, e misture matéria orgânica${rf('IVN')}. `:'')+(N(fT)?`Para cada árvore${p.mata?' fora da mata':''}, abra um berço de pelo menos 60 cm de fundo${rf('MMA')}. `:'')+(N(fB)?`${p.manchas?'Nas manchas':'Nos canteiros'}, afofe de 20 a 30 cm.`:''));
+  if(p.mata)ad(`Plante a mata densa: ${mud(p.mata.n)}.`,`Misture as espécies e os estratos, sem fileiras, com 30 cm ou mais entre mudas e sem duas iguais lado a lado${rf('IVN')}.${aguaGeo()?' Junto da água, só as de solo encharcado.':''}`);
+  if(N(fT))ad(`Plante as ${p.mata?'outras ':''}árvores: ${mud(N(fT))}.`,`${spHtml(nomes(fT))}.`);
+  if(N(fM))ad(`Depois, as plantas médias: ${mud(N(fM))}.`,`${spHtml(nomes(fM))}.`);
+  if(N(fB))ad(`Em seguida, as plantas baixas: ${mud(N(fB))}.`,`${spHtml(nomes(fB))}.`);
+  if(cb.length)ad(`Por último, as forrageiras: ${mud(cb.reduce((a,s)=>a+p.count[s.id],0))}.`,`${spHtml(SPN(cb))}: covas a cada 50 cm, 2 mudas em cada${rf('EAC')}.`);
+  ad('Cubra o chão e regue.',p.mata?`Na mata, use uma camada de 15 cm de palha ou folhas${rf('IVN')}; no resto, cubra toda a terra que ficou à mostra. Nos 2 primeiros anos, tire o mato e deixe-o sobre a palha. O manual não pede poda nem desbaste na mata${rf('IVN')}.`:'Use palha ou folhas secas em toda a terra que ficou à mostra, longe do pé das mudas.');
+  return `<details class="ordem"${isMob()?'':' open'}><summary>Ordem de plantio</summary><p class="hint">Comece no início das chuvas${rf('MMA')}.</p><ol>${st.join('')}</ol></details>`;
+}
 function anoNota(p,ano){
   const sel=p.sel,names=SPN;
   const fora=sel.filter(s=>{const m=cicloMeses(s);return m!=null&&m<=(ano-1)*12;});
   const lenhosas=sel.filter(s=>isTree(s)||isMed(s));
   const prod=lenhosas.filter(s=>s.d>0&&s.d<=ano*365&&!fora.includes(s)),ainda=lenhosas.filter(s=>s.d>ano*365);
   const t=[];
-  if(ano<10)t.push(sel.some(isTree)?'Árvores ainda jovens: o círculo tracejado mostra o tamanho aproximado da copa adulta.':'');
-  else if(sel.some(isTree))t.push('Copas adultas, no tamanho aproximado usado na vista 3D. Onde elas cobrem os canteiros, leve a horta de sol para onde ainda bate luz.');
+  if(p.mata)t.push(`<b>Mata densa:</b> ${p.mata.n} mudas em ${fmt(p.mata.area)} m². ${ano===1?'No primeiro ano, regue quando a terra secar e tire o mato'+rf('IVN')+'.':ano===3?'As copas se encontram e o cuidado diminui: o manual prevê de 2 a 3 anos de manutenção'+rf('IVN')+'.':'Só uma parte das mudas chega a adulta: ficam de 0,5 a 2,5 árvores por m²'+rf('ICL')+'.'}`);
+  if(ano<10)t.push(p.pts.some(q=>q.kind==='tree'&&!q.core)?'Árvores ainda jovens: o círculo tracejado mostra o tamanho aproximado da copa adulta.':'');
+  else if(p.pts.some(q=>q.kind==='tree'&&!q.core))t.push('Copas adultas, no tamanho aproximado usado na vista 3D. Onde elas cobrem os canteiros, leve a horta de sol para onde ainda bate luz.');
   if(prod.length)t.push(`${anoIcoSvg('prod')}<b>Já produzem:</b> ${spHtml(names(prod))}.`);
   if(ainda.length)t.push(`${anoIcoSvg('ainda')}<b>Ainda sem colheita:</b> ${spHtml(names(ainda))}.`);
   // plantas que não chegam a 1 ano: mostram a necessidade de replantar
@@ -4943,7 +5074,7 @@ function anoNota(p,ano){
   const rep_=a=>a.map(s=>{const m=cicloMeses(s);return `<span class="sp-n">${esc(s.n)}</span>: cerca de ${m} ${m>1?'meses':'mês'}${s.pl&&s.pl.length>m?`, até ${Math.ceil(s.pl.length/m)} plantios seguidos na época`:''}`;}).join('; ');
   if(ano===1&&curtas.length)t.push(`${anoIcoSvg('rep')}<b>Replantar:</b> estas plantas não chegam a 1 ano e saem do canteiro depois da colheita. Para ter colheita o ano todo, replante na época de plantio de cada uma: ${rep_(curtas)}. No desenho, elas têm este sinal ${anoIcoSvg('rep')}.`);
   if(fora.length)t.push(`<b>Ciclo finalizado:</b> ${spHtml(names(fora))} (aparecem apagadas). Elas são a fase inicial do sistema e ocupam o espaço enquanto as plantas de muitos anos crescem. Replante onde o canteiro ainda recebe sol; onde as árvores já fazem sombra, troque por plantas de meia-sombra.`);
-  return `<p class="ano-n">${t.filter(Boolean).join(' ')} O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>`;
+  return `<div class="ano-n"><ul>${t.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul><p>O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p></div>`+ordemPlantio(p);
 }
 
 function calendar(sel){
@@ -4976,7 +5107,7 @@ function manejo(p){
   const med=sel.filter(s=>s.d>130&&s.d<=450);
   if(med.length)b.push(`Colheitas: ${names(med)}.`);
   if(has('banana'))b.push('Tire as folhas secas da bananeira e deixe só 3 plantas por touceira (mãe, filha e neta).');
-  if(p.trees.length||p.meds.length)b.push('Faça podas leves nas frutíferas para formar a copa, sempre devolvendo o material ao solo.');
+  if(p.pts.some(q=>q.kind==='tree'&&!q.core)||p.meds.length)b.push('Faça podas leves nas frutíferas para formar a copa, sempre devolvendo o material ao solo.');
   if(b.length)ph.push(['4 a 12 meses',b]);
   const c=[];
   const fr=sel.filter(s=>s.d>450&&s.d<=1200);
@@ -4986,6 +5117,7 @@ function manejo(p){
   const d=[];
   const lo=sel.filter(s=>s.d>1200||(s.nat&&isTree(s)&&!s.d));
   if(lo.length)d.push(`Fase das árvores maiores: ${names(lo)}.`);
+  if(p.mata)d.push('Mata densa (método Miyawaki): o manual não pede poda nem desbaste; deixe no chão os galhos e folhas que caírem. As orientações de poda abaixo valem para as árvores fora dela.');
   if(p.trees.length){d.push('Poda na agricultura sintrópica: a poda faz parte do manejo. Ela abre luz para os andares de baixo, renova o crescimento e o material picado volta ao solo como cobertura e adubo (Rebello e Sakamoto, 2021).');d.push('Poda no manual de árvores urbanas do MMA: só poda de formação, quando necessária, e nunca poda drástica, como cortar o topo ou tirar grande parte da copa, porque isso encurta a vida da árvore e favorece pragas (MMA, 2026). Em calçadas e áreas públicas, vale esta regra.');}
   if(d.length)ph.push(['3 anos ou mais',d]);
   return `<ol class="phases">`+ph.map(([t,l])=>`<li class="phase"><h4>${t}</h4><ul>${l.map(x=>`<li>${spHtml(x)}</li>`).join('')}</ul></li>`).join('')+`</ol>`+(S.modo==='chao'&&p.trees.length?guiaMuda():'');
@@ -5099,12 +5231,14 @@ function update(fromInput){
   if(!fromInput){$('inJcA').value=S.jcA||30;$('inJcW').value=S.jcW||1.5;}
   const CA=S.modo==='calcada';$('calcF').hidden=!CA;syncSeg('calcRede',S.calcRede||'0');syncSeg('calcCan',S.calcCan||'q');if(!fromInput)$('inCaW').value=S.calcW||2.4;
   $('formaF').hidden=S.modo==='vaso'||JC||CA;$('desF').hidden=S.modo!=='chao'||!!aguaGeo();
+  $('mataF').hidden=!miya();syncSeg('mata',S.mata||'50');
+  $('mataHint').innerHTML=`Na mata densa vão só as árvores nativas, 3 mudas por m² (método Miyawaki)${rf('IVN')}. Ela fica ${aguaGeo()?'junto do rio':'do lado sul, para não tirar o sol do resto'}. Se você escolher só árvores nativas, ocupa o terreno todo. O método ainda tem poucas provas: uma revisão de 2026 não confirmou várias das vantagens prometidas${rf('MOR')}.`;
   $('sec-solo').hidden=S.modo==='vaso'||CA;$('nPlantas').textContent='2';
   $('medidas').hidden=S.modo==='vaso'||JC||CA||isCirc();
   $('medD').hidden=S.modo==='vaso'||JC||CA||!isCirc();
   syncSeg('curso',S.curso||'nao');$('cursoF').hidden=S.modo==='vaso'||JC||CA;
   {const on=S.modo==='chao'&&(S.curso==='rio'||S.curso==='lago');$('cursoMed').hidden=!on;
-    $('inAgL').textContent=S.curso==='lago'?'Diâmetro do lago':'Largura do rio';$('inAgDL').textContent=S.curso==='lago'?'Beira livre até as plantas':'Distância até o terreno';$('cursoHint').textContent=S.curso==='lago'?'O lago fica no meio do terreno e o plantio se organiza em anéis em volta dele. A linha de árvores mais perto da água recebe as que gostam de solo encharcado.':'No desenho, o rio fica do lado de baixo do terreno. As árvores que gostam de solo encharcado vão para a linha mais perto dele.';
+    $('inAgL').textContent=S.curso==='lago'?'Diâmetro do lago':'Largura do rio';$('inAgDL').textContent=S.curso==='lago'?'Beira livre até as plantas':'Distância até o terreno';$('cursoHint').textContent=S.curso==='lago'?'O lago fica no meio do terreno e o plantio se organiza em anéis em volta dele. A linha de árvores mais perto da água recebe as que gostam de solo encharcado.':'No desenho, o rio fica do lado de baixo do terreno. As árvores que gostam de solo encharcado ficam na faixa mais perto dele.';
     if(!fromInput){$('inAg').value=S.curso==='lago'?(S.agD||4):(S.agW||3);$('inAgD').value=S.agDist??1;}}
   renderCats();renderIndic();renderTenho();if(!window.__inv){window.__inv=1;renderInv();}
   if(CA){$('out').innerHTML=calcPanel();mtabSync();return;}
@@ -5142,12 +5276,12 @@ function update(fromInput){
     const v3=S.vista==='3d',vr=S.vista==='raio';
     h+=`<section class="panel card" aria-labelledby="t-des"><div class="head"><h2 id="t-des">3. Projeto de plantio</h2>
       <div class="seg" id="vista"${p.sel.length?'':' hidden'}><button type="button" data-v="planta" aria-pressed="${!v3&&!vr}">Vista de cima</button><button type="button" data-v="raio" aria-pressed="${vr}">Espaço de cada planta</button><button type="button" data-v="3d" aria-pressed="${v3}">Vista 3D</button></div></div>
-      ${p.sel.length&&!p.manchas?`<div class="stats"><div class="stat"><b>${p.beds.length}</b><span>${p.beds.length===1?'canteiro':'canteiros'}</span></div><div class="stat"><b>${p.lines.length}</b><span>${p.lines.length===1?'linha de árvores':'linhas de árvores'}</span></div></div>`:''}
-      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button></div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Terreno:</b> escolha forma, medidas e quanto sol recebe.</li><li><b>Solo:</b> marque o mato que já nasce ali (opcional).</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias entre cada planta.</li></ol><p hidden>`)}
+      ${p.sel.length&&!p.manchas?`<div class="stats"><div class="stat"><b>${p.beds.length}</b><span>${p.beds.length===1?'canteiro':'canteiros'}</span></div><div class="stat"><b>${p.lines.length}</b><span>${isMob()?(p.lines.length===1?'linha':'linhas'):p.lines.length===1?'linha de árvores':'linhas de árvores'}</span></div></div>`:''}
+      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button>${isMob()&&!v3&&!vr?`<button type="button" class="bt-cota" data-cotas aria-pressed="${!!S.cotas}">Medidas</button>`:''}</div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Terreno:</b> escolha forma, medidas e quanto sol recebe.</li><li><b>Solo:</b> marque o mato que já nasce ali (opcional).</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias entre cada planta.</li></ol><p hidden>`)}
       ${capAlert(p)}
       ${legend(p,p.sel.length?comprasPanel(p):'')}${p.sel.length?shareBar():''}
-      ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Anéis de árvores com palha grossa; canteiros de 1,2 m com ruas de 40 cm.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Canteiros de 1,2 m com corredores de 40 cm. Linhas de árvores (faixa escura) com palha grossa. Se puder, deixe as linhas no sentido norte–sul para os dois lados receberem sol.')+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha de árvores mistura os estratos (alto e médio se repetem em todas as linhas) e os pares com cooperação documentada ficam juntos. As emergentes vão primeiro para as linhas do lado sul, embaixo no desenho: com as linhas no sentido leste–oeste, a sombra delas cai menos sobre os canteiros.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details></section>`;
-    if(!aguaGeo())h+=estratoMeter(p);
+      ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.mata?'O trecho verde-escuro é a mata densa: árvores nativas a cerca de 60 cm umas das outras, com as espécies misturadas. Os círculos pequenos no trecho claro são as manchas de plantas baixas e as plantas médias. ':''}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Anéis de árvores com palha grossa; canteiros de 1,2 m com ruas de 40 cm.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Canteiros de 1,2 m com corredores de 40 cm. Linhas de árvores (faixa escura) com palha grossa. Se puder, deixe as linhas no sentido norte–sul para os dois lados receberem sol.')+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha de árvores mistura os estratos (alto e médio se repetem em todas as linhas) e os pares com cooperação documentada ficam juntos. As emergentes vão primeiro para as linhas do lado sul, embaixo no desenho: com as linhas no sentido leste–oeste, a sombra delas cai menos sobre os canteiros.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details></section>`;
+    if(!aguaGeo()||p.mata||miya())h+=estratoMeter(p);
     h+=coopPanel(p);
   }else{
     POT_CARDS='';if(S.potmode==='meu'){h+=myPotPanel(potSel(p.sel));}else{
@@ -5262,6 +5396,7 @@ $('out').addEventListener('click',e=>{
   const bp=e.target.closest('[data-bigpot]');if(bp){if(S.pottipo==='floreira'){S.pC=Math.max(S.pC||60,60);S.pW=Math.max(S.pW||20,30);S.pH=Math.max(S.pH||25,35);}else{S.pD=Math.max(S.pD||30,45);S.pH=Math.max(S.pH||25,40);}update();return;}
   const cb=e.target.closest('[data-capi]');if(cb){const bx=cb.closest('.capbox').querySelector('.cap-ibox');bx.hidden=!bx.hidden;cb.setAttribute('aria-expanded',String(!bx.hidden));return;}
   const ib=e.target.closest('[data-ibox]');if(ib){const bx=document.getElementById(ib.dataset.ibox);if(bx){bx.hidden=!bx.hidden;ib.setAttribute('aria-expanded',String(!bx.hidden));}return;}
+  if(e.target.closest('[data-cotas]')){S.cotas=!S.cotas;update();return;}
   const zb=e.target.closest('[data-zoom]');if(zb){const Z=[1,1.5,2,3];let i=Z.indexOf(S.zoom||1);if(i<0)i=0;i=Math.max(0,Math.min(Z.length-1,i+(+zb.dataset.zoom)));S.zoom=Z[i];update();return;}
   const go=e.target.closest('[data-go]');if(go){e.preventDefault();const id=go.dataset.go;const el=id==='cap'?document.querySelector('#out .cap-alert'):document.getElementById(id);
     if(el){const sec=el.closest('section')||el;const lb=sec.getAttribute&&sec.getAttribute('aria-labelledby');if(lb){S.sec=lb;spy();}
@@ -5444,6 +5579,12 @@ svg .nat-r{display:none}
 .em-b{position:relative;height:14px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:4px;overflow:hidden}
 .em-b i{position:absolute;inset:0 auto 0 0;background:#2F8A3B;border-radius:4px}.em-b u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--warn)}
 .em-v{font-weight:600}.em-v.ok{color:#2F7A38}.em-v.lo,.em-v.hi{color:var(--warn)}
+.s-mata{fill:#8FB98A;opacity:.55}.s-mata.a3{fill:#5E9A5C;opacity:.6}.s-mata.a10{fill:#2F6B3A;opacity:.6}.s-mata-l{fill:none;stroke:#1F5A2C;stroke-width:1.6;stroke-linecap:round}
+.mata-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;background:#8FB98A;border:1.5px solid #1F5A2C}
+.ano-n ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.ano-n p{margin:7px 0 0}
+.ordem{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.ordem summary{font-weight:700;font-size:14.5px;cursor:pointer;min-height:28px}.ordem ol{margin:6px 0 0;padding-left:1.4em;display:grid;gap:6px;line-height:1.45}.ordem .hint{margin:4px 0 0}
+#out .zoom .bt-cota{width:auto!important;min-width:0!important;padding:0 10px!important;font-size:13px}#out .zoom .bt-cota[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.em-f{margin:8px 0 0;font-size:13px;line-height:1.7}.em-f b{color:var(--warn)}
 .em-n{margin:6px 0 0}.em-s{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:13px}
 @media (max-width:640px){.em-r{grid-template-columns:5.6em minmax(0,1fr) 5.8em;gap:6px;font-size:12px}}
 .cap-row small .tdot{display:inline-block;margin:0 4px 0 0;vertical-align:-1px}
