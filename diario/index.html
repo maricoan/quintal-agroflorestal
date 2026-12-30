@@ -306,7 +306,7 @@ footer a{color:var(--mata)}
     </div>
   </section>
 
-  <footer>Um diário de Mariana Coan · par do <a href="../">Quintal Agroflorestal</a> · cópia pública, atualizada em <span id="atualizado"></span></footer>
+  <footer>Um diário de Mariana Coan · par do <a href="../">Um Quintal Agroflorestal</a> · cópia pública, atualizada em <span id="atualizado"></span></footer>
 </div>
 <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt=""></div>
 <script src="motor.js"></script>
@@ -542,7 +542,7 @@ function renderPlanta(){
   const v3 = st.pbModo==="3d";
   $("pb-wrap").hidden = v3; $("pb-legenda").hidden = v3; $("pb-3d").hidden = !v3;
   if (v3){ $("pb-bandeja-box").hidden = true; $("pb-sel").hidden = true; $("pb-msg").textContent="";
-    $("pb-nota").textContent = "Vista em 3D com os mesmos desenhos do Quintal Agroflorestal, mostrando as plantas já adultas. Aparecem as mudas posicionadas na planta baixa" + (cfg.linhaSementes ? ", as sementes intercaladas" : "") + (area==="a7" ? " e a touceira de bananeira." : area==="a4" ? ", o plano de plantio e as bananeiras que já existem." : ".");
+    $("pb-nota").textContent = "Vista em 3D com os mesmos desenhos do app Um Quintal Agroflorestal, mostrando as plantas já adultas. Aparecem as mudas posicionadas na planta baixa" + (cfg.linhaSementes ? ", as sementes intercaladas" : "") + (area==="a7" ? " e a touceira de bananeira." : area==="a4" ? ", o plano de plantio e as bananeiras que já existem." : ".");
     render3D(); }
 }
 const APP_ID = {"pitanga":"pitanga","cereja-do-rio-grande":"cereja","dedaleira":"dedaleira","dedaleiro":"dedaleira","ora-pro-nobis":"orapronobis","cana-da-india":"canaindia","maravilha":"maravilha","amendoim-forrageiro":"amendoim","boldo":"boldo","manjericao":"manjericao","margaridao":"margaridao","cabeludinha":"cabeludinha","castanha-do-maranhao":"castanha","grumixama":"grumixama","candeia":"candeia","assa-peixe":"assapeixe","lantana-roxa":"lantana","taioba":"taioba","bananeira":"banana","mangueira":"manga","heliconia":"heliconia","vedelia":"vedelia"};

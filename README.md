@@ -1,4 +1,4 @@
-# Quintal Agroflorestal
+# Um Quintal Agroflorestal
 
 Planejador de agrofloresta e horta para quintais e varandas. Você informa as medidas e a luz do espaço, escolhe as plantas, e o app sugere o espaçamento com base em publicações técnicas (Embrapa e outras). Ele também monta o desenho do canteiro, o calendário de plantio e colheita e os cuidados de cada fase.
 
