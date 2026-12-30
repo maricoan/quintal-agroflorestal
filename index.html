@@ -497,6 +497,7 @@ a.sm-i:hover{border-color:var(--leaf)}
 .credit>.credit-note{flex-basis:100%;text-align:center;margin:12px 0 0;font-size:16px;color:var(--ink)}
 .credit-note>span{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:10px;background:var(--leaf-soft)}
 .topnav{display:flex;justify-content:flex-end;padding:10px 0 0}.tn-eb{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--leaf);text-decoration:none;border:1px solid var(--leaf);border-radius:999px;padding:5px 12px;background:var(--surface)}.tn-eb span{min-width:0}.tn-eb:hover{background:var(--leaf-soft)}@media (max-width:880px){.topnav{justify-content:flex-start}}.tn-eb:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}.tn-ic{width:21px;height:21px;margin-block:-3px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-sub{display:none}@media (max-width:880px){.hero .brand-t{gap:3px}.hero .hero-sub.hero-sub.hero-sub{display:block;font-size:13px;line-height:1.3;text-wrap:balance}}
 .hero-free{margin:2px 0 0;color:var(--ink)}.hero-free strong{color:var(--leaf);font-weight:700}
 .cn-ic{display:inline-flex;gap:3px;margin-left:8px;vertical-align:-4px}.cn-ic svg{width:20px;height:20px}.cn-f{fill:var(--leaf)}.cn-l{fill:none;stroke:var(--bg);stroke-width:1.3;stroke-linecap:round}.cn-s{fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round}
 .credit-note strong{color:var(--leaf);font-weight:700}
@@ -815,8 +816,9 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 <circle cx="30" cy="30" r="13.2" fill="#E3B23C" stroke="none" stroke-width="3"></circle>
 <path d="M30 8.4 V2.4 M30 51.6 V57.6 M8.4 30 H2.4 M51.6 30 H57.6 M14.7 14.7 L10.5 10.5 M45.3 14.7 L49.5 10.5 M14.7 45.3 L10.5 49.5 M45.3 45.3 L49.5 49.5" stroke="#E3B23C" stroke-width="3.6" stroke-linecap="round"></path>
 </svg><div class="brand-t">
-      <span class="eyebrow">Planejador de quintal sintrópico e horta</span>
-      <h1>Quintal Agroflorestal</h1></div></div>
+      <span class="eyebrow">Planejador de plantio em vaso, chão e calçada</span>
+      <h1>Quintal Agroflorestal</h1>
+      <p class="hero-sub">Planejador de plantio em vaso, chão e calçada</p></div></div>
       <p>Informe as medidas, luz, rega e tipo de solo e escolha o que quer plantar. O app sugere espaçamento necessário entre plantas com base na agricultura sintrópica e monta o desenho, calendário para plantio e cuidados para cada fase do crescimento das espécies.</p>
       <p class="hero-short">Monte seu plantio com espaçamentos de base técnica.</p>
     </div>
@@ -896,12 +898,12 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
           </div>
         </div>
         <div class="field" id="desF">
-          <span class="lbl">Desenho do plantio</span>
+          <span class="lbl">Desenho do plantio<sup class="ref"><a href="#desHint" aria-label="Ver a nota de rodapé">†</a></sup></span>
           <div class="seg" id="desenho">
-            <button type="button" data-v="faixas">Linhas (Ernst Götsch)</button>
-            <button type="button" data-v="manchas">Manchas (jardim sintrópico)</button>
+            <button type="button" data-v="faixas">Plantio em linhas</button>
+            <button type="button" data-v="manchas">Plantio em manchas</button>
           </div>
-          <p class="hint" id="desHint"></p>
+
         </div>
         <div class="field" id="medD" hidden><label class="lbl" for="inD">Diâmetro</label><div class="unit"><input id="inD" type="number" min="1" max="40" step="0.1"><span>m</span></div></div>
         <div class="field" id="potF" hidden>
@@ -1041,7 +1043,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
     <p class="credit-ga">Este site usa o <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Google Analytics</a> para contar as visitas.</p>
     <p class="credit-note"><span>Este é um aplicativo de uso <strong>público</strong> e <strong>gratuito</strong><span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></span></p>
   </footer>
-  <details class="refs-all" id="referencias"><summary>Referências <span id="refsN"></span></summary><ol class="refs" id="refsAll"></ol></details>
+  <details class="refs-all" id="referencias"><summary>Referências <span id="refsN"></span></summary><p class="nota-pe" id="desHint"></p><ol class="refs" id="refsAll"></ol></details>
 </div>
 
 <dialog class="zdlg" id="zonasDlg" aria-labelledby="zd-t">
@@ -2976,6 +2978,7 @@ function estratoMeter(p){
   if(!p.pts||!p.pts.length)return '';
   const A=areaM2(),occ={E:0,A:0,M:0,B:0,R:0};
   p.pts.forEach(q=>{if(occ[q.s.e]!=null)occ[q.s.e]+=isTree(q.s)?Math.PI*copaD(q.s)**2/4:Math.PI*copaR(q.s)**2;});
+  if(p.cobre)p.cobre.forEach(q=>{occ.R+=q.c*q.c;});// tapete de forrageira
   const cheioB=p.bedSp&&p.bedSp.some(s=>s.e==='B'&&p.count[s.id]);
   const nome={E:'Emergente',A:'Alto',M:'Médio',B:'Baixo'},pc=e=>Math.round(occ[e]/A*100);
   const rows=['E','A','M','B'].map(e=>{const v=pc(e),[a,b]=GO_EST[e],m=(a+b)/2,cb=e==='B'&&cheioB,st=cb?'ok':v<a?'lo':v>b*1.1?'hi':'ok',w=!v?'falta':cb?'nos canteiros':v<a?'pouco':v>b*1.1?'demais':'no ponto';
@@ -5266,7 +5269,7 @@ function update(fromInput){
   if(!fromInput){$('inJcA').value=S.jcA||30;$('inJcW').value=S.jcW||1.5;}
   const CA=S.modo==='calcada';$('calcF').hidden=!CA;syncSeg('calcRede',S.calcRede||'0');syncSeg('calcCan',S.calcCan||'q');if(!fromInput)$('inCaW').value=S.calcW||2.4;
   $('formaF').hidden=S.modo==='vaso'||JC||CA;$('desF').hidden=S.modo!=='chao'||!!aguaGeo();
-  $('desHint').innerHTML=S.desenho==='manchas'?`Árvores sem fileiras. Do mesmo porte e altura, ficam a 4, 6 ou 10 m${rf('MMA')}; as de alturas diferentes, a partir de 2 m${rf('IPE')}. O número de árvores segue a sombra que Götsch indica para cada estrato${rf('GOT')}.`:`Linhas de árvores no sentido norte–sul, com os estratos misturados${rf('GOT')}, e canteiros de 80 cm entre elas${rf('TOC')}.`;
+  $('desHint').hidden=$('desF').hidden;$('desHint').innerHTML=S.desenho==='manchas'?`† Plantio em manchas: árvores sem fileiras. Do mesmo porte e altura, ficam a 4, 6 ou 10 m${rf('MMA')}; as de alturas diferentes, a partir de 2 m${rf('IPE')}. O número de árvores segue a sombra que Götsch indica para cada estrato${rf('GOT')}.`:`† Plantio em linhas: linhas de árvores no sentido norte–sul, com os estratos misturados${rf('GOT')}, e canteiros de 80 cm entre elas${rf('TOC')}.`;
   $('sec-solo').hidden=S.modo==='vaso'||CA;$('nPlantas').textContent='2';
   $('medidas').hidden=S.modo==='vaso'||JC||CA||isCirc();
   $('medD').hidden=S.modo==='vaso'||JC||CA||!isCirc();
@@ -5514,6 +5517,7 @@ try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
  const varre=r=>{if(r.nodeType!==1)return;citaTexto(r);ligaSup(r);};
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(varre))).observe(document.body,{childList:true,subtree:true});
  setTimeout(()=>varre(document.body),0);
+ document.addEventListener('click',e=>{if(!e.target.closest('a[href="#desHint"]'))return;e.preventDefault();const n=$('desHint'),d=$('referencias');d.classList.add('ref-show');d.open=true;n.scrollIntoView({block:'center',behavior:'smooth'});n.classList.remove('ref-hl');void n.offsetWidth;n.classList.add('ref-hl');});
  document.addEventListener('click',e=>{const a=e.target.closest('sup.ref a[href^="#ref-"]');if(!a)return;e.preventDefault();const li=document.getElementById(a.getAttribute('href').slice(1));if(!li)return;
    const d=$('referencias');d.classList.add('ref-show');d.open=true;li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('ref-hl');void li.offsetWidth;li.classList.add('ref-hl');});}
 update();
@@ -5651,6 +5655,7 @@ details.cap-other[open]>summary{margin-bottom:8px}
 @media (max-width:640px){body[data-mtab="espaco"] #referencias:not(.ref-show),body[data-mtab="plantas"] #referencias:not(.ref-show){display:none}}
 @media (max-width:640px){.summary.s5{grid-template-columns:repeat(4,minmax(0,1fr))}.summary.s5 .sm-nat{grid-column:1/-1;order:-1;flex-direction:row;align-items:baseline;gap:6px}.summary.s5 .sm-nat b{font-size:18px}
 .acts{flex-wrap:wrap}.acts>a.tn-eb,.acts>button,.acts>details>summary{padding:6px 8px;font-size:12px;gap:4px}.acts:has(.wa)>details.hint-d>summary{font-size:0;gap:0;padding:6px 7px}.acts:has(.wa)>details.hint-d>summary .zinfo{font-size:12px;margin:0}}
+.nota-pe{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);scroll-margin:80px}
 .ref-hl{animation:refhl 2.4s ease-out}@keyframes refhl{0%,40%{background:var(--pc-bg)}100%{background:transparent}}
 sup.ref a{color:var(--leaf);text-decoration:none;font-weight:700;padding:0 1px}sup.ref a:hover{text-decoration:underline}
 
