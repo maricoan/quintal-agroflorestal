@@ -51,6 +51,12 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
 .sh{margin:0}.sh button{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:#F3F2E5;cursor:zoom-in}
 .sh button img{width:100%}.sh figcaption{margin-top:8px;font-size:15px;color:var(--mu)}
 .sh.n{max-width:400px}
+.sh button{position:relative}.sh button u,.sh button i{position:absolute;pointer-events:none}
+.sh button u{border:2.5px solid #A4471F;border-radius:12px;box-shadow:0 0 0 2px rgba(255,254,247,.75)}
+.sh button i,.nb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#A4471F;color:#fff;font:700 14px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.sh button i{transform:translate(-50%,-50%);border:2px solid #FFFEF7;box-sizing:content-box;width:22px;height:22px}.nb{flex:none;width:22px;height:22px;vertical-align:1px}
+.nl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;color:var(--mu)}.nl li{display:flex!important;gap:9px!important;align-items:flex-start}.nl .nb{margin-top:2px}
+.fx>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:56px}.fx>summary::-webkit-details-marker{display:none}.fx>summary h2{flex:1;font-size:24px}.fx>summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--leaf);border-bottom:2.5px solid var(--leaf);transform:translateY(-3px) rotate(45deg)}.fx[open]>summary::after{transform:translateY(3px) rotate(-135deg)}.fx[open]>summary{margin-bottom:10px}
 .st{display:grid;gap:18px}.nx{margin-top:36px}
 @media(max-width:760px){.two,.two.w{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -59,17 +65,17 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
   <div class="hd"><h2>1. Descreva o seu espaço</h2><p>Leve uma trena ao quintal e observe quantas horas de sol direto ele recebe. Essas duas respostas são as que mais mudam o desenho.</p></div>
   <div class="two">
     <dl>
-      <div><dt>Onde vai plantar</dt><dd>No exemplo, “No chão”. Vaso, calçada e jardim de chuva têm regras próprias.</dd></div>
-      <div><dt>Desenho do plantio</dt><dd><b>Em linhas:</b> árvores em fila, com canteiros entre elas. Bom para horta e colheita. <b>Em manchas:</b> plantas sem fileiras, com aspecto de jardim. É o do exemplo.</dd></div>
-      <div><dt>Comprimento e largura</dt><dd>Em metros, só da parte que será plantada.</dd></div>
-      <div><dt>Sol direto por dia</dt><dd>Conte as horas em que o sol bate no chão. O app apaga na lista as plantas que não combinam com essa luz.</dd></div>
+      <div><dt><b class="nb">1</b> Onde vai plantar</dt><dd>No exemplo, “No chão”. Vaso, calçada e jardim de chuva têm regras próprias.</dd></div>
+      <div><dt><b class="nb">2</b> Desenho do plantio</dt><dd><b>Em linhas:</b> árvores em fila, com canteiros entre elas. Bom para horta e colheita. <b>Em manchas:</b> plantas sem fileiras, com aspecto de jardim. É o do exemplo.</dd></div>
+      <div><dt><b class="nb">3</b> Comprimento e largura</dt><dd>Em metros, só da parte que será plantada.</dd></div>
+      <div><dt><b class="nb">4</b> Sol direto por dia</dt><dd>Conte as horas em que o sol bate no chão. O app apaga na lista as plantas que não combinam com essa luz.</dd></div>
       <div><dt>Rega e umidade do solo</dt><dd>Servem para avisar quando uma planta pede outra condição.</dd></div>
     </dl>
-    <figure class="sh n"><button type="button"><img src="img/espaco.webp" alt="Painel Seu espaço, com o plantio em manchas, 6 por 4 metros, 6 horas ou mais de sol, rega fácil e solo normal" loading="lazy"></button><figcaption>As respostas do quintal de exemplo.</figcaption></figure>
+    <figure class="sh n"><button type="button"><img src="img/espaco.webp" alt="Painel Seu espaço, com o plantio em manchas, 6 por 4 metros, 6 horas ou mais de sol, rega fácil e solo normal" loading="lazy"><u style="left:4.2%;top:12.6%;width:20.900000000000002%;height:5.5%"></u><i style="left:5%;top:13%">1</i><u style="left:38.6%;top:39.0%;width:39.0%;height:5.5%"></u><i style="left:39.4%;top:39.4%">2</i><u style="left:4.2%;top:49.5%;width:45.300000000000004%;height:6.3999999999999995%"></u><i style="left:5%;top:49.9%">3</i><u style="left:4.2%;top:71.39999999999999%;width:26.200000000000003%;height:5.5%"></u><i style="left:5%;top:71.8%">4</i></button><figcaption>As respostas do quintal de exemplo.</figcaption></figure>
   </div>
   <div class="two nx">
-    <div class="tx"><div><h3>Opcional: leia o mato que já nasce ali</h3><p>Abra “Plantas indicadoras do solo” e marque o que você reconhece. O app diz o que esse mato sugere sobre o solo, como acidez ou compactação. É uma pista e não substitui a análise de solo.</p></div></div>
-    <figure class="sh n"><button type="button"><img src="img/solo.webp" alt="Lista de plantas indicadoras com a samambaia marcada e o resultado Solo ácido" loading="lazy"></button><figcaption>Samambaia marcada: sinal de solo ácido.</figcaption></figure>
+    <div class="tx"><div><h3>Opcional: leia o mato que já nasce ali</h3><p>Abra “Plantas indicadoras do solo” e marque o que você reconhece <b class="nb">1</b>. O app diz <b class="nb">2</b> o que esse mato sugere sobre o solo, como acidez ou compactação. É uma pista e não substitui a análise de solo.</p></div></div>
+    <figure class="sh n"><button type="button"><img src="img/solo.webp" alt="Lista de plantas indicadoras com a samambaia marcada e o resultado Solo ácido" loading="lazy"><u style="left:84.9%;top:15.5%;width:11.0%;height:6.6%"></u><i style="left:85.7%;top:15.9%">1</i><u style="left:2.4000000000000004%;top:59.4%;width:95.19999999999999%;height:39.0%"></u><i style="left:3.5%;top:59.8%">2</i></button><figcaption>Samambaia marcada: sinal de solo ácido.</figcaption></figure>
   </div>
 </div></section>
 
@@ -77,12 +83,12 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
   <div class="hd"><h2>2. Escolha as plantas</h2><p>Comece por uma ou duas árvores nativas. Depois junte plantas de alturas diferentes, até chegar às que cobrem o chão.</p></div>
   <div class="two">
     <div class="st">
-      <figure class="sh n"><button type="button"><img src="img/lista.webp" alt="Grupo Frutíferas aberto, com fotos, ícones de estrato e de origem, e cabeludinha marcada" loading="lazy"></button><figcaption>Toque na foto para ver maior e no + para escolher.</figcaption></figure>
-      <figure class="sh n"><button type="button"><img src="img/sel.webp" alt="Sua seleção: pitanga, cabeludinha, feijão-guandu, manjericão, amendoim-forrageiro, couve e cebolinha" loading="lazy"></button><figcaption>As sete plantas do exemplo. O × tira uma da lista.</figcaption></figure>
+      <figure class="sh n"><button type="button"><img src="img/lista.webp" alt="Grupo Frutíferas aberto, com fotos, ícones de estrato e de origem, e cabeludinha marcada" loading="lazy"><u style="left:4.2%;top:10.0%;width:14.5%;height:9.3%"></u><i style="left:5%;top:10.4%">1</i><u style="left:83.10000000000001%;top:11.1%;width:11.0%;height:7.0%"></u><i style="left:83.9%;top:11.5%">2</i></button><figcaption><b class="nb">1</b> Toque na foto para ver maior. <b class="nb">2</b> Toque no + para escolher.</figcaption></figure>
+      <figure class="sh n"><button type="button"><img src="img/sel.webp" alt="Sua seleção: pitanga, cabeludinha, feijão-guandu, manjericão, amendoim-forrageiro, couve e cebolinha" loading="lazy"><u style="left:2.4000000000000004%;top:24.900000000000002%;width:26.5%;height:15.9%"></u><i style="left:3.5%;top:25.3%">1</i></button><figcaption>As sete plantas do exemplo. <b class="nb">1</b> Toque no nome para tirar uma da lista.</figcaption></figure>
     </div>
     <div class="tx">
-      <div><h3>Já tem mudas em casa?</h3><p>Informe primeiro em “Já tem mudas, sementes ou estacas?”. O desenho não usa mais mudas do que você tem.</p></div>
-      <figure class="sh n"><button type="button"><img src="img/tenho.webp" alt="Uma muda de pitanga informada em Já tem mudas, sementes ou estacas" loading="lazy"></button></figure>
+      <div><h3>Já tem mudas em casa?</h3><p>Informe primeiro em “Já tem mudas, sementes ou estacas?”: <b class="nb">1</b> o que você tem, <b class="nb">2</b> qual planta e quantas, e <b class="nb">3</b> toque em Adicionar. O desenho não usa mais mudas do que você tem.</p></div>
+      <figure class="sh n"><button type="button"><img src="img/tenho.webp" alt="Uma muda de pitanga informada em Já tem mudas, sementes ou estacas" loading="lazy"><u style="left:2.4000000000000004%;top:20.0%;width:95.19999999999999%;height:12.4%"></u><i style="left:3.5%;top:20.4%">1</i><u style="left:2.4000000000000004%;top:33.800000000000004%;width:72.89999999999999%;height:13.100000000000001%"></u><i style="left:3.5%;top:34.2%">2</i><u style="left:2.4000000000000004%;top:48.2%;width:28.200000000000003%;height:13.100000000000001%"></u><i style="left:3.5%;top:48.6%">3</i></button></figure>
       <div><h3>O que dizem os ícones</h3>
 <style>
 .ic{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.ic li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
@@ -109,7 +115,7 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
 .key{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 32px;margin:28px 0 0}
 </style>
 <section id="desenho"><div class="in">
-  <div class="hd"><h2>3. Leia o desenho</h2><p>O desenho aparece assim que você escolhe a primeira planta e muda a cada escolha. Compare o plantio novo com o de dez anos depois.</p></div>
+  <div class="hd"><h2>3. Leia o desenho</h2><p>O desenho aparece assim que você escolhe a primeira planta e muda a cada escolha. No computador, ele fica ao lado da lista. Toque numa planta do desenho para ver a foto, o nome e se ela é nativa. Compare o plantio novo com o de dez anos depois.</p></div>
   <div class="sg" id="sg" role="group" aria-label="Vista do desenho"><button type="button" id="v-ano1" aria-pressed="true">Ano 1</button><button type="button" id="v-ano10" aria-pressed="false">Ano 10</button><button type="button" id="v-v3d" aria-pressed="false">Vista 3D</button></div>
   <figure class="sh" id="vz"><button type="button"><img src="img/ano1.webp" alt="Desenho do quintal no primeiro ano, visto de cima" id="vzi"></button><figcaption id="vzc" aria-live="polite">Ano 1: as árvores são mudas. O círculo tracejado mostra até onde a copa adulta vai chegar.</figcaption></figure>
   <dl class="key">
@@ -127,12 +133,12 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
   <div class="two">
     <div class="st">
       <figure class="sh"><button type="button"><img src="img/verif.webp" alt="Verificação do plano com luz, espaço, época, solo e água, árvores nativas e invasoras" loading="lazy"></button><figcaption>Tudo certo no exemplo: seis itens verificados.</figcaption></figure>
-      <figure class="sh"><button type="button"><img src="img/estrato.webp" alt="Ocupação por estrato, com sugestões de plantas para os estratos que faltam" loading="lazy"></button><figcaption>O traço vermelho é a sombra indicada por Ernst Götsch para cada altura.</figcaption></figure>
+      <figure class="sh"><button type="button"><img src="img/estrato.webp" alt="Ocupação por estrato, com sugestões de plantas para os estratos que faltam" loading="lazy"><u style="left:31.900000000000002%;top:64.89999999999999%;width:23.8%;height:9.9%"></u><i style="left:32.7%;top:65.3%">1</i></button><figcaption>O traço vermelho é a sombra indicada por Ernst Götsch para cada altura.</figcaption></figure>
     </div>
     <div class="tx">
-      <div><h3>“1 planta não cabe neste terreno”</h3><p>Acontece quando as copas adultas ficariam em cima umas das outras. No exemplo, foi o que ocorreu ao juntar jacarandá-da-bahia e jequitibá-rosa, duas árvores grandes. Tire uma da lista ou aumente a área.</p></div>
-      <figure class="sh"><button type="button"><img src="img/cap.webp" alt="Aviso de que o jequitibá-rosa não cabe no terreno, com botão para tirá-lo" loading="lazy"></button></figure>
-      <div><h3>Falta um estrato?</h3><p>Toque numa das plantas sugeridas com + para incluí-la. Em terreno pequeno, nem sempre cabem todas as alturas, e tudo bem.</p></div>
+      <div><h3>“1 planta não cabe neste terreno”</h3><p>Acontece quando as copas adultas ficariam em cima umas das outras. No exemplo, foi o que ocorreu ao juntar jacarandá-da-bahia e jequitibá-rosa, duas árvores grandes. Toque no nome para tirá-la <b class="nb">1</b> ou tire outra planta <b class="nb">2</b>. Aumentar a área também resolve.</p></div>
+      <figure class="sh"><button type="button"><img src="img/cap.webp" alt="Aviso de que o jequitibá-rosa não cabe no terreno, com botão para tirá-lo" loading="lazy"><u style="left:1.8%;top:43.6%;width:23.900000000000002%;height:15.3%"></u><i style="left:3.5%;top:44%">1</i><u style="left:1.8%;top:80.6%;width:96.39999999999999%;height:9.9%"></u><i style="left:3.5%;top:81%">2</i></button></figure>
+      <div><h3>Falta um estrato?</h3><p>Toque numa das plantas sugeridas com + <b class="nb">1</b> para incluí-la. Em terreno pequeno, nem sempre cabem todas as alturas, e tudo bem.</p></div>
       <div><h3>Quem vai bem com quem</h3><p>A aba “Companhias” lista boas vizinhas de cada planta. A marca ✓ mostra as que já estão no seu plantio.</p></div>
     </div>
   </div>
@@ -167,24 +173,24 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)
 </div></section>
 
 <style>
-.ph{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(16px,3vw,40px)}.ph li{display:grid;gap:14px;align-content:start}.ph p{color:var(--mu);margin-top:4px}
+.ph{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(16px,3vw,40px)}.ph>li{display:grid;gap:14px;align-content:start}.ph p{color:var(--mu);margin-top:4px}
 .dt{display:none}
 .qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px 40px}.qa h3{font-size:19px;margin-bottom:4px}.qa p{color:var(--mu)}
 footer{background:var(--deep);color:#F7F5DF;padding-block:36px}footer .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}footer .bt{background:#F1DE97;color:#23251A}footer h2{font-size:28px}
-@media(max-width:760px){main{display:flex;flex-direction:column}#celular{order:-2;border-top:0;padding-top:16px}#passos{order:-1;width:100%}.dt{display:block;margin:0 0 28px;padding:16px 18px;border-radius:14px;background:var(--soft)}.dt b{display:block;font:400 21px/1.25 "Young Serif",Georgia,serif;margin-bottom:4px}.ph{grid-template-columns:minmax(0,1fr);gap:40px}.ph .sh{max-width:300px}.sum a[href="#celular"]{order:-1}}
+@media(max-width:760px){main{display:flex;flex-direction:column}#celular{order:-2;border-top:0;padding-top:16px}#passos{order:-1;width:100%}section.dobra{padding-block:6px}.dt{display:block;margin:0 0 28px;padding:16px 18px;border-radius:14px;background:var(--soft)}.dt b{display:block;font:400 21px/1.25 "Young Serif",Georgia,serif;margin-bottom:4px}.ph{grid-template-columns:minmax(0,1fr);gap:40px}.ph .sh{max-width:300px}.sum a[href="#celular"]{order:-1}}
 </style>
 <section id="celular"><div class="in">
   <div class="hd"><h2>No celular</h2><p>O mesmo quintal de 6 × 4 m, em seis telas. Toque numa imagem para ampliar.</p></div>
   <ol class="ph">
-    <li><figure class="sh"><button type="button"><img src="img/m_inicio.webp" alt="Primeira tela do app no celular, com o desenho dos estratos e os botões Espaço, Plantas e Plano no rodapé" loading="lazy" width="780" height="1560"></button></figure><div><h3>Comece pela primeira tela</h3><p>Toque em “Como começar seu projeto” para abrir o resumo dos passos. Os três botões do rodapé levam a Espaço, Plantas e Plano. Siga da esquerda para a direita.</p></div></li>
-    <li><figure class="sh"><button type="button"><img src="img/m_espaco.webp" alt="Tela Espaço com terreno de 6 por 4 metros e plantio em manchas" loading="lazy" width="780" height="1560"></button></figure><div><h3>Espaço: descreva o lugar</h3><p>Escolha onde vai plantar, as medidas e as horas de sol direto. Role até o fim para informar a rega e o solo.</p></div></li>
-    <li><figure class="sh"><button type="button"><img src="img/m_plantas2.webp" alt="Tela Plantas com o grupo Frutíferas aberto e a cabeludinha marcada" loading="lazy" width="780" height="1560"></button></figure><div><h3>Plantas: escolha com o +</h3><p>Abra um grupo e toque no + ao lado do nome. Tocar na foto abre a imagem maior. O número no botão Plantas mostra quantas você escolheu.</p></div></li>
-    <li><figure class="sh"><button type="button"><img src="img/m_plano.webp" alt="Tela Plano com o desenho do quintal visto de cima" loading="lazy" width="780" height="1560"></button></figure><div><h3>Plano: veja o desenho</h3><p>Troque entre “De cima”, “Espaço” e “3D”, e entre os anos 1, 3 e 10. Use − e + para mudar o tamanho e “Medidas” para ver as distâncias.</p></div></li>
-    <li><figure class="sh"><button type="button"><img src="img/m_revisao.webp" alt="Verificação do plano no celular, com seis itens conferidos" loading="lazy" width="780" height="1560"></button></figure><div><h3>Confira na aba Consórcios</h3><p>Deslize as abas do topo para o lado para ver todas. Em “Verificação do plano”, o app mostra o que combina e o que precisa mudar.</p></div></li>
-    <li><figure class="sh"><button type="button"><img src="img/m_cal.webp" alt="Calendário de plantio no celular" loading="lazy" width="780" height="1560"></button></figure><div><h3>Escolha o mês no Calendário</h3><p>Os meses bons para plantar aparecem em verde. Depois, abra “Cuidados” para acompanhar cada fase.</p></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_inicio.webp" alt="Primeira tela do app no celular, com o desenho dos estratos e os botões Espaço, Plantas e Plano no rodapé" loading="lazy" width="780" height="1560"><u style="left:11.299999999999999%;top:41.5%;width:77.5%;height:6.3999999999999995%"></u><i style="left:12.1%;top:41.9%">1</i><u style="left:1.3%;top:91.69999999999999%;width:33.6%;height:8.0%"></u><i style="left:3.5%;top:92.1%">2</i><u style="left:33.2%;top:91.69999999999999%;width:33.6%;height:8.0%"></u><i style="left:34%;top:92.1%">3</i><u style="left:65.2%;top:91.69999999999999%;width:33.6%;height:8.0%"></u><i style="left:66%;top:92.1%">4</i></button></figure><div><h3>Comece pela primeira tela</h3><ol class="nl"><li><b class="nb">1</b><span>Toque em “Como começar seu projeto” para abrir o resumo dos passos.</span></li><li><b class="nb">2</b><span>Espaço: conte como é o lugar.</span></li><li><b class="nb">3</b><span>Plantas: escolha o que plantar.</span></li><li><b class="nb">4</b><span>Plano: veja o desenho pronto.</span></li></ol></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_espaco.webp" alt="Tela Espaço com terreno de 6 por 4 metros e plantio em manchas" loading="lazy" width="780" height="1560"><u style="left:8.2%;top:10.7%;width:20.400000000000002%;height:6.3999999999999995%"></u><i style="left:9%;top:11.1%">1</i><u style="left:8.2%;top:50.0%;width:41.300000000000004%;height:6.3999999999999995%"></u><i style="left:9%;top:50.4%">2</i><u style="left:8.2%;top:71.89999999999999%;width:25.6%;height:6.3999999999999995%"></u><i style="left:9%;top:72.3%">3</i></button></figure><div><h3>Espaço: descreva o lugar</h3><ol class="nl"><li><b class="nb">1</b><span>Escolha onde vai plantar.</span></li><li><b class="nb">2</b><span>Digite o comprimento e a largura, em metros.</span></li><li><b class="nb">3</b><span>Marque quantas horas de sol direto o lugar recebe. Role até o fim para informar a rega e o solo.</span></li></ol></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_plantas2.webp" alt="Tela Plantas com o grupo Frutíferas aberto e a cabeludinha marcada" loading="lazy" width="780" height="1560"><u style="left:75.10000000000001%;top:45.2%;width:11.9%;height:5.8999999999999995%"></u><i style="left:75.9%;top:45.6%">1</i><u style="left:12.0%;top:44.2%;width:16.0%;height:8.0%"></u><i style="left:12.8%;top:44.6%">2</i><u style="left:59.0%;top:81.89999999999999%;width:25.0%;height:6.3999999999999995%"></u><i style="left:59.8%;top:82.3%">3</i></button></figure><div><h3>Plantas: escolha com o +</h3><ol class="nl"><li><b class="nb">1</b><span>Toque no + para escolher. O sinal vira ✓.</span></li><li><b class="nb">2</b><span>Toque na foto para ver maior.</span></li><li><b class="nb">3</b><span>O aviso confirma a escolha e leva ao plano.</span></li></ol></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_plano.webp" alt="Tela Plano com o desenho do quintal visto de cima" loading="lazy" width="780" height="1560"><u style="left:3.3%;top:9.7%;width:93.39999999999999%;height:5.3999999999999995%"></u><i style="left:4.1%;top:10.1%">1</i><u style="left:8.7%;top:25.400000000000002%;width:82.6%;height:7.0%"></u><i style="left:9.5%;top:25.8%">2</i><u style="left:8.7%;top:38.800000000000004%;width:82.6%;height:5.2%"></u><i style="left:9.5%;top:39.2%">3</i><u style="left:75.0%;top:46.7%;width:12.9%;height:6.3999999999999995%"></u><i style="left:75.8%;top:47.1%">4</i></button></figure><div><h3>Plano: veja o desenho</h3><ol class="nl"><li><b class="nb">1</b><span>Resumo: espécies, árvores nativas e avisos.</span></li><li><b class="nb">2</b><span>Troque a vista: de cima, espaço de cada planta ou 3D.</span></li><li><b class="nb">3</b><span>Veja o quintal no ano 1, 3 ou 10.</span></li><li><b class="nb">4</b><span>Toque numa planta para ver a foto, o nome e se ela é nativa.</span></li></ol></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_revisao.webp" alt="Verificação do plano no celular, com seis itens conferidos" loading="lazy" width="780" height="1560"><u style="left:26.3%;top:1.2999999999999998%;width:26.200000000000003%;height:6.3999999999999995%"></u><i style="left:27.1%;top:2.2%">1</i><u style="left:3.3%;top:11.5%;width:93.39999999999999%;height:5.6%"></u><i style="left:4.1%;top:11.9%">2</i></button></figure><div><h3>Confira na aba Consórcios</h3><ol class="nl"><li><b class="nb">1</b><span>Deslize as abas do topo e toque em Consórcios.</span></li><li><b class="nb">2</b><span>Em “Verificação do plano”, veja o que combina e o que precisa mudar.</span></li></ol></div></li>
+    <li><figure class="sh"><button type="button"><img src="img/m_cal.webp" alt="Calendário de plantio no celular" loading="lazy" width="780" height="1560"><u style="left:38.400000000000006%;top:1.2999999999999998%;width:25.8%;height:6.3999999999999995%"></u><i style="left:39.2%;top:2.2%">1</i><u style="left:63.60000000000001%;top:1.2999999999999998%;width:23.5%;height:6.3999999999999995%"></u><i style="left:64.4%;top:2.2%">2</i></button></figure><div><h3>Escolha o mês no Calendário</h3><ol class="nl"><li><b class="nb">1</b><span>Em Calendário, os meses bons para plantar aparecem em verde.</span></li><li><b class="nb">2</b><span>Em Cuidados, siga as tarefas de cada fase.</span></li></ol></div></li>
   </ol>
 </div></section>
-<div class="in" id="passos"><p class="dt"><b>Passo a passo completo</b>Daqui em diante, as telas são da versão para computador. Os botões têm os mesmos nomes no celular, e cada parte é explicada com mais detalhes.</p></div>
+<div class="in" id="passos"><p class="dt"><b>Passo a passo completo</b>Cada parte abaixo abre com um toque e explica mais. As telas são da versão para computador, mas os botões têm os mesmos nomes no celular.</p></div>
 
 <section id="duvidas"><div class="in">
   <div class="hd"><h2>Dúvidas comuns</h2></div>
@@ -211,6 +217,13 @@ v3d:['Vista 3D do quintal com as plantas adultas','Vista 3D: as plantas em taman
 $('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);
   for(const x of $('sg').children)x.setAttribute('aria-pressed',x===b);$('vzi').src='img/'+k+'.webp';$('vzi').alt=V[k][0];$('vzc').textContent=V[k][1];});
 document.addEventListener('click',e=>{const b=e.target.closest('.sh button');if(!b)return;const i=b.querySelector('img');$('zi').src=i.src;$('zi').alt=i.alt;$('zi').style.width=i.naturalWidth/2>innerWidth?i.naturalWidth/2+'px':Math.min(i.naturalWidth,innerWidth*.9)+'px';$('zoom').showModal();$('zoom').scrollTo(0,0);});
+// celular: cada parte do passo a passo completo abre e fecha
+if(matchMedia('(max-width:760px)').matches)for(const id of['espaco','plantas','desenho','revisao','plantio','outros','duvidas']){
+  const s=$(id),n=s.querySelector('.in'),hd=n.querySelector('.hd'),d=document.createElement('details'),m=document.createElement('summary');d.className='fx';m.append(hd.querySelector('h2'));d.append(m);
+  while(n.firstChild)d.append(n.firstChild);n.append(d);s.classList.add('dobra');}
+const abre=h=>{const d=h&&document.querySelector(h+' .fx');if(d)d.open=true;};
+document.querySelector('.sum').addEventListener('click',e=>{const a=e.target.closest('a');if(a)abre(a.getAttribute('href'));});
+if(/^#[a-z]+$/.test(location.hash))abre(location.hash);
 $('zx').addEventListener('click',()=>$('zoom').close());
 $('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close();});
 }

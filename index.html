@@ -496,7 +496,7 @@ a.sm-i:hover{border-color:var(--leaf)}
 .credit>.credit-ga{flex-basis:100%;order:3;text-align:center;margin:10px 0 0;font-size:12px;color:var(--muted)}.credit>.credit-ga::before{content:none}.credit-ga a{color:var(--muted);text-decoration:underline}
 .credit>.credit-note{flex-basis:100%;text-align:center;margin:12px 0 0;font-size:16px;color:var(--ink)}
 .credit-note>span{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:10px;background:var(--leaf-soft)}
-.topnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 0 0}.tn-eb{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--leaf);text-decoration:none;border:1px solid var(--leaf);border-radius:999px;padding:5px 12px;background:var(--surface)}.tn-eb span{min-width:0}.tn-eb:hover{background:var(--leaf-soft)}@media (max-width:880px){.topnav{justify-content:flex-end}}.tn-eb:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}.tn-ic{width:21px;height:21px;margin-block:-3px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 0 0}.tn-eb{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--leaf);text-decoration:none;border:1px solid var(--leaf);border-radius:999px;padding:5px 12px;background:var(--surface)}.tn-eb span{min-width:0}.tn-eb:hover{background:var(--leaf-soft)}@media (max-width:880px){.topnav{justify-content:flex-end;order:-1;padding:0;margin-top:-8px}.wrap>.hero{order:-2}}.tn-eb:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}.tn-ic{width:21px;height:21px;margin-block:-3px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.topnav{gap:5px}.topnav .tn-eb{padding:5px 8px;gap:4px;font-size:12.5px;white-space:nowrap}.topnav .tn-eb>span[aria-hidden]{display:none}}
 .capa-ill{display:none}@media (max-width:640px){.capa-ill{display:block;background:var(--ground);border-radius:12px;padding:12px}.capa-ill svg{display:block;margin:0 auto}.capa-d{margin-top:8px}.capa-d>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink)}.capa-d>summary::-webkit-details-marker{display:none}.capa-d>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;opacity:.75}.capa-d[open]>summary::after{transform:translateY(2px) rotate(-135deg)}.capa-d>summary:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;border-radius:8px}#capaPassos{padding:0 4px 4px}#capaPassos .es-passos{margin:4px auto 0}.es-ill{display:none}}
 .hero-sub{display:none}@media (max-width:880px){.hero .brand-t{gap:3px}.hero .hero-sub.hero-sub.hero-sub{display:block;font-size:13px;line-height:1.3;text-wrap:balance}}
@@ -827,8 +827,8 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
 
   </header>
 
-  <nav class="guia" id="guia" aria-label="Como usar" hidden>
-    <span class="guia-t">Como usar:</span>
+  <nav class="guia" id="guia" aria-label="Passos" hidden>
+    <span class="guia-t">Passos:</span>
     <button type="button" data-guia="espaco"><b>1</b> Espaço e solo</button><span class="guia-s" aria-hidden="true">→</span>
     <button type="button" data-guia="plantas"><b>2</b> Plantas</button><span class="guia-s" aria-hidden="true">→</span>
     <button type="button" data-guia="plano"><b>3</b> Plano</button>
@@ -974,7 +974,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
       </section>
 
       <section class="panel" id="sec-solo" aria-labelledby="t-solo">
-        <div class="head"><h2 id="t-solo">Como está o solo? <button type="button" class="zinfo" id="soloI" aria-expanded="false" aria-controls="soloInfo" aria-label="Como o mato indica o solo" title="Como o mato indica o solo">i</button></h2></div>
+        <div class="head"><h2 id="t-solo">Como está o solo? <span class="opc">opcional</span> <button type="button" class="zinfo" id="soloI" aria-expanded="false" aria-controls="soloInfo" aria-label="Como o mato indica o solo" title="Como o mato indica o solo">i</button></h2></div>
         <div class="ibox" id="soloInfo" hidden><p>Antes de plantar, é útil verificar as plantas que nascem sozinhas no terreno. Essas plantas espontâneas aparecem onde o solo tem as condições de que elas gostam. Por isso, o mato que domina o terreno dá pistas de como ele está: ácido, compactado, encharcado, pobre ou fértil.<sup class="ref" title="Embrapa Hortaliças, Circular Técnica 62 (2008); Oficinas Agroecológicas UFSC">16,17</sup></p><p>Marque abaixo as que você vê. O app mostra o que elas indicam e como corrigir: adubação verde, palha, composto, plantas de raiz forte para soltar a terra ou espécies que aguentam umidade. Para acidez e falta de nutrientes, a análise de solo é que diz quanto corrigir.</p></div>
         <details class="indic" id="indicBox"><summary><svg class="cat-ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 .8V4.6M7.3 3 9 4.7 10.7 3"/><path transform="translate(2.25 4) scale(.75)" vector-effect="non-scaling-stroke" d="M9 16 V8 M9 11 q-4 0 -5 -4 q4 0 5 4 M9 9 q3 -1 4 -4 q-3 0 -4 4 M3 16 h12"/></svg><span>Plantas indicadoras do solo <span class="cat-sub">Marque o mato que nasce sozinho no terreno: ele mostra como está o solo.</span></span></summary>
           <div class="chips" id="indicList"></div>
@@ -1235,6 +1235,14 @@ function fotoMostraFruta(btn){
 }
 // crédito da foto: as imagens de internet apontam para a referência, só com o sobrescrito
 const fotoCred=c=>/imagem de internet/i.test(c||'')?`<span class="if-c">Foto<sup class="ref">${REFS.FOTOMC.n}</sup></span>`:`<span class="if-c">Foto: ${esc(c)}</span>`;
+function cartaoPlanta(el){const s=BYID[el.dataset.sp];if(!s)return;
+  const b=el.getBoundingClientRect(),bt={dataset:{id:s.id},classList:{contains:()=>false},getBoundingClientRect:()=>b};
+  if(FOTO_LOCAL['fruta:'+s.id]||temFoto(s.id))fotoMostraFruta(bt);else fotoCard(bt,s.n,s.sci||'',Promise.resolve(null));
+  if(!fotoEl||fotoEl.hidden)return;
+  const n=ultimoPlano&&ultimoPlano.count&&ultimoPlano.count[s.id];
+  const or=`<span class="if-or">${oBd(s)}<span>${s.o==='N'?'Nativa do Brasil · ':s.o&&s.o!=='E'?ORIG_TXT[s.o]+' · ':''}estrato ${EST[s.e].toLowerCase()}${n?` · ${n} no plano`:''}</span></span>`;
+  (fotoEl.querySelector('i')||fotoEl.querySelector('b')).insertAdjacentHTML('afterend',or);
+  const h=fotoEl.offsetHeight,w=fotoEl.offsetWidth;let t=b.top-h-10;if(t<8)t=b.bottom+10;if(t+h>innerHeight-8)t=Math.max(8,innerHeight-h-8);fotoEl.style.top=t+'px';fotoEl.style.left=Math.min(Math.max(8,b.left+b.width/2-w/2),innerWidth-w-8)+'px';}
 function fotoEsconde(){fotoAt=null;if(fotoEl)fotoEl.hidden=true;}
 // árvore na calçada: maior porte que cabe, canteiro, distâncias e árvores nativas do app (Manual Técnico de Plantio de Árvores Urbanas, MMA 2026: quadros 1, 9, 10, 11 e 12, seções 2.8, 2.9 e 4.5.3)
 const CA_MIN={G:2.80,M:2.10,P:1.50},CA_FX={G:1.20,M:1.20,P:0.90};
@@ -2038,6 +2046,12 @@ $('jcI').addEventListener('click',()=>{const b=$('jcDef');b.hidden=!b.hidden;$('
 $('soloI').addEventListener('click',()=>{const b=$('soloInfo');b.hidden=!b.hidden;$('soloI').setAttribute('aria-expanded',String(!b.hidden));});
 $('legI').addEventListener('click',()=>{$('legbox').open=!$('legbox').open;});
 try{$('legI').setAttribute('aria-expanded',String($('legbox').open));}catch(e){}
+// celular: ao tocar no +, diz o que mudou e leva ao plano
+function avisaPlanta(s,entrou){let t=document.getElementById('toast');if(t)t.remove();if(!s)return;
+  const p=ultimoPlano,fora=entrou&&S.modo==='chao'&&p&&(p.naoCoube||[]).concat(p.dropped||[]).some(x=>x.id===s.id);
+  t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');
+  t.innerHTML=`<span>${fora?`${esc(s.n)} não cabe com as outras.`:entrou?`${esc(s.n)} entrou no plano.`:`${esc(s.n)} saiu do plano.`}</span>${S.sel.length?'<button type="button" data-mt="plano">Ver o plano</button>':''}`;
+  document.body.appendChild(t);const tm=setTimeout(()=>t.remove(),4000);t.addEventListener('click',()=>{clearTimeout(tm);t.remove();});}
 $('limpar').addEventListener('click',()=>{if(!S.sel.length)return;const prev={sel:S.sel.slice(),consSel:(S.consSel||[]).slice(),exemplo:S.exemplo,tenho:Object.assign({},S.tenho)};
   S.sel=[];S.consSel=[];S.exemplo=false;S.tenho={};$('tnPlanta').value='';$('tnMsg').textContent='';update();
   let t=document.getElementById('toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');
@@ -2179,7 +2193,7 @@ $('cats').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   const id=b.dataset.id;const i=S.sel.indexOf(id);
   if(i>=0)S.sel.splice(i,1);else S.sel.push(id);
-  S.exemplo=false;update();
+  S.exemplo=false;update();if(isMob())avisaPlanta(BYID[id],i<0);
 });
 // a opção de acrescentar plantas fora da lista foi retirada; plantas próprias salvas antes continuam em "Minhas plantas"
 
@@ -5306,6 +5320,7 @@ function update(fromInput){
     </section>`;}else{
     const natTr=p.sel.filter(isTree),natN=natTr.filter(s=>s.o==='N'||s.o==='E').length,natPc=natTr.length?Math.round(natN/natTr.length*100):0;
     const natBox=natTr.length?`<a class="sm-i sm-nat${natPc<80?' low':''}" href="#" data-go="t-av" title="${natPc}% das espécies de árvores são nativas. A meta do app é 80%."><b>${natN} de ${natTr.length}</b><span>árvores nativas · meta 80%</span></a>`:'';
+    if(p.sel.length)h+=`<p class="pl-res"><span>${p.sel.length} ${p.sel.length===1?'espécie':'espécies'}</span>${natTr.length?`<a class="${natPc<80?'w':'n'}" href="#" data-go="t-av">${natN} de ${natTr.length} árvores nativas</a>`:''}${nc&&!vaso?`<a class="w" href="#" data-go="cap">${nc} não ${nc===1?'cabe':'cabem'}</a>`:`<a${nWarn?' class="w"':''} href="#" data-go="t-av">${nWarn} ${nWarn===1?'aviso':'avisos'}</a>`}</p>`;
     h+=`<section class="summary${natBox?' s5':''}" aria-label="Resumo do plano">
       <div class="sm-i"><b>${vaso?(S.potmode==='meu'?fmt(myPot(p.sel).V,0)+' L':'—'):fmt(areaM2())+' m²'}</b><span>${vaso?(S.potmode==='meu'?'no seu vaso':'em vasos'):(isCirc()?'terreno circular':'de terreno')}</span></div>
       <div class="sm-i"><b>${p.sel.length}</b><span>${p.sel.length===1?'espécie':'espécies'}${vaso?'':` · ${nPl} mudas`}</span></div>
@@ -5321,7 +5336,7 @@ function update(fromInput){
     h+=`<section class="panel card" aria-labelledby="t-des"><div class="head"><h2 id="t-des">3. Projeto de plantio</h2>
       <div class="seg" id="vista"${p.sel.length?'':' hidden'}><button type="button" data-v="planta" aria-pressed="${!v3&&!vr}">Vista de cima</button><button type="button" data-v="raio" aria-pressed="${vr}">Espaço de cada planta</button><button type="button" data-v="3d" aria-pressed="${v3}">Vista 3D</button></div></div>
       ${p.sel.length&&!p.manchas?`<div class="stats"><div class="stat"><b>${p.beds.length}</b><span>${p.beds.length===1?'canteiro':'canteiros'}</span></div><div class="stat"><b>${p.lines.length}</b><span>${isMob()?(p.lines.length===1?'linha':'linhas'):p.lines.length===1?'linha de árvores':'linhas de árvores'}</span></div></div>`:''}
-      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button>${isMob()&&!v3&&!vr?`<button type="button" class="bt-cota" data-cotas aria-pressed="${!!S.cotas}">Medidas</button>`:''}</div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Espaço:</b> escolha forma, medidas e quanto sol recebe.</li><li><b>Solo:</b> marque o que já nasce por ali para ter mais informações de como está o solo.</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias necessárias entre cada planta.</li></ol><p hidden>`)}
+      ${p.sel.length?`<div class="zoom" role="group" aria-label="Tamanho do desenho"><button type="button" data-zoom="-1" aria-label="Diminuir desenho">−</button><span>${Math.round((S.zoom||1)*100)}%</span><button type="button" data-zoom="1" aria-label="Ampliar desenho">+</button>${isMob()&&!v3&&!vr?`<button type="button" class="bt-cota" data-cotas aria-pressed="${!!S.cotas}">Medidas</button>`:''}</div>${!v3&&!vr?`<div class="ano-row"><div class="seg" id="anoSeg" role="group" aria-label="Ano do plantio">${[1,3,10].map(a=>`<button type="button" data-ano="${a}" aria-pressed="${(S.ano||1)===a}">Ano ${a}</button>`).join('')}</div></div>`:''}<div class="drawing${v3?' no-hl':''}"${isMob()&&(S.zoom||1)>1?` style="--zw:${(S.zoom||1)*100}%"`:''}>${v3?draw3D(p):vr?draw3D(p,true):drawPlan(p)}</div>${v3?'':'<p class="hint">Toque numa planta do desenho para ver a foto, o nome e se ela é nativa.</p>'}${!v3&&!vr?anoNota(p,S.ano||1):''}${!v3&&isMob()?stripList(p):''}`:emptyState(`<b class="es-t">Como começar seu projeto</b></p><ol class="es-passos"><li><b>Espaço:</b> escolha forma, medidas e quanto sol recebe.</li><li><b>Solo:</b> marque o que já nasce por ali para ter mais informações de como está o solo.</li><li><b>Plantas:</b> escolha na lista o que quer plantar e o que já tem.</li><li><b>Projeto:</b> o app desenha aqui o plantio, com as distâncias necessárias entre cada planta.</li></ol><p hidden>`)}
       ${capAlert(p)}
       ${legend(p,p.sel.length?comprasPanel(p):'')}${p.sel.length?shareBar():''}
       ${p.sel.length?`<details class="hint-d"><summary><span class="zinfo" aria-hidden="true">i</span>Como ler este desenho</summary><p class="hint">`:'<details class="hint-d" hidden><summary></summary><p class="hint">'}${p.rings?'Com o lago, o plantio forma anéis em volta da água: primeiro a borda úmida (com as plantas de jardim de chuva e bordas úmidas, se escolhidas; senão, capim), depois a linha de árvores (com as que aguentam solo encharcado), uma rua, um canteiro, outra rua e assim por diante até o limite do terreno. ':''}${vr?'Mesma posição da vista 3D, mas no lugar de cada planta aparece o círculo que ela ocupa no chão, com a sigla no centro (veja a legenda abaixo). Nas árvores, a linha tracejada mostra a área de cada uma na linha, metade da distância até a próxima árvore.':v3?'Alturas aproximadas das plantas adultas, na mesma escala do terreno. Cada árvore aparece com o formato típico da copa adulta (arredondada, ovalada, em guarda-chuva, cônica, em taça, aberta, de palmeira) e, quando é o caso, com flores ou frutos. Adubo verde, hortaliças e aromáticas aparecem com a forma, a largura e as flores ou frutos típicos: cabeça da alface, folhagem da cenoura, tomate no tutor, touceira da cebolinha, espigas da lavanda, guarda-chuva da mandioca e tapete do amendoim-forrageiro. Passe o dedo ou o mouse sobre uma planta para ver nome, altura e largura.':(p.rings?'Cada quadrado = 1 m². Nos canteiros, as plantas que cooperam ficam intercaladas na mesma fileira circular. Só entram plantas nativas. As árvores ficam a 4, 6 ou 10 m umas das outras, conforme o porte, e as de solo encharcado ficam no anel mais perto da água.':'Cada quadrado = 1 m². Plantas que cooperam ficam intercaladas na mesma fileira, e as fileiras vizinhas ficam desencontradas. As cotas mostram, em um exemplo de cada planta, a distância ideal até a vizinha da mesma fileira (horizontal) e até a fileira seguinte (vertical). Linhas de árvores (faixa escura) com palha grossa.'+(p.lines.length?' As linhas ficam no sentido norte–sul, para todas as ruas receberem sol direto em alguma hora do dia. Gire o projeto no seu terreno até a rosa dos ventos bater com o norte.':''))+(p.rings?'':(p.lines.length>1&&p.sel.filter(isTree).length>1?' Cada linha mistura os estratos, e os pares que cooperam ficam perto. As do mesmo estrato ficam o mais longe possível umas das outras.':''))+''}</p>${S.modo==='chao'?spacing(p.sel):''}</details>${p.sel.length&&!v3&&!vr?'<p class="hint" style="font-size:12px;border-top:1px solid var(--line);padding-top:8px">* O tempo até produzir vem da fonte de cada espécie; o crescimento real varia com solo, água e poda.</p>':''}</section>`;
@@ -5367,7 +5382,7 @@ function update(fromInput){
   // Consórcios e Ajustes na mesma aba
   if(secs.some(x=>x[0]==='t-coop')&&secs.some(x=>x[0]==='t-av')){secs.splice(secs.findIndex(x=>x[0]==='t-av'),1);secs.find(x=>x[0]==='t-coop')[1]='Consórcios<span class="so-pc"> e revisão</span>';}
   const nav=`<nav class="secnav" aria-label="Seções do plano">${secs.map(([id,l])=>`<a href="#" data-go="${id}">${l}</a>`).join('')}</nav>`;
-  $('out').innerHTML=nav+h;
+  {const O=$('out'),t=O.scrollTop;O.innerHTML=nav+h;if(t)O.scrollTop=t;}
   spy();
   mtabSync();try{fitText();}catch(e){}
 }
@@ -5448,7 +5463,8 @@ $('out').addEventListener('click',e=>{
   const zb=e.target.closest('[data-zoom]');if(zb){const Z=[1,1.5,2,3];let i=Z.indexOf(S.zoom||1);if(i<0)i=0;i=Math.max(0,Math.min(Z.length-1,i+(+zb.dataset.zoom)));S.zoom=Z[i];update();return;}
   const go=e.target.closest('[data-go]');if(go){e.preventDefault();const id=go.dataset.go;const el=id==='cap'?document.querySelector('#out .cap-alert'):document.getElementById(id);
     if(el){const sec=el.closest('section')||el;const lb=sec.getAttribute&&sec.getAttribute('aria-labelledby');if(lb){S.sec=lb;spy();}
-      const inNav=go.closest('.secnav');const alvo=inNav?$('out'):(id==='cap'?el:sec);const y=alvo.getBoundingClientRect().top+window.scrollY-(inNav?8:70);if(inNav&&$('out').getBoundingClientRect().top>=0)return;try{window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}catch(_){window.scrollTo(0,y);}}return;}
+      const inNav=go.closest('.secnav');const alvo=inNav?$('out'):(id==='cap'?el:sec);const O=$('out');if(getComputedStyle(O).overflowY==='auto'){O.scrollTo({top:inNav?0:Math.max(0,alvo.getBoundingClientRect().top-O.getBoundingClientRect().top+O.scrollTop-56),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}
+      const y=alvo.getBoundingClientRect().top+window.scrollY-(inNav?8:70);if(inNav&&$('out').getBoundingClientRect().top>=0)return;try{window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}catch(_){window.scrollTo(0,y);}}return;}
   const tb=e.target.closest('[data-rtab]');if(tb){S.rtab=tb.dataset.rtab;save();update();return;}
   const ac=e.target.closest('[data-addcons]');if(ac){ac.dataset.addcons.split(',').forEach(i=>{if(BYID[i]&&!S.sel.includes(i))S.sel.push(i);});S.consSel=(S.consSel||[]).filter(k=>k!==ac.dataset.addcons).concat([ac.dataset.addcons]);S.exemplo=false;update();return;}
   const rs=e.target.closest('[data-rmsel]');if(rs){S.sel=S.sel.filter(i=>i!==rs.dataset.rmsel);S.exemplo=false;update();return;}
@@ -5496,14 +5512,13 @@ $('out').addEventListener('click',e=>{
   O.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('.drawing:not(.no-hl) svg [data-sp], .legend [data-sp], .ab-leg [data-sp]');set(t?t.dataset.sp:null);});
   O.addEventListener('pointerleave',()=>set(null));
   O.addEventListener('click',e=>{const t=e.target.closest('.drawing:not(.no-hl) svg [data-sp], .legend [data-sp], .ab-leg [data-sp]');if(t){set(cur===t.dataset.sp?null:t.dataset.sp);}else if(cur&&!e.target.closest('button,a'))set(null);
-    // tocar numa sigla do desenho mostra o nome da planta
-    let tip=$('spTip');const s=t&&t.closest('svg')&&BYID[t.dataset.sp];
-    if(!s){if(tip)tip.hidden=true;return;}
-    if(!tip){tip=document.createElement('div');tip.id='spTip';tip.setAttribute('role','status');document.body.appendChild(tip);}
-    tip.innerHTML=`<b>${esc(s.n)}</b><small>${s.o?ORIG_TXT[s.o]:''}${s.o&&EST[s.e]?' · ':''}${EST[s.e]?'estrato '+EST[s.e].toLowerCase():''}</small>`;tip.hidden=false;
-    const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX-r.width/2))+'px';tip.style.top=Math.max(6,e.clientY-r.height-14)+'px';
-    clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.hidden=true;},2600);});
-  addEventListener('scroll',()=>{const tip=$('spTip');if(tip)tip.hidden=true;},{passive:true});
+    // tocar numa planta do desenho mostra a foto, o nome e a origem; com o dedo, vale a planta mais próxima
+    const dw=e.target.closest('.drawing:not(.no-hl)');if(dw){let alvo=null,d0=26;
+      dw.querySelectorAll('svg circle[data-sp]').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.max(0,Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)-b.width/2);if(d<d0){d0=d;alvo=c;}});
+      if(alvo)cartaoPlanta(alvo);else fotoEsconde();return;}
+    // celular: a linha inteira da lista abre a ficha
+    if(isMob()){const l=e.target.closest('.legend .lg[data-sp]');if(l&&!e.target.closest('sup,.ref')){e.preventDefault();set(null);abreFicha(l.dataset.sp);}}});
+  O.addEventListener('scroll',fotoEsconde,{passive:true});
   new MutationObserver(()=>{if(cur){const id=cur;cur=null;set(id);}}).observe(O,{childList:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;S.mtab=b.dataset.mt;save();mtabSync();window.scrollTo(0,0);update();});
 try{matchMedia(MQ).addEventListener('change',()=>update());}catch(e){}
@@ -5662,6 +5677,12 @@ details.cap-other[open]>summary{margin-bottom:8px}
 @media (max-width:640px){body[data-mtab="espaco"] #referencias:not(.ref-show),body[data-mtab="plantas"] #referencias:not(.ref-show){display:none}}
 @media (max-width:640px){.summary.s5{grid-template-columns:repeat(4,minmax(0,1fr))}.summary.s5 .sm-nat{grid-column:1/-1;order:-1;flex-direction:row;align-items:baseline;gap:6px}.summary.s5 .sm-nat b{font-size:18px}
 .acts{flex-wrap:wrap}.acts>a.tn-eb,.acts>button,.acts>details>summary{padding:6px 8px;font-size:12px;gap:4px}.acts:has(.wa)>details.hint-d>summary{font-size:0;gap:0;padding:6px 7px}.acts:has(.wa)>details.hint-d>summary .zinfo{font-size:12px;margin:0}}
+.toast{width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}.opc{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px;vertical-align:3px}.pl-res{display:none}
+/* computador: o desenho fica parado ao lado enquanto a lista de plantas rola */
+@media (min-width:881px){#out{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;scrollbar-width:thin;padding-bottom:12px}#out>*{flex-shrink:0}#out>.secnav{top:0}}
+@media (max-width:640px){.guia{display:none!important}.pl-res{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;margin:0;padding:0 4px;font-size:14px;color:var(--muted)}.pl-res a{color:var(--ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:36px;gap:5px}.pl-res .n{color:var(--leaf)}.pl-res .w{color:var(--warn)}.legend .lg[data-sp]{min-height:48px;padding:8px 0;cursor:pointer!important;border-bottom:1px solid var(--line);border-radius:0!important}.legend .lg .nm-l{color:var(--ink)}}
+.ifoto .if-or{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:5px;font-size:13px;color:var(--ink)}.ifoto .if-or .o-bd{display:inline-flex;gap:4px;align-items:center}
+.drawing:not(.no-hl) svg [data-sp]{cursor:pointer}
 .nota-pe{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);scroll-margin:80px}
 .ref-hl{animation:refhl 2.4s ease-out}@keyframes refhl{0%,40%{background:var(--pc-bg)}100%{background:transparent}}
 sup.ref a{color:var(--leaf);text-decoration:none;font-weight:700;padding:0 1px}sup.ref a:hover{text-decoration:underline}
