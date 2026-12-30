@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como usar o Quintal</title>
+<meta name="claude:search" content="Tutorial em português do Quintal Agroflorestal, um planejador de quintal sintrópico e horta. Mostra com telas reais, em cinco passos, como descrever o espaço, escolher plantas, ler o desenho, revisar e plantar. Guia de uso, passo a passo, manual para iniciantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F2E5,#1B1E14);--sf:light-dark(#FFFEF7,#262A1C);--ink:light-dark(#23251A,#EFEEDD);--mu:light-dark(#5A5C48,#B9BBA2);--ln:light-dark(#DFDDC6,#3C412D);--leaf:light-dark(#55621F,#C3D07E);--deep:#3F4A15;--soft:light-dark(#E8EBD0,#30371C);--soil:light-dark(#A4471F,#F0A37E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:var(--leaf)}img{display:block;max-width:100%;height:auto}
+.in{max-width:1180px;margin:auto;padding:0 max(5vw,16px)}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid #E3B23C;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#F7F5DF}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,52px)}
+h1{font-size:clamp(34px,5.2vw,52px)}.hero p{margin:16px 0 22px;font-size:18px}
+.hero .bt{background:#F1DE97;color:#23251A}
+.hero figure{margin:0;background:#ECEBD5;border-radius:18px;overflow:hidden}
+.hero img{width:100%;max-height:460px;object-fit:contain}
+.sum{display:flex;gap:8px;overflow-x:auto;padding-block:14px}
+.sum a{flex:none;display:flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);text-decoration:none;font-weight:700;color:var(--ink)}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero img{max-height:320px}}
+</style>
+<header class="hero"><div class="in">
+  <div><h1>Como usar o Quintal Agroflorestal</h1>
+  <p>Você conta como é o espaço e o que quer plantar. O app desenha o plantio, diz quantas mudas usar e mostra quando plantar e colher. Aqui, um quintal de 6 × 4 m é montado do começo ao fim.</p>
+  <a class="bt" href="https://quintal.marianacoan.com/">Abrir o app</a></div>
+  <figure><img src="img/v3d.webp" alt="Vista 3D do quintal de exemplo: pitangueira e cabeludinha adultas, feijão-guandu, couve, manjericão e cebolinha sobre um tapete de amendoim-forrageiro" width="1400" height="1544"></figure>
+</div></header>
+<div class="in"><nav class="sum" aria-label="Passos"><a href="#espaco">1. Espaço</a><a href="#plantas">2. Plantas</a><a href="#desenho">3. Desenho</a><a href="#revisao">4. Revisão</a><a href="#plantio">5. Plantio</a><a href="#outros">Vaso, calçada e água</a><a href="#duvidas">Dúvidas</a></nav></div>
+
+<style>
+main section{padding-block:clamp(30px,5vw,64px);border-top:1px solid var(--ln)}
+.hd{display:grid;gap:12px;margin-bottom:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.two.w{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.tx{display:grid;gap:20px}.tx h3+p,.tx h3+ul{margin-top:4px}
+dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--mu)}
+.sh{margin:0}.sh button{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:#F3F2E5;cursor:zoom-in}
+.sh button img{width:100%}.sh figcaption{margin-top:8px;font-size:15px;color:var(--mu)}
+.sh.n{max-width:400px}
+.st{display:grid;gap:18px}.nx{margin-top:36px}
+@media(max-width:760px){.two,.two.w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="espaco"><div class="in">
+  <div class="hd"><h2>1. Descreva o seu espaço</h2><p>Leve uma trena ao quintal e observe quantas horas de sol direto ele recebe. Essas duas respostas são as que mais mudam o desenho.</p></div>
+  <div class="two">
+    <dl>
+      <div><dt>Onde vai plantar</dt><dd>No exemplo, “No chão”. Vaso, calçada e jardim de chuva têm regras próprias.</dd></div>
+      <div><dt>Desenho do plantio</dt><dd><b>Em linhas:</b> árvores em fila, com canteiros entre elas. Bom para horta e colheita. <b>Em manchas:</b> plantas sem fileiras, com aspecto de jardim. É o do exemplo.</dd></div>
+      <div><dt>Comprimento e largura</dt><dd>Em metros, só da parte que será plantada.</dd></div>
+      <div><dt>Sol direto por dia</dt><dd>Conte as horas em que o sol bate no chão. O app apaga na lista as plantas que não combinam com essa luz.</dd></div>
+      <div><dt>Rega e umidade do solo</dt><dd>Servem para avisar quando uma planta pede outra condição.</dd></div>
+    </dl>
+    <figure class="sh n"><button type="button"><img src="img/espaco.webp" alt="Painel Seu espaço, com o plantio em manchas, 6 por 4 metros, 6 horas ou mais de sol, rega fácil e solo normal" loading="lazy"></button><figcaption>As respostas do quintal de exemplo.</figcaption></figure>
+  </div>
+  <div class="two nx">
+    <div class="tx"><div><h3>Opcional: leia o mato que já nasce ali</h3><p>Abra “Plantas indicadoras do solo” e marque o que você reconhece. O app diz o que esse mato sugere sobre o solo, como acidez ou compactação. É uma pista e não substitui a análise de solo.</p></div></div>
+    <figure class="sh n"><button type="button"><img src="img/solo.webp" alt="Lista de plantas indicadoras com a samambaia marcada e o resultado Solo ácido" loading="lazy"></button><figcaption>Samambaia marcada: sinal de solo ácido.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="plantas"><div class="in">
+  <div class="hd"><h2>2. Escolha as plantas</h2><p>Comece por uma ou duas árvores nativas. Depois junte plantas de alturas diferentes, até chegar às que cobrem o chão.</p></div>
+  <div class="two">
+    <div class="st">
+      <figure class="sh n"><button type="button"><img src="img/lista.webp" alt="Grupo Frutíferas aberto, com fotos, ícones de estrato e de origem, e cabeludinha marcada" loading="lazy"></button><figcaption>Toque na foto para ver maior e no + para escolher.</figcaption></figure>
+      <figure class="sh n"><button type="button"><img src="img/sel.webp" alt="Sua seleção: pitanga, cabeludinha, feijão-guandu, manjericão, amendoim-forrageiro, couve e cebolinha" loading="lazy"></button><figcaption>As sete plantas do exemplo. O × tira uma da lista.</figcaption></figure>
+    </div>
+    <div class="tx">
+      <div><h3>Já tem mudas em casa?</h3><p>Informe primeiro em “Já tem mudas, sementes ou estacas?”. O desenho não usa mais mudas do que você tem.</p></div>
+      <figure class="sh n"><button type="button"><img src="img/tenho.webp" alt="Uma muda de pitanga informada em Já tem mudas, sementes ou estacas" loading="lazy"></button></figure>
+      <div><h3>O que dizem os ícones</h3>
+<style>
+.ic{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.ic li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
+.sig{display:inline-flex;align-items:flex-end;gap:3px;height:24px}.sig i{width:5px;border-radius:2px;background:var(--ln)}
+.tg{justify-self:start;font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:#123A26;color:#fff}.tg.a{background:#F8E7DD;color:#A4471F}
+.nt{width:26px;height:26px}
+</style>
+      <ul class="ic">
+        <li><span class="sig" aria-hidden="true"><i style="height:6px;background:#2E8540"></i><i style="height:10px;background:#2E8540"></i><i style="height:15px;background:#2E8540"></i><i style="height:19px;background:#2E8540"></i><i style="height:24px"></i></span><span><b>Barrinhas:</b> o estrato, ou seja, a altura que a planta ocupa. Uma barra é rasteira; cinco é emergente.</span></li>
+        <li><svg class="nt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E8540"/><path d="M6.5 16.5C6 10 10 6.500 17.500 6.500 17.500 14 14 17.500 8.500 16M6 18l6-6" fill="#fff" stroke="#2E8540" stroke-width="1.200"/></svg><span><b>Folha verde:</b> nativa do Brasil.</span></li>
+        <li><span class="tg">Endêmica do Brasil</span><span>Só ocorre naturalmente no Brasil.</span></li>
+        <li><span class="tg a">Ameaçada VU</span><span>Corre risco de extinção. VU é vulnerável, EN em perigo e CR criticamente em perigo.</span></li>
+      </ul></div>
+      <div><h3>Antes de comprar mudas</h3><p>Abra “Evite plantar”. Ali estão invasoras comuns em jardins de São Paulo e nativas para usar no lugar.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#desenho{background:var(--soft)}
+.sg{display:inline-flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.sg button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.sg button[aria-pressed=true]{background:#55621F;color:#fff;border-color:#55621F}
+#vz img{max-height:640px;object-fit:contain}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 32px;margin:28px 0 0}
+</style>
+<section id="desenho"><div class="in">
+  <div class="hd"><h2>3. Leia o desenho</h2><p>O desenho aparece assim que você escolhe a primeira planta e muda a cada escolha. Compare o plantio novo com o de dez anos depois.</p></div>
+  <div class="sg" id="sg" role="group" aria-label="Vista do desenho"><button type="button" id="v-ano1" aria-pressed="true">Ano 1</button><button type="button" id="v-ano10" aria-pressed="false">Ano 10</button><button type="button" id="v-v3d" aria-pressed="false">Vista 3D</button></div>
+  <figure class="sh" id="vz"><button type="button"><img src="img/ano1.webp" alt="Desenho do quintal no primeiro ano, visto de cima" id="vzi"></button><figcaption id="vzc" aria-live="polite">Ano 1: as árvores são mudas. O círculo tracejado mostra até onde a copa adulta vai chegar.</figcaption></figure>
+  <dl class="key">
+    <div><dt>Círculo com letras</dt><dd>Uma planta. Pt é pitanga, Cd é cabeludinha. A lista abaixo do desenho traz o nome, a distância e a quantidade.</dd></div>
+    <div><dt>Cor do círculo</dt><dd>O estrato. No exemplo, verde-claro é médio, amarelo é baixo e marrom é rasteiro.</dd></div>
+    <div><dt>Tapete verde</dt><dd>A planta que cobre o chão. Aqui, 141 mudas de amendoim-forrageiro em 17,6 m².</dd></div>
+    <div><dt>Ampulheta e fruta</dt><dd>Ampulheta: a árvore ainda não produz. Fruta: já produz.</dd></div>
+    <div><dt>Números com linha</dt><dd>A distância entre plantas, para medir com a trena.</dd></div>
+    <div><dt>Bússola</dt><dd>Mostra o norte. Posicione o desenho do mesmo jeito no seu terreno.</dd></div>
+  </dl>
+</div></section>
+
+<section id="revisao"><div class="in">
+  <div class="hd"><h2>4. Revise e ajuste</h2><p>Abra a aba “Consórcios e revisão”. Se algo não combina, o app diz o motivo e sugere a troca.</p></div>
+  <div class="two">
+    <div class="st">
+      <figure class="sh"><button type="button"><img src="img/verif.webp" alt="Verificação do plano com luz, espaço, época, solo e água, árvores nativas e invasoras" loading="lazy"></button><figcaption>Tudo certo no exemplo: seis itens verificados.</figcaption></figure>
+      <figure class="sh"><button type="button"><img src="img/estrato.webp" alt="Ocupação por estrato, com sugestões de plantas para os estratos que faltam" loading="lazy"></button><figcaption>O traço vermelho é a sombra indicada por Ernst Götsch para cada altura.</figcaption></figure>
+    </div>
+    <div class="tx">
+      <div><h3>“1 planta não cabe neste terreno”</h3><p>Acontece quando as copas adultas ficariam em cima umas das outras. No exemplo, foi o que ocorreu ao juntar jacarandá-da-bahia e jequitibá-rosa, duas árvores grandes. Tire uma da lista ou aumente a área.</p></div>
+      <figure class="sh"><button type="button"><img src="img/cap.webp" alt="Aviso de que o jequitibá-rosa não cabe no terreno, com botão para tirá-lo" loading="lazy"></button></figure>
+      <div><h3>Falta um estrato?</h3><p>Toque numa das plantas sugeridas com + para incluí-la. Em terreno pequeno, nem sempre cabem todas as alturas, e tudo bem.</p></div>
+      <div><h3>Quem vai bem com quem</h3><p>A aba “Companhias” lista boas vizinhas de cada planta. A marca ✓ mostra as que já estão no seu plantio.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>.do{margin:0;padding:0;list-style:none;display:grid;gap:18px}.do b{display:block}.do span{color:var(--mu)}</style>
+<section id="plantio"><div class="in">
+  <div class="hd"><h2>5. Plante e acompanhe</h2><p>Com o plano pronto, falta escolher o mês e levar o desenho para o quintal.</p></div>
+  <div class="two w">
+    <figure class="sh"><button type="button"><img src="img/cal.webp" alt="Calendário de plantio das sete plantas, com os meses bons em verde e o tempo até a primeira colheita" loading="lazy"></button><figcaption>Em verde, os meses bons para plantar no Sudeste. A coluna destacada é o mês atual.</figcaption></figure>
+    <ul class="do">
+      <li><b>Escolha o mês</b><span>A última linha do calendário conta quantas das suas plantas podem ir para a terra em cada mês.</span></li>
+      <li><b>Salve o desenho</b><span>“Salvar imagem do plantio” guarda o desenho para você levar ao quintal.</span></li>
+      <li><b>Siga a ordem de plantio</b><span>Fica logo abaixo do desenho: solo, árvores, plantas médias, plantas baixas e, por último, as que cobrem o chão.</span></li>
+      <li><b>Volte à aba “Cuidados”</b><span>Ela separa as tarefas por fase, das primeiras semanas a três anos ou mais.</span></li>
+      <li><b>Faça as próprias mudas</b><span><a href="https://quintal.marianacoan.com/sementes/">Sementes e propagação</a> ensina como multiplicar cada planta.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="outros"><div class="in">
+  <div class="hd"><h2>Se não for um quintal</h2><p>Em “Onde vai plantar”, escolha outro tipo de lugar. As perguntas mudam, e os passos continuam os mesmos.</p></div>
+  <div class="two">
+    <figure class="sh"><button type="button"><img src="img/vaso.webp" alt="Floreira de 80 por 30 centímetros com couve e salsinha, em 3D" loading="lazy"></button><figcaption>Floreira de 80 × 30 cm com couve e salsinha.</figcaption></figure>
+    <dl>
+      <div><dt>Vasos e floreiras</dt><dd>Informe as medidas por dentro ou peça uma sugestão de vaso. Só dividem o recipiente as plantas com cooperação conhecida. Uma muda de árvore pode ficar no vaso por um tempo, até ir para o chão.</dd></div>
+      <div><dt>Calçada</dt><dd>Informe a largura e se há fios. O app mostra o porte de árvore indicado no manual do Ministério do Meio Ambiente. Antes de plantar, consulte a prefeitura.</dd></div>
+      <div><dt>Jardim de chuva</dt><dd>Informe a área de telhado ou piso que escoa para lá. O app separa as plantas pelo quanto cada uma aguenta de água.</dd></div>
+      <div><dt>Beira de rio, lago ou nascente</dt><dd>Escolha “No chão” e responda à pergunta sobre curso d’água. As árvores de solo encharcado ficam mais perto da água.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:860px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px 40px}.qa h3{font-size:19px;margin-bottom:4px}.qa p{color:var(--mu)}
+footer{background:var(--deep);color:#F7F5DF;padding-block:36px}footer .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}footer .bt{background:#F1DE97;color:#23251A}footer h2{font-size:28px}
+</style>
+<section id="celular"><div class="in">
+  <div class="hd"><h2>No celular</h2><p>Os passos ficam em três botões no rodapé. Vá da esquerda para a direita: Espaço, Plantas e Plano. O número em Plantas mostra quantas você escolheu.</p></div>
+  <div class="ph">
+    <figure class="sh"><button type="button"><img src="img/cel1.webp" alt="Tela Espaço no celular" loading="lazy"></button><figcaption>Espaço</figcaption></figure>
+    <figure class="sh"><button type="button"><img src="img/cel2.webp" alt="Tela Plantas no celular" loading="lazy"></button><figcaption>Plantas</figcaption></figure>
+    <figure class="sh"><button type="button"><img src="img/cel3.webp" alt="Tela Plano no celular" loading="lazy"></button><figcaption>Plano</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="duvidas"><div class="in">
+  <div class="hd"><h2>Dúvidas comuns</h2></div>
+  <div class="qa">
+    <div><h3>Por que uma planta aparece apagada?</h3><p>Ela pede mais sol do que o seu espaço recebe, ou prefere sombra. Dá para escolher mesmo assim.</p></div>
+    <div><h3>Por que o guandu some no ano 10?</h3><p>Ele vive de 2 a 3 anos. O app mostra o lugar vazio para você saber que será preciso plantar outra coisa ali.</p></div>
+    <div><h3>O que são os números pequenos?</h3><p>A fonte de cada informação. Toque no número para ir à lista de referências, no fim da página.</p></div>
+    <div><h3>Meu projeto fica salvo?</h3><p>Fica no navegador do aparelho que você usou. Não passa para outro aparelho e some se você limpar os dados do navegador.</p></div>
+    <div><h3>Posso confiar nas distâncias?</h3><p>Elas vêm de manuais e estudos citados no app. Solo, clima e poda mudam o resultado, então trate o desenho como ponto de partida.</p></div>
+    <div><h3>Como começar de novo?</h3><p>Toque em “Limpar seleção”, ao lado das plantas escolhidas.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><h2>Agora é a sua vez</h2><a class="bt" href="https://quintal.marianacoan.com/">Abrir o app</a></div></footer>
+
+<style>dialog{border:0;padding:0;border-radius:14px;max-width:min(96vw,1400px);max-height:92vh;overflow:auto;background:#F3F2E5}dialog::backdrop{background:rgba(20,22,12,.75)}dialog img{max-width:none;width:auto}dialog button{position:sticky;left:0;top:0;min-height:44px;padding:8px 18px;border:0;background:#3F4A15;color:#fff;font:700 16px system-ui;border-radius:0 0 12px 0;cursor:pointer}</style>
+<dialog id="zoom" aria-label="Imagem ampliada"><button type="button" id="zx">Fechar</button><img id="zi" alt=""></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const V={ano1:['Desenho do quintal no primeiro ano, visto de cima','Ano 1: as árvores são mudas. O círculo tracejado mostra até onde a copa adulta vai chegar.'],
+ano10:['Desenho do quintal no décimo ano, visto de cima','Ano 10: a sombra das copas adultas cobre parte do quintal, as árvores já dão fruta e o guandu saiu.'],
+v3d:['Vista 3D do quintal com as plantas adultas','Vista 3D: as plantas em tamanho adulto, para comparar as alturas.']};
+$('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);
+  for(const x of $('sg').children)x.setAttribute('aria-pressed',x===b);$('vzi').src='img/'+k+'.webp';$('vzi').alt=V[k][0];$('vzc').textContent=V[k][1];});
+document.addEventListener('click',e=>{const b=e.target.closest('.sh button');if(!b)return;const i=b.querySelector('img');$('zi').src=i.src;$('zi').alt=i.alt;$('zi').style.width=i.naturalWidth/2>innerWidth?i.naturalWidth/2+'px':Math.min(i.naturalWidth,innerWidth*.9)+'px';$('zoom').showModal();$('zoom').scrollTo(0,0);});
+$('zx').addEventListener('click',()=>$('zoom').close());
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close();});
+}
+</script>
+</body></html>
