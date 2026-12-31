@@ -56,6 +56,15 @@ body:not([data-mexeu]) .mt-b.mt-bad{display:none}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{
+  // todos os desenhos do plano: corta as faixas vazias em cima e embaixo, para o desenho ficar rente ao que está desenhado
+  const fitSvg=()=>{document.querySelectorAll('#out .drawing svg[viewBox]').forEach(s=>{const at=s.getAttribute('viewBox');if(s.dataset.fit===at)return;const vb=s.viewBox.baseVal;if(!vb||!vb.height)return;let b;try{b=s.getBBox();}catch(e){return;}if(!b.width||!b.height)return;
+    const pad=Math.max(6,vb.height*.015),y0=Math.max(vb.y,b.y-pad),y1=Math.min(vb.y+vb.height,b.y+b.height+pad),nh=y1-y0;
+    if(vb.height-nh<vb.height*.04){s.dataset.fit=at;return;}
+    const ha=s.getAttribute('height'),h=parseFloat(ha);if(h&&!/%/.test(ha))s.setAttribute('height',(h*nh/vb.height).toFixed(1));
+    s.setAttribute('viewBox',`${vb.x} ${y0.toFixed(1)} ${vb.width} ${nh.toFixed(1)}`);s.dataset.fit=s.getAttribute('viewBox');});};
+  let fitFr=0;const fitLater=()=>{cancelAnimationFrame(fitFr);fitFr=requestAnimationFrame(fitSvg);};
+  new MutationObserver(fitLater).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',()=>setTimeout(fitLater,80),true);addEventListener('resize',fitLater);document.fonts&&document.fonts.ready.then(fitLater);fitLater();
   const mark=e=>{if(e.target.closest&&e.target.closest('#mtabs'))return;document.body.dataset.mexeu='1';};
   document.addEventListener('click',mark,true);document.addEventListener('input',mark,true);
   const curto={'Vista de cima':'De cima','Espaço de cada planta':'Espaço','Vista 3D':'3D'};
