@@ -178,6 +178,7 @@ h2{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0;text-wra
 #out .panel .note{background:transparent;border-radius:0;padding:8px 0 8px 12px}
 #out section[hidden]{display:none!important}
 .sem-l{font-size:12px;font-weight:700;color:var(--leaf);margin-left:6px;white-space:nowrap}
+.fi-sem{margin:14px 0 4px}.fi-sem a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;box-sizing:border-box;padding:10px 16px;margin:0;border-radius:999px;background:var(--leaf);color:var(--surface)!important;font-size:15px;font-weight:700;text-decoration:none;white-space:normal;text-align:center}.fi-sem a::after{content:"→";font-weight:700}.fi-sem a:hover,.fi-sem a:focus-visible{filter:brightness(1.08);text-decoration:none}
 .ci-sem{margin-left:auto;padding-left:10px;flex:none;font-size:12.5px;font-weight:700;color:var(--leaf);white-space:nowrap}
 
 .zinfo{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--leaf);color:var(--leaf);font:italic 700 12px/1 Georgia,serif;margin-left:6px;vertical-align:1px;cursor:pointer}
@@ -1018,7 +1019,7 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
     <div class="col" id="out"></div>
   </div>
   <footer class="credit">
-    <span>Desenvolvido por <a href="https://www.marianacoan.com" target="_blank" rel="noopener"><b>Mariana Coan</b></a> em outubro de 2026</span>
+    <span>Desenvolvido por <a href="https://www.marianacoan.com" target="_blank" rel="noopener"><b>Mariana Coan</b></a> em out. de 2026</span>
     <span class="cr-lk"><a href="https://www.marianacoan.com" target="_blank" rel="noopener">www.marianacoan.com</a><a href="https://www.instagram.com/mariana_coan/" target="_blank" rel="noopener">@mariana_coan</a></span>
     <a class="cr-ig" href="https://www.instagram.com/umquintalagroflorestal/" target="_blank" rel="noopener">Siga no Instagram: @umquintalagroflorestal</a>
     <p class="credit-note"><span>Este é um aplicativo de uso <strong>público</strong> e <strong>gratuito</strong><span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></span></p>
@@ -1282,7 +1283,7 @@ ${dl([['Estrato',`${EST[s.e]}: ${SIG_N[s.e]}º de 5 estratos, contando de baixo<
   s.el?['Espaçamento',`${fmt(s.el)} m entre linhas e ${fmt(s.ep)} m entre plantas${R&&R.n?`<sup class="ref">${R.n}</sup>`:''}`]:null,
   ['Vaso',s.v>0?`pelo menos ${fmt(s.v)} L`:'não indicada para vaso'],
   arv?['Berço',`Em forma de bacia, 2 a 3 vezes a largura do torrão, com as paredes arranhadas.${pt>=8?' Plantada no chão, uma árvore deste porte pede berço de pelo menos 60 cm de profundidade.':''}`]:null,
-  arv?['Colo','No nível do solo ou um pouco acima, nunca enterrado.']:null])}${calMini(s)}${semLink(s.id,'Como produzir mudas desta planta')?`<p>${semLink(s.id,'Como produzir mudas desta planta')}</p>`:''}`;
+  arv?['Colo','No nível do solo ou um pouco acima, nunca enterrado.']:null])}${calMini(s)}${semLink(s.id,'Como produzir mudas desta planta')?`<p class="fi-sem">${semLink(s.id,'Como produzir mudas desta planta')}</p>`:''}`;
   const cui=arv?`<ol class="fi-ol"><li>Regue pela umidade da terra, com mais atenção no primeiro mês e na seca.</li><li>Mantenha o coroamento: uma roda limpa em volta da muda, sem enxada perto do tronco.</li><li>Cobertura morta em volta, afastada do tronco.</li><li>Tire o tutor quando a muda ficar em pé sozinha.</li><li>A árvore leva cerca de 24 meses para se firmar.</li></ol><p class="fi-m">Poda: no quintal sintrópico, a poda faz parte do manejo e o material volta ao solo (Rebello e Sakamoto, 2021). Em calçadas e áreas públicas, só poda de formação, nunca poda drástica (MMA, 2026).</p>`
    :`<ul class="fi-ol"><li>Cubra o solo em volta com palha ou folhas secas.</li>${luzMotivo(s)?`<li>${esc(luzMotivo(s))}</li>`:''}<li>O calendário de cuidados do seu plano fica na aba Cuidados.</li></ul>`;
   return `<div class="zd-h"><div class="fi-hd"><img class="fi-f" src="${fotoMini(s)}" alt="" onerror="this.remove()"><div><h2 id="fi-n">${esc(s.n)}</h2>${s.sci?`<i class="fi-m">${esc(s.sci)}</i>`:''}</div></div><button type="button" class="zd-x" data-fclose aria-label="Fechar">×</button></div>
