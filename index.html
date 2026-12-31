@@ -1018,10 +1018,9 @@ table.cal tfoot td{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)
     <div class="col" id="out"></div>
   </div>
   <footer class="credit">
-    <span>Desenvolvido por <b>Mariana Coan</b> em outubro de 2026</span>
+    <span>Desenvolvido por <a href="https://www.marianacoan.com" target="_blank" rel="noopener"><b>Mariana Coan</b></a> em outubro de 2026</span>
     <span class="cr-lk"><a href="https://www.marianacoan.com" target="_blank" rel="noopener">www.marianacoan.com</a><a href="https://www.instagram.com/mariana_coan/" target="_blank" rel="noopener">@mariana_coan</a></span>
     <a class="cr-ig" href="https://www.instagram.com/umquintalagroflorestal/" target="_blank" rel="noopener">Siga no Instagram: @umquintalagroflorestal</a>
-    <p class="credit-ga">Este site usa o <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Google Analytics</a> para contar as visitas.</p>
     <p class="credit-note"><span>Este é um aplicativo de uso <strong>público</strong> e <strong>gratuito</strong><span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></span></p>
   </footer>
   <details class="refs-all" id="referencias"><summary>Referências <span id="refsN"></span></summary><p class="nota-pe" id="desHint"></p><ol class="refs" id="refsAll"></ol></details>
@@ -1316,7 +1315,13 @@ CATSEL.addEventListener('click',e=>{const f=e.target.closest('.ch-f');if(!f)retu
 CATSEL.addEventListener('pointerout',e=>{const c=e.target.closest('.chip[data-id]');if(c&&c===fotoAt&&!c.contains(e.relatedTarget))fotoEsconde();});
 CATSEL.addEventListener('focusin',e=>{if(isMob())return;const c=e.target.closest('.chip[data-id]');if(c&&temFoto(c.dataset.id))fotoMostraFruta(c);});
 CATSEL.addEventListener('focusout',fotoEsconde);
-addEventListener('scroll',fotoEsconde,{passive:true});
+// árvores da calçada: ao passar o mouse no nome, o mesmo cartão com foto da lista de plantas
+let calcAt=null;
+const calcCartao=c=>{calcAt=c;cartaoPlanta({dataset:{sp:c.dataset.ficha},getBoundingClientRect:()=>c.getBoundingClientRect()});};
+document.addEventListener('pointerover',e=>{if(isMob())return;const c=e.target.closest&&e.target.closest('.calc-l [data-ficha]');if(!c||(c===calcAt&&fotoEl&&!fotoEl.hidden))return;calcCartao(c);});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.calc-l [data-ficha]');if(c&&!c.contains(e.relatedTarget)){calcAt=null;fotoEsconde();}});
+document.addEventListener('focusin',e=>{if(isMob())return;const c=e.target.closest&&e.target.closest('.calc-l [data-ficha]');if(c)calcCartao(c);});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.calc-l [data-ficha]')){calcAt=null;fotoEsconde();}});addEventListener('scroll',fotoEsconde,{passive:true});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-ind],#cats .chip[data-id],[data-inv]'))fotoEsconde();});
 document.getElementById('indicBox').addEventListener('click',e=>{
   const c=e.target.closest('[data-ind]');if(c){const id=c.dataset.ind;S.indic=S.indic||[];S.indic=S.indic.includes(id)?S.indic.filter(i=>i!==id):S.indic.concat([id]);save();renderIndic();return;}
