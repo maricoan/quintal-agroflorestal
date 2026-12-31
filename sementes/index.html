@@ -236,6 +236,18 @@ details.ficha>summary{grid-template-columns:64px minmax(0,1fr) auto}
 .fig:empty{display:none}
 @media (max-width:520px){details.ficha>summary{grid-template-columns:56px minmax(0,1fr)}.foto{width:56px;height:56px;grid-row:1/4}.germ{text-align:left;grid-column:2;white-space:normal}.germ b{display:inline;margin-right:6px}}
 @media (prefers-reduced-motion:no-preference){details.ficha{transition:border-color .15s}}
+
+.credit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-top:1px solid var(--line);margin-top:24px;padding:20px 0 8px;font-size:14px;color:var(--muted);text-align:center}
+.credit b{color:var(--ink);font-weight:700}
+.credit a{color:var(--leaf);text-decoration:none;font-weight:700}
+.credit a:hover{text-decoration:underline}
+.credit>.credit-note{flex-basis:100%;text-align:center;margin:12px 0 0;font-size:16px;color:var(--ink)}
+.credit-note>span{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:10px;background:var(--leaf-soft)}
+.credit-note strong{color:var(--leaf);font-weight:700}
+.credit .cr-lk{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.credit .cr-lk a+a::before{content:"/";margin:0 8px;color:var(--line);display:inline-block}
+.credit>.credit-note::before{content:none}
+@media (max-width:640px){.credit{flex-direction:column;gap:2px;font-size:12.5px;line-height:1.35;padding:12px 0 4px}.credit>*+*::before{content:none}.credit>.credit-note{font-size:13px;margin:6px 0 0}.credit-note>span{padding:4px 10px;border-radius:8px}.credit .cn-ic svg{width:16px;height:16px}.credit>.cr-ig{font-size:14px;padding:6px 0}}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
@@ -372,6 +384,12 @@ details.ficha>summary{grid-template-columns:64px minmax(0,1fr) auto}
   </ol>
   </details>
   <p class="assina">Criado por Mariana Coan em outubro de 2026 · <a href="https://www.marianacoan.com">www.marianacoan.com</a> · <a href="https://instagram.com/mariana_coan">@mariana_coan</a> · <a href="https://www.instagram.com/umquintalagroflorestal/">@umquintalagroflorestal</a></p>
+</footer>
+<footer class="credit">
+    <span>Desenvolvido por <a href="https://www.marianacoan.com" target="_blank" rel="noopener"><b>Mariana Coan</b></a> em out. de 2026</span>
+    <span class="cr-lk"><a href="https://www.marianacoan.com" target="_blank" rel="noopener">www.marianacoan.com</a><a href="https://www.instagram.com/mariana_coan/" target="_blank" rel="noopener">@mariana_coan</a></span>
+    <a class="cr-ig" href="https://www.instagram.com/umquintalagroflorestal/" target="_blank" rel="noopener">Siga no Instagram: @umquintalagroflorestal</a>
+    <p class="credit-note"><span>Este é um aplicativo de uso <strong>público</strong> e <strong>gratuito</strong><span class="cn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="cn-f" x="8.2" y="15" width="7.6" height="8" rx="1.2"/><rect class="cn-f" x="4.8" y="5" width="14.4" height="11.2" rx="3"/><path class="cn-l" d="M8.4 5.4V9.6M12 5.4V9.6M15.6 5.4V9.6M4.8 10.6H13.2Q14.6 10.6 14.6 12"/></svg><svg viewBox="0 0 24 24"><path class="cn-s" d="M12 22V11"/><path class="cn-f" d="M12 15C7 15 4 12 4 7.5C9 7.5 12 10.5 12 15Z"/><path class="cn-f" d="M12 12C12 7 15 3.5 20.5 3.5C20.5 9 17 12 12 12Z"/><path class="cn-s" d="M6.5 22H17.5"/></svg></span></span></p>
 </footer>
 </div>
 
