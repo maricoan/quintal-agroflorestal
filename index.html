@@ -1255,7 +1255,7 @@ function calcPanel(){
   <details class="hint-d" open><summary>Distância mínima do tronco até…</summary><ul class="calc-t">${CA_DIST.map(d=>`<li><span>${d[0]}</span><b>${fmt(d[p==='P'?1:p==='M'?2:3])} m</b></li>`).join('')}</ul></details></div>
   <h3 class="man-h">${lst.length} árvores nativas do app com esse porte</h3>
   <p class="hint">Sem palmeiras: o manual não as recomenda no lugar de árvores em calçadas. Toque no nome para ver a ficha. Tóxicas: evite perto de escolas, creches e parquinhos.</p>
-  <ul class="calc-l">${lst.map(s=>`<li><button type="button" data-ficha="${s.id}">${esc(s.n)}</button> <span class="hint">${fmt(ptOf(s))} m</span>${s.o==='E'?' '+endBd():''}${amBd(s.id)?' '+amBd(s.id):''}${s.tox?' <span class="obd obd-tx">tóxica</span>':''}</li>`).join('')}</ul>
+  <ul class="calc-l">${lst.map(s=>`<li><button type="button" data-ficha="${s.id}">${esc(s.n)}</button> <span class="hint" title="${fmt(ptOf(s))} m de altura adulta">${fmt(ptOf(s))} m alt.</span>${s.o==='E'?' '+endBd():''}${amBd(s.id)?' '+amBd(s.id):''}${s.tox?' <span class="obd obd-tx">tóxica</span>':''}</li>`).join('')}</ul>
   <h3 class="man-h">Plantio e poda na calçada${rf('MMA')}</h3>
   <ul class="calc-c"><li>Muda de calçada: pelo menos 2,50 m de altura, primeiro galho a 2,10 m e tronco de 3 cm de diâmetro (o recomendado é 3,50 m e 5 cm).</li><li>Berço em forma de bacia, 2 a 3 vezes a largura do torrão, com o colo da muda no nível do solo.</li><li>Poda: só de formação, para conduzir o tronco e tirar galhos baixos. Nunca poda drástica nem para reduzir a copa; se a árvore não cabe, o porte foi mal escolhido.</li><li>Plantar em calçada depende de autorização da prefeitura.</li></ul></section>`;
   return h;
